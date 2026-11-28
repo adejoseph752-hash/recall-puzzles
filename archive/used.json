@@ -1,0 +1,650 @@
+{
+ "game": "morbid",
+ "note": "Every puzzle already used or drafted. New drafts must not reuse any group (same theme) or tile from here.",
+ "puzzles": [
+  {
+   "day": "2026-10-26",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Universal's classic movie monsters",
+     [
+      "Dracula",
+      "The Mummy",
+      "The Wolf Man",
+      "The Invisible Man"
+     ],
+     "Universal Pictures made all four between 1931 and 1941, starting with Dracula."
+    ],
+    [
+     "Haunted places",
+     [
+      "Poveglia",
+      "Bhangarh",
+      "Borley",
+      "Chillingham"
+     ],
+     "An Italian plague island, an Indian fort, an Essex rectory and a Northumberland castle."
+    ],
+    [
+     "Real people who inspired horror villains",
+     [
+      "Vlad III",
+      "Ed Gein",
+      "Gilles de Rais",
+      "Elizabeth Báthory"
+     ],
+     "Vlad lent Dracula his name, Ed Gein inspired Psycho's Norman Bates, Gilles de Rais is linked to Bluebeard, and Báthory to vampire legends."
+    ],
+    [
+     "___stone",
+     [
+      "Grave",
+      "Head",
+      "Brim",
+      "Tomb"
+     ],
+     "Gravestone, headstone, brimstone, tombstone. Brimstone is an old word for sulphur, the smell of hell."
+    ]
+   ]
+  },
+  {
+   "day": "2026-10-27",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Slasher villains",
+     [
+      "Freddy",
+      "Jason",
+      "Michael",
+      "Ghostface"
+     ],
+     "Jason didn't get his hockey mask until the third Friday the 13th film, in 1982."
+    ],
+    [
+     "Greek monsters",
+     [
+      "Medusa",
+      "Cerberus",
+      "Minotaur",
+      "Hydra"
+     ],
+     "Perseus beheaded Medusa, Theseus killed the Minotaur, and Heracles slew the Hydra and dragged Cerberus out of the underworld."
+    ],
+    [
+     "In a vampire hunter's kit",
+     [
+      "Stake",
+      "Garlic",
+      "Holy water",
+      "Crucifix"
+     ],
+     "Classic vampire protection. In Dracula (1897), Van Helsing also seals a tomb with crumbled communion wafers."
+    ],
+    [
+     "In the witches' brew in Macbeth",
+     [
+      "Eye of newt",
+      "Toe of frog",
+      "Wool of bat",
+      "Tongue of dog"
+     ],
+     "Shakespeare's witches chant the recipe in Macbeth (about 1606) as they brew a potion to show Macbeth his future."
+    ]
+   ]
+  },
+  {
+   "day": "2026-10-28",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Japanese yokai",
+     [
+      "Kappa",
+      "Tengu",
+      "Kitsune",
+      "Oni"
+     ],
+     "Kitsune are fox spirits said to grow an extra tail as they age, up to nine."
+    ],
+    [
+     "African folklore creatures",
+     [
+      "Tokoloshe",
+      "Impundulu",
+      "Adze",
+      "Ninki Nanka"
+     ],
+     "From Zulu, Xhosa, Ewe and Mandinka folklore, across southern and West Africa."
+    ],
+    [
+     "Southeast Asian ghosts",
+     [
+      "Pontianak",
+      "Manananggal",
+      "Krasue",
+      "Pocong"
+     ],
+     "The Krasue (Thailand) is a floating head trailing its organs. The Pocong (Indonesia) hops along in its burial shroud."
+    ],
+    [
+     "Witch ___",
+     [
+      "Hunt",
+      "Craft",
+      "Hazel",
+      "Doctor"
+     ],
+     "The \"witch\" in witch hazel has nothing to do with witches. It comes from an Old English word meaning bendy."
+    ]
+   ]
+  },
+  {
+   "day": "2026-10-29",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Queens who lost their heads",
+     [
+      "Anne Boleyn",
+      "Catherine Howard",
+      "Mary, Queen of Scots",
+      "Marie Antoinette"
+     ],
+     "Beheaded in 1536, 1542, 1587 and 1793."
+    ],
+    [
+     "Used to make an Egyptian mummy",
+     [
+      "Natron",
+      "Canopic jars",
+      "Linen",
+      "Brain hook"
+     ],
+     "Embalmers pulled the brain out through the nose with a hook, dried the body in natron salt and stored the organs in canopic jars."
+    ],
+    [
+     "Methods of execution",
+     [
+      "Guillotine",
+      "Garrotte",
+      "Firing squad",
+      "Electric chair"
+     ],
+     "France last used the guillotine in 1977. Spain last used the garrotte in 1974."
+    ],
+    [
+     "Medieval torture devices",
+     [
+      "Rack",
+      "Thumbscrew",
+      "Scold's bridle",
+      "Iron maiden"
+     ],
+     "The iron maiden is probably a myth. The famous examples were built in the 1800s."
+    ]
+   ]
+  },
+  {
+   "day": "2026-10-30",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Stephen King novels",
+     [
+      "Carrie",
+      "It",
+      "Misery",
+      "Cujo"
+     ],
+     "Carrie (1974) was King's first published novel. His wife rescued the first pages from the bin."
+    ],
+    [
+     "Creepy dolls",
+     [
+      "Chucky",
+      "Annabelle",
+      "M3GAN",
+      "Robert"
+     ],
+     "Robert is a real doll in a museum in Key West, Florida. Visitors are told to ask his permission before taking a photo."
+    ],
+    [
+     "In the film of The Shining",
+     [
+      "Twins",
+      "Typewriter",
+      "Hedge maze",
+      "Room 237"
+     ],
+     "Kubrick changed King's book: room 217 became room 237, and the topiary animals became a hedge maze."
+    ],
+    [
+     "Fictional horror towns",
+     [
+      "Derry",
+      "Haddonfield",
+      "Woodsboro",
+      "Silent Hill"
+     ],
+     "The towns of It, Halloween, Scream and Silent Hill. None of them exist."
+    ]
+   ]
+  },
+  {
+   "day": "2026-10-31",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Carved into jack-o'-lanterns",
+     [
+      "Pumpkin",
+      "Turnip",
+      "Swede",
+      "Mangelwurzel"
+     ],
+     "Ireland and Scotland carved turnips. Somerset still carves mangelwurzels for Punkie Night. Pumpkins took over in America."
+    ],
+    [
+     "At a Victorian séance",
+     [
+      "Medium",
+      "Ouija board",
+      "Planchette",
+      "Ectoplasm"
+     ],
+     "Some fake mediums made \"ectoplasm\" from cheesecloth hidden on their bodies."
+    ],
+    [
+     "Going door to door",
+     [
+      "Guising",
+      "Souling",
+      "Mumming",
+      "Trick-or-treating"
+     ],
+     "Souling: in medieval Britain, poor people went door to door offering prayers for the dead in return for soul cakes."
+    ],
+    [
+     "Infamous witch trials",
+     [
+      "Salem",
+      "Pendle",
+      "North Berwick",
+      "Würzburg"
+     ],
+     "From North Berwick in Scotland (1590) to Salem in Massachusetts (1692)."
+    ]
+   ]
+  },
+  {
+   "day": "2026-11-01",
+   "source": "launch week (built into the game)",
+   "groups": [
+    [
+     "Day of the Dead",
+     [
+      "Ofrenda",
+      "Marigolds",
+      "Sugar skull",
+      "Pan de muerto"
+     ],
+     "The bright colour and scent of marigolds are said to guide spirits home to the ofrenda, the family altar."
+    ],
+    [
+     "Preserved bodies you can visit",
+     [
+      "Lenin",
+      "Ötzi",
+      "Rosalia Lombardo",
+      "Jeremy Bentham"
+     ],
+     "Philosopher Jeremy Bentham asked to be preserved. His body sits in a glass case at University College London."
+    ],
+    [
+     "Famous cemeteries",
+     [
+      "Père Lachaise",
+      "Highgate",
+      "Recoleta",
+      "Glasnevin"
+     ],
+     "In Paris, London, Buenos Aires and Dublin. Karl Marx is buried at Highgate."
+    ],
+    [
+     "Dead___",
+     [
+      "Line",
+      "Lock",
+      "Pan",
+      "Beat"
+     ],
+     "At Andersonville prison camp in the US Civil War, guards shot any prisoner who crossed the \"dead line\"."
+    ]
+   ]
+  },
+  {
+   "day": "2026-11-30",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "Deadly diseases of history",
+     [
+      "Cholera",
+      "Smallpox",
+      "Typhus",
+      "Leprosy"
+     ],
+     "Smallpox is the only human disease ever wiped out. The World Health Organization declared it eradicated in 1980."
+    ],
+    [
+     "Jack the Ripper's canonical victims",
+     [
+      "Nichols",
+      "Chapman",
+      "Stride",
+      "Kelly"
+     ],
+     "Five women are counted as the Ripper's 'canonical' victims, all killed in Whitechapel in 1888. Mary Jane Kelly was the last."
+    ],
+    [
+     "Edinburgh's West Port murders",
+     [
+      "Burke",
+      "Hare",
+      "Knox",
+      "McDougal"
+     ],
+     "Burke and Hare sold their victims' bodies to anatomist Robert Knox. Burke was hanged in 1829, and his skeleton is still in Edinburgh University's Anatomical Museum."
+    ],
+    [
+     "___yard",
+     [
+      "Bone",
+      "Church",
+      "Scotland",
+      "Knacker"
+     ],
+     "Scotland Yard is named after Great Scotland Yard, the street where London's Metropolitan Police had their first headquarters in 1829."
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-01",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "Famous shipwrecks",
+     [
+      "Titanic",
+      "Lusitania",
+      "Mary Rose",
+      "Vasa"
+     ],
+     "The Swedish warship Vasa sank in 1628, less than a mile into her maiden voyage. She was raised almost intact in 1961."
+    ],
+    [
+     "Deadly volcanic eruptions",
+     [
+      "Vesuvius",
+      "Tambora",
+      "Krakatoa",
+      "Pelée"
+     ],
+     "Tambora's 1815 eruption in Indonesia cooled the planet, causing 1816's 'Year Without a Summer'."
+    ],
+    [
+     "Ghost ships",
+     [
+      "Mary Celeste",
+      "Flying Dutchman",
+      "Baychimo",
+      "Lady Lovibond"
+     ],
+     "The Mary Celeste was found drifting in the Atlantic in 1872 with nobody aboard. Her crew were never found."
+    ],
+    [
+     "___quake",
+     [
+      "Earth",
+      "Moon",
+      "Star",
+      "Youth"
+     ],
+     "Moonquakes are real: Apollo astronauts left seismometers that recorded them. 'Youthquake' was Oxford's Word of the Year for 2017."
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-02",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "Horror film directors",
+     [
+      "Carpenter",
+      "Craven",
+      "Romero",
+      "Hitchcock"
+     ],
+     "Hitchcock made Psycho (1960) for about $800,000, using the crew from his TV show to keep costs down."
+    ],
+    [
+     "A plague doctor's outfit",
+     [
+      "Beak",
+      "Cane",
+      "Gloves",
+      "Waxed coat"
+     ],
+     "The beak was stuffed with herbs and spices, which were thought to protect the doctor from the 'bad air' believed to spread plague."
+    ],
+    [
+     "Cursed objects",
+     [
+      "Hope Diamond",
+      "Busby Chair",
+      "Crying Boy",
+      "Dybbuk Box"
+     ],
+     "Busby's Stoop Chair has hung from the ceiling of Thirsk Museum since 1978, so nobody can ever sit in it again."
+    ],
+    [
+     "Death ___",
+     [
+      "Row",
+      "Wish",
+      "Valley",
+      "Rattle"
+     ],
+     "Death Valley holds the record for the hottest air temperature ever measured: 56.7°C (134°F), in July 1913."
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-03",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "Zombie films",
+     [
+      "28 Days Later",
+      "Zombieland",
+      "Train to Busan",
+      "World War Z"
+     ],
+     "28 Days Later (2002) was shot mostly on cheap digital camcorders, which gives it its grainy look."
+    ],
+    [
+     "Hammer Horror stars",
+     [
+      "Christopher Lee",
+      "Peter Cushing",
+      "Ingrid Pitt",
+      "Oliver Reed"
+     ],
+     "Christopher Lee and Peter Cushing first faced off as Dracula and Van Helsing in Hammer's Dracula (1958)."
+    ],
+    [
+     "Behind the birth of Frankenstein",
+     [
+      "Galvani",
+      "Aldini",
+      "Byron",
+      "Polidori"
+     ],
+     "Mary Shelley began Frankenstein in 1816 during a ghost-story contest with Lord Byron and John Polidori near Geneva."
+    ],
+    [
+     "___fall",
+     [
+      "Night",
+      "Rain",
+      "Pit",
+      "Wind"
+     ],
+     "A pitfall was originally a real trap: a hidden pit dug to catch animals."
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-04",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "In Bram Stoker's Dracula",
+     [
+      "Whitby",
+      "Transylvania",
+      "Renfield",
+      "Van Helsing"
+     ],
+     "Stoker found the name 'Dracula' in a book he read at Whitby's library in 1890."
+    ],
+    [
+     "Gruesome medical history",
+     [
+      "Leeches",
+      "Trepanning",
+      "Bloodletting",
+      "Lobotomy"
+     ],
+     "The inventor of the lobotomy, Egas Moniz, won the Nobel Prize for Medicine in 1949."
+    ],
+    [
+     "Notorious murder cases, 1870s to 1910",
+     [
+      "Crippen",
+      "Lizzie Borden",
+      "H. H. Holmes",
+      "Mary Ann Cotton"
+     ],
+     "Dr Crippen was the first suspect caught with the help of wireless telegraphy, in 1910, as he fled to Canada by ship."
+    ],
+    [
+     "Blood ___",
+     [
+      "Bank",
+      "Hound",
+      "Orange",
+      "Bath"
+     ],
+     "Blood oranges get their red colour from pigments that only develop when the nights are cold."
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-05",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "The Grim Reaper's look",
+     [
+      "Scythe",
+      "Hourglass",
+      "Black cloak",
+      "Skeleton"
+     ],
+     "The hourglass shows that time is running out. The scythe comes from the image of death 'harvesting' souls."
+    ],
+    [
+     "Dark Christmas folklore",
+     [
+      "Krampus",
+      "Yule Cat",
+      "Belsnickel",
+      "Mari Lwyd"
+     ],
+     "Iceland's Yule Cat is said to eat anyone who hasn't been given new clothes before Christmas."
+    ],
+    [
+     "Victorian mourning customs",
+     [
+      "Jet jewellery",
+      "Mourning veil",
+      "Stopped clocks",
+      "Covered mirrors"
+     ],
+     "Queen Victoria wore black for 40 years after Prince Albert died in 1861, until her own death in 1901."
+    ],
+    [
+     "___cracker",
+     [
+      "Nut",
+      "Safe",
+      "Fire",
+      "Wise"
+     ],
+     "The Nutcracker premiered in St Petersburg in December 1892 and was not a hit at first."
+    ]
+   ]
+  },
+  {
+   "day": "2026-12-06",
+   "source": "drafted 2026-11-28",
+   "groups": [
+    [
+     "Horror films named after creatures",
+     [
+      "The Birds",
+      "The Fly",
+      "Tarantula",
+      "Piranha"
+     ],
+     "For The Birds (1963), Hitchcock used trained real birds as well as mechanical ones."
+    ],
+    [
+     "Famous unsolved cases",
+     [
+      "Zodiac",
+      "Black Dahlia",
+      "Dyatlov Pass",
+      "D. B. Cooper"
+     ],
+     "Nine hikers died at Dyatlov Pass in Russia's Ural Mountains in 1959. In 2020, Russian investigators blamed an avalanche."
+    ],
+    [
+     "Phobias",
+     [
+      "Taphophobia",
+      "Coulrophobia",
+      "Necrophobia",
+      "Nyctophobia"
+     ],
+     "Fear of being buried alive (taphophobia) led Victorians to patent 'safety coffins' fitted with bells."
+    ],
+    [
+     "___ Mary",
+     [
+      "Bloody",
+      "Typhoid",
+      "Proud",
+      "Hail"
+     ],
+     "'Typhoid Mary' was Mary Mallon, a cook who carried typhoid without falling ill. She spent more than 25 years in forced quarantine in New York."
+    ]
+   ]
+  }
+ ]
+}
