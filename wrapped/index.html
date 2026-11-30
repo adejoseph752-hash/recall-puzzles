@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
+<title>2026 Wrapped</title>
+<meta property="og:title" content="2026 Wrapped">
+<meta property="og:description" content="London's biggest End of Year Conversation Party. Vote on the year's biggest takes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --bg:#0B0B0C; --card:#16161A; --line:#2A2A31; --ink:#FFFFFF; --soft:#D6D6DA; --muted:#A4A4AC;
+  --green:#1DB954; --red:#E5383B; --redtext:#FF6B6E;
+  --agreebg:rgba(29,185,84,.15); --disagreebg:rgba(229,56,59,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+.view{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+
+/* Welcome */
+#vWelcome{align-items:center;text-align:center;gap:20px}
+.hosts{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wordmark{margin:0;font-weight:900;font-size:clamp(56px,17vw,84px);line-height:.9;letter-spacing:-.02em;color:var(--green);text-transform:uppercase}
+.strap{margin:0;font-size:17px;font-weight:700}
+.when{margin:-12px 0 0;font-size:14px;color:var(--muted)}
+.how{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;margin:4px 0}
+.step{display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.step b{flex:none;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:var(--green);color:var(--bg);font-weight:900;font-size:18px}
+.step span{font-size:16px;font-weight:600;line-height:1.35}
+.step em{font-style:normal;color:var(--green);font-weight:800}
+.step i{font-style:normal;color:var(--redtext);font-weight:800}
+.cta{width:100%;min-height:60px;border:0;border-radius:999px;background:var(--green);color:var(--bg);font-size:19px;font-weight:900}
+.fine{margin:0;font-size:13px;color:var(--muted)}
+
+/* List */
+.top{text-align:center;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.top h1{margin:0;font-size:30px;font-weight:900;line-height:1;color:var(--green);text-transform:uppercase}
+.top p{margin:0;font-size:14px;color:var(--soft)}
+.tally{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px;font-weight:800}
+.pill{padding:6px 12px;border-radius:999px}
+.pill.a{background:var(--green);color:var(--bg)}
+.pill.d{background:var(--red);color:#fff}
+.pill.t{border:1.5px solid var(--line);color:var(--muted)}
+.unlock{margin:10px 0 2px;padding:10px 12px;border-radius:12px;text-align:center;font-size:14px;font-weight:700;background:rgba(29,185,84,.12);color:var(--green)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:stretch;gap:8px;padding:8px 8px 8px 4px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.row.agree{background:var(--agreebg);border-color:var(--green)}
+.row.disagree{background:var(--disagreebg);border-color:var(--red)}
+.open{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;background:none;border:0;color:inherit;padding:6px 8px;border-radius:12px}
+.open .tp{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.open .tx{font-size:15px;font-weight:700;line-height:1.3}
+.open .see{font-size:12px;font-weight:700;color:var(--muted)}
+.row.agree .open .see,.row.disagree .open .see{color:var(--soft)}
+.votes{flex:none;width:92px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.vb{min-height:40px;border-radius:999px;font-size:13px;font-weight:900;background:transparent}
+.vb.a{border:1.5px solid var(--green);color:var(--green)}
+.vb.d{border:1.5px solid var(--red);color:var(--redtext)}
+.vb.a.on{background:var(--green);color:var(--bg)}
+.vb.d.on{background:var(--red);color:#fff;border-color:var(--red)}
+.row.agree .vb.d:not(.on),.row.disagree .vb.a:not(.on){opacity:.4}
+.foot{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.sync{margin:8px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:var(--redtext)}
+
+/* Take */
+#vTake{align-items:center;text-align:center;gap:16px}
+.back{align-self:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:800}
+.tcard{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 20px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.ttopic{padding:6px 12px;border-radius:999px;border:1.5px solid #fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ttext{margin:0;font-size:clamp(28px,8.4vw,38px);font-weight:900;line-height:1.08}
+.tq{margin:0;font-size:16px;color:var(--soft)}
+.locked{display:flex;flex-direction:column;gap:8px;align-items:center}
+.locked strong{font-size:20px;font-weight:900}
+.locked span{font-size:15px;color:var(--soft)}
+.res{width:100%;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;height:48px;border-radius:999px;overflow:hidden;background:var(--line);font-weight:900;font-size:15px}
+.bar span{display:grid;place-items:center;white-space:nowrap;overflow:hidden;transition:width .5s}
+.bar .a{background:var(--green);color:var(--bg)}
+.bar .d{background:var(--red);color:#fff}
+.resline{margin:0;font-size:14px;font-weight:700;color:var(--soft)}
+.changed{margin:0;font-size:14px;font-weight:800;color:var(--green)}
+.mine{width:100%;display:flex;flex-direction:column;gap:8px}
+.mine p{margin:0;font-size:14px;font-weight:700}
+.mine .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mine .vb{min-height:60px;font-size:18px}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="view" id="vWelcome" aria-labelledby="wTitle">
+  <div class="hosts">WhatInTheWorld × Sòrò Social</div>
+  <h1 class="wordmark" id="wTitle">2026<br>Wrapped</h1>
+  <p class="strap">London's biggest End of Year Conversation Party</p>
+  <p class="when">Tue 8 Dec · Amersham Arms, New Cross</p>
+  <div class="how">
+    <div class="step"><b>1</b><span>You'll see <strong id="nTakes">10</strong> takes on 2026. Vote <em>agree</em> or <i>disagree</i> on each one.</span></div>
+    <div class="step"><b>2</b><span>Voted on them all? Tap any take to see how the room voted.</span></div>
+    <div class="step"><b>3</b><span>Go and talk about them. Changed your mind? Change your vote any time.</span></div>
+  </div>
+  <button class="cta" type="button" id="start">See the takes</button>
+  <p class="fine">Votes are anonymous. No sign-up needed.</p>
+</section>
+
+<section class="view" id="vList" hidden aria-labelledby="lTitle">
+  <div class="top">
+    <h1 id="lTitle">My 2026 takes</h1>
+    <p>Vote on every take, then show people your card 👀</p>
+    <div class="tally" aria-live="polite">
+      <span class="pill a" id="cA">0 agree</span>
+      <span class="pill d" id="cD">0 disagree</span>
+      <span class="pill t" id="cT">10 to go</span>
+    </div>
+    <p class="unlock" id="unlock" hidden>All done 🎉 Tap any take to see how the room voted.</p>
+  </div>
+  <ul class="list" id="list"></ul>
+  <p class="sync" id="sync" hidden role="status"></p>
+  <p class="foot">You can change your vote any time.</p>
+</section>
+
+<section class="view" id="vTake" hidden aria-labelledby="tText">
+  <button class="back" type="button" id="back">← All takes</button>
+  <div class="tcard">
+    <span class="ttopic" id="tTopic"></span>
+    <h1 class="ttext" id="tText"></h1>
+    <p class="tq" id="tQ" hidden></p>
+    <div class="locked" id="tLocked" hidden>
+      <strong>Results unlock when you've voted on every take</strong>
+      <span id="tLeft"></span>
+    </div>
+    <div class="res" id="tRes" hidden aria-live="polite">
+      <div class="bar" id="tBar"><span class="a" id="tBarA"></span><span class="d" id="tBarD"></span></div>
+      <p class="resline" id="tLine"></p>
+      <p class="changed" id="tChanged" hidden></p>
+    </div>
+  </div>
+  <div class="mine">
+    <p id="tMine">Where do you stand?</p>
+    <div class="two">
+      <button class="vb a" type="button" id="tAgree">Agree</button>
+      <button class="vb d" type="button" id="tDisagree">Disagree</button>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ---------- The takes: edit this list to change what guests vote on ---------- */
+const TAKES = [
+  {topic: "Social media", text: "Access to social media should be a human right."},
+  {topic: "AI & work", text: "If AI made work optional, I'd happily never work again."},
+  {topic: "Feminism", text: "Modern feminism is pushing young men into the manosphere."},
+  {topic: "Woke", text: "The woke era did more harm than good."},
+  {topic: "Viral quote", text: "“I want a man I can turn my brain off around.”", q: "Agree = relatable. Disagree = red flag 🚩"},
+  {topic: "Marriage", text: "Marriage benefits men more than women."},
+  {topic: "Gen Z", text: "Gen Z are more conservative than their parents."},
+  {topic: "Dating", text: "Men have stopped approaching women, and they're right to."},
+  {topic: "Money", text: "Nobody should be allowed to become a trillionaire."},
+  {topic: "Parents", text: "Our parents did the best they could with what they knew."}
+];
+const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
+
+/* ---------- Storage on this phone ---------- */
+const mem = {};
+const store = {
+  get(k){ try { const v = localStorage.getItem(k); return v === null ? mem[k] : JSON.parse(v); } catch (e) { return mem[k]; } },
+  set(k, v){ mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function deviceId(){
+  let d = store.get("wr_device");
+  if (!d){ const a = new Uint8Array(12); crypto.getRandomValues(a); d = Array.from(a, x => (x % 36).toString(36)).join(""); store.set("wr_device", d); }
+  return d;
+}
+let votes = store.get("wr_votes") || {};      // {takeIndex: "agree" | "disagree"}
+let pending = store.get("wr_pending") || {};  // votes not yet saved online
+let results = {};                              // {takeIndex: {agree, disagree, changed}}
+let current = null, poll = null;
+
+const $ = id => document.getElementById(id);
+const done = () => TAKES.every((_, i) => votes[i]);
+const count = v => Object.values(votes).filter(x => x === v).length;
+
+/* ---------- Supabase ---------- */
+async function sb(path, opts = {}){
+  const r = await fetch(SB.url + "/rest/v1/" + path, Object.assign({}, opts, {headers: Object.assign({apikey: SB.key, "Content-Type": "application/json"}, opts.headers || {})}));
+  if (!r.ok) throw new Error(r.status);
+  return r.status === 204 || r.status === 201 ? null : r.json();
+}
+async function flush(){
+  const items = Object.entries(pending);
+  if (!items.length) return;
+  const dev = deviceId(), sent = Object.assign({}, pending);
+  try {
+    await sb("wrapped_votes?on_conflict=device,take", {method: "POST", headers: {Prefer: "resolution=merge-duplicates,return=minimal"}, body: JSON.stringify(items.map(([t, v]) => ({device: dev, take: +t, vote: v})))});
+    for (const [t, v] of Object.entries(sent)) if (pending[t] === v) delete pending[t];
+    store.set("wr_pending", pending); $("sync").hidden = true;
+  } catch (e) {
+    $("sync").textContent = "Your votes are saved on your phone and will send when the signal's back.";
+    $("sync").hidden = false;
+  }
+}
+async function loadResults(){
+  try {
+    const rows = await sb("wrapped_results?select=take,agree,disagree,changed");
+    results = {}; rows.forEach(r => results[r.take] = r); return true;
+  } catch (e) { return false; }
+}
+
+/* ---------- Voting ---------- */
+function vote(i, v){
+  const was = votes[i];
+  if (was === v) return;                      // already your vote
+  votes[i] = v; pending[i] = v;
+  store.set("wr_votes", votes); store.set("wr_pending", pending);
+  renderList(); if (current === i) renderTake();
+  flush();
+}
+
+/* ---------- Views ---------- */
+function show(id){
+  ["vWelcome", "vList", "vTake"].forEach(v => $(v).hidden = v !== id);
+  window.scrollTo(0, 0);
+}
+function renderList(){
+  const a = count("agree"), d = count("disagree"), left = TAKES.length - a - d;
+  $("cA").textContent = a + " agree"; $("cD").textContent = d + " disagree";
+  $("cT").textContent = left + " to go"; $("cT").hidden = left === 0;
+  $("unlock").hidden = !done();
+  const ul = $("list"); ul.textContent = "";
+  TAKES.forEach((t, i) => {
+    const v = votes[i], li = document.createElement("li");
+    li.className = "row" + (v ? " " + v : "");
+    const open = document.createElement("button");
+    open.type = "button"; open.className = "open";
+    open.setAttribute("aria-label", t.text + (done() ? ". See how the room voted" : ""));
+    const tp = document.createElement("span"); tp.className = "tp"; tp.textContent = t.topic;
+    const tx = document.createElement("span"); tx.className = "tx"; tx.textContent = t.text;
+    open.append(tp, tx);
+    if (done()){ const see = document.createElement("span"); see.className = "see"; see.textContent = "See how the room voted →"; open.append(see); }
+    open.onclick = () => { location.hash = "take-" + (i + 1); };
+    const box = document.createElement("div"); box.className = "votes";
+    [["agree", "a", "Agree"], ["disagree", "d", "Disagree"]].forEach(([val, cls, label]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "vb " + cls + (v === val ? " on" : "");
+      b.textContent = label; b.setAttribute("aria-pressed", v === val ? "true" : "false");
+      b.setAttribute("aria-label", label + ": " + t.text);
+      b.onclick = () => vote(i, val);
+      box.append(b);
+    });
+    li.append(open, box); ul.append(li);
+  });
+}
+function renderTake(){
+  const i = current, t = TAKES[i], v = votes[i], left = TAKES.filter((_, k) => !votes[k]).length;
+  $("tTopic").textContent = t.topic; $("tText").textContent = t.text;
+  $("tQ").hidden = !t.q; $("tQ").textContent = t.q || "";
+  $("tLocked").hidden = done(); $("tRes").hidden = !done();
+  $("tLeft").textContent = left + " take" + (left === 1 ? "" : "s") + " left to vote on.";
+  $("tMine").textContent = v ? (done() ? "You " + v + ". Changed your mind?" : "You " + v + ".") : "Where do you stand?";
+  $("tAgree").className = "vb a" + (v === "agree" ? " on" : ""); $("tAgree").setAttribute("aria-pressed", v === "agree");
+  $("tDisagree").className = "vb d" + (v === "disagree" ? " on" : ""); $("tDisagree").setAttribute("aria-pressed", v === "disagree");
+  if (done()) renderResult();
+}
+function renderResult(){
+  const r = results[current];
+  if (!r){ $("tBarA").style.width = "50%"; $("tBarD").style.width = "50%"; $("tBarA").textContent = ""; $("tBarD").textContent = ""; $("tLine").textContent = "Loading the room's votes…"; $("tChanged").hidden = true; return; }
+  const a = +r.agree, d = +r.disagree, n = a + d, pa = n ? Math.round(a / n * 100) : 50, pd = 100 - pa;
+  $("tBarA").style.width = pa + "%"; $("tBarD").style.width = pd + "%";
+  $("tBarA").textContent = pa >= 18 ? pa + "% agree" : ""; $("tBarD").textContent = pd >= 18 ? pd + "% disagree" : "";
+  $("tLine").textContent = n + (n === 1 ? " person has" : " people have") + " voted · " + a + " agree · " + d + " disagree";
+  $("tChanged").hidden = !+r.changed;
+  $("tChanged").textContent = r.changed + (+r.changed === 1 ? " person has" : " people have") + " changed their mind on this one 🔄";
+}
+async function refreshResults(){
+  if (current === null || !done()) return;
+  if (!(await loadResults()) && !results[current]) $("tLine").textContent = "Couldn't load the room's votes. Trying again…";
+  else renderResult();
+}
+
+/* ---------- Routing (so the phone's back button works) ---------- */
+function route(){
+  clearInterval(poll); poll = null; renderList();
+  const m = location.hash.match(/^#take-(\d+)$/);
+  if (m && TAKES[m[1] - 1]){
+    current = m[1] - 1; renderTake(); show("vTake");
+    if (done()){ flush().then(refreshResults); poll = setInterval(refreshResults, 5000); }
+  } else if (location.hash === "#takes"){
+    current = null; renderList(); show("vList");
+  } else {
+    current = null; show(Object.keys(votes).length ? "vList" : "vWelcome"); renderList();
+    if (Object.keys(votes).length) history.replaceState(null, "", "#takes");
+  }
+}
+$("start").onclick = () => { location.hash = "takes"; };
+$("back").onclick = () => { location.hash = "takes"; };
+$("tAgree").onclick = () => vote(current, "agree");
+$("tDisagree").onclick = () => vote(current, "disagree");
+$("nTakes").textContent = TAKES.length;
+window.addEventListener("hashchange", route);
+window.addEventListener("online", flush);
+route(); flush();
+</script>
+</body>
+</html>
