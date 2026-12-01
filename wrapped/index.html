@@ -74,14 +74,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .pill.d{background:var(--red);color:#fff}
 .pill.t{border:1.5px solid var(--line);color:var(--muted)}
 .unlock{margin:10px 0 2px;padding:10px 12px;border-radius:12px;text-align:center;font-size:14px;font-weight:700;background:rgba(29,185,84,.12);color:var(--green)}
-.open .tx{font-size:15.5px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:stretch;gap:8px;padding:8px 8px 8px 4px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.row{display:flex;align-items:stretch;gap:8px;padding:10px 8px 10px 4px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
 .row.agree{background:var(--agreebg);border-color:var(--green)}
 .row.disagree{background:var(--disagreebg);border-color:var(--red)}
 .open{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;background:none;border:0;color:inherit;padding:6px 8px;border-radius:12px}
 .open .tp{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.open .tx{font-size:15px;font-weight:700;line-height:1.3}
+.open .tx{font-size:19px;font-weight:900;line-height:1.12;text-transform:uppercase;letter-spacing:-.01em}
 .open .see{font-size:12px;font-weight:700;color:var(--muted)}
 .row.agree .open .see,.row.disagree .open .see{color:var(--soft)}
 .votes{flex:none;width:92px;display:flex;flex-direction:column;justify-content:center;gap:6px}
@@ -99,7 +98,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .back{align-self:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:800}
 .tcard{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 20px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
 .ttopic{padding:6px 12px;border-radius:999px;border:1.5px solid #fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.ttext{margin:0;font-size:clamp(28px,8.4vw,38px);font-weight:900;line-height:1.08}
+.ttext{margin:0;font-size:clamp(28px,8.4vw,38px);font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
 .tq{margin:0;font-size:16px;color:var(--soft)}
 .locked{display:flex;flex-direction:column;gap:8px;align-items:center}
 .locked strong{font-size:20px;font-weight:900}
@@ -138,7 +137,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <section class="view" id="vList" hidden aria-labelledby="lTitle">
   <div class="top">
     <h1 id="lTitle">The takes</h1>
-    <p class="instr"><b>Vote on every take.</b> Then go and discuss your hottest ones with someone who disagrees 🔥</p>
+    <p class="instr"><b>Vote.</b> Find someone who disagrees. <b>Discuss your hottest takes.</b> 🔥</p>
     <div class="tally" aria-live="polite">
       <span class="pill a" id="cA">0 agree</span>
       <span class="pill d" id="cD">0 disagree</span>
