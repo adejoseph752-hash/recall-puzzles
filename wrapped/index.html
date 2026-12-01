@@ -66,6 +66,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .top{text-align:center;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .top h1{margin:0;font-size:30px;font-weight:900;line-height:1;color:var(--green);text-transform:uppercase}
 .top p{margin:0;font-size:14px;color:var(--soft)}
+.top p.instr{font-size:16px;line-height:1.4;color:var(--ink)}
+.top p.instr b{color:var(--green)}
 .tally{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:13px;font-weight:800}
 .pill{padding:6px 12px;border-radius:999px}
 .pill.a{background:var(--green);color:var(--bg)}
@@ -135,8 +137,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 
 <section class="view" id="vList" hidden aria-labelledby="lTitle">
   <div class="top">
-    <h1 id="lTitle">My takes</h1>
-    <p>Vote on every take to unlock how the room voted. Change your mind any time 👀</p>
+    <h1 id="lTitle">The takes</h1>
+    <p class="instr"><b>Vote on every take.</b> Then go and discuss your hottest ones with someone who disagrees 🔥</p>
     <div class="tally" aria-live="polite">
       <span class="pill a" id="cA">0 agree</span>
       <span class="pill d" id="cD">0 disagree</span>
