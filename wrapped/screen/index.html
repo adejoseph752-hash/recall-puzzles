@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2026 Wrapped · Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap">
+<style>
+:root{--bg:#0B0B0C;--card:#16161A;--line:#2A2A31;--ink:#FFFFFF;--soft:#D6D6DA;--muted:#A4A4AC;--green:#1DB954;--red:#E5383B;--redtext:#FF6B6E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.stage{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vh;padding:4vh 4vw 3vh}
+.q{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1vh}
+.q .brand{font-weight:900;font-size:2.6vh;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.q h1{margin:0;font-weight:900;font-size:5.2vh;line-height:1.1;max-width:28ch}
+.q h1 span{color:var(--muted);font-weight:800;font-size:.6em;display:block;margin-top:.6vh}
+.cloud{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:1.2vh 2.4vw;overflow:hidden;padding:1vh 2vw}
+.w{font-weight:900;line-height:1;white-space:nowrap;cursor:pointer;border:0;background:none;padding:.3vh .4vw;border-radius:10px;font-family:inherit;transition:font-size .6s ease}
+.w:hover{outline:2px dashed var(--line)}
+.w.new{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
+.empty{color:var(--muted);font-size:3.4vh;font-weight:800;text-align:center}
+.bottom{display:flex;align-items:center;justify-content:center;gap:3vw}
+.qr{width:16vh;height:16vh;background:#fff;border-radius:1.4vh;padding:1.2vh;display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:100%!important}
+.join{display:flex;flex-direction:column;gap:.8vh}
+.join b{font-size:3.4vh;font-weight:900}
+.join span{font-size:2.6vh;font-weight:800;color:var(--soft)}
+.count{font-size:2.4vh;font-weight:800;color:var(--green)}
+.host{position:fixed;right:1vw;bottom:1vh;font-size:12px;color:#55555c}
+.host button{background:none;border:0;color:#77777f;font:inherit;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.w.new{animation:none}.w{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="q">
+    <div class="brand">2026 Wrapped</div>
+    <h1>How would you describe the socio-political state of the world right now?<span>(in one word)</span></h1>
+  </div>
+  <div class="cloud" id="cloud" aria-live="polite"><p class="empty">Waiting for the first word…</p></div>
+  <div class="bottom">
+    <div class="qr" id="qr" aria-label="QR code to join"></div>
+    <div class="join">
+      <b>Scan to add your word</b>
+      <span>play.whatintheworldgames.com/wrapped</span>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+</div>
+<div class="host"><span id="hiddenInfo"></span> Click a word to hide it from the screen.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
+const JOIN = "https://play.whatintheworldgames.com/wrapped/";
+const COLOURS = ["#1DB954", "#FFFFFF", "#FF6B6E", "#D6D6DA", "#1DB954", "#FFFFFF"];
+const $ = id => document.getElementById(id);
+let hidden = []; try { hidden = JSON.parse(localStorage.getItem("wr_hidden") || "[]"); } catch (e) {}
+let first = true;
+
+try { new QRCode($("qr"), {text: JOIN, width: 400, height: 400, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); }
+catch (e) { $("qr").textContent = "QR"; }
+
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+
+function saveHidden(){ try { localStorage.setItem("wr_hidden", JSON.stringify(hidden)); } catch (e) {} showHiddenInfo(); }
+function showHiddenInfo(){
+  const el = $("hiddenInfo"); el.textContent = "";
+  if (!hidden.length) return;
+  el.append(hidden.length + " hidden · ");
+  const b = document.createElement("button"); b.type = "button"; b.textContent = "show all";
+  b.onclick = () => { hidden = []; saveHidden(); load(); }; el.append(b, " ·");
+}
+
+function render(rows){
+  rows = rows.filter(r => !hidden.includes(r.word)).slice(0, 70);
+  const total = rows.reduce((a, r) => a + +r.n, 0);
+  $("count").textContent = total ? total + (total === 1 ? " answer" : " answers") + " so far" : "";
+  const cloud = $("cloud");
+  if (!rows.length){ cloud.innerHTML = '<p class="empty">Waiting for the first word…</p>'; first = false; return; }
+  const max = Math.max(...rows.map(r => +r.n));
+  // Biggest words sit in the middle; the rest spread around them.
+  const sorted = rows.slice().sort((a, b) => b.n - a.n || hash(a.word) - hash(b.word));
+  const arranged = [];
+  sorted.forEach((r, i) => i % 2 ? arranged.push(r) : arranged.unshift(r));
+  // Reuse each word's element so the screen updates smoothly and stays clickable.
+  const old = new Map([...cloud.querySelectorAll(".w")].map(el => [el.dataset.word, el]));
+  cloud.querySelectorAll(".empty").forEach(el => el.remove());
+  const scale = rows.length > 40 ? .6 : rows.length > 20 ? .75 : 1;
+  arranged.forEach(r => {
+    let b = old.get(r.word);
+    if (!b){
+      b = document.createElement("button");
+      b.type = "button"; b.className = "w"; b.textContent = r.word; b.dataset.word = r.word;
+      b.style.color = COLOURS[hash(r.word) % COLOURS.length];
+      b.onclick = () => { hidden.push(r.word); saveHidden(); b.remove(); load(); };
+      if (!first) b.classList.add("new");
+    }
+    old.delete(r.word);
+    b.style.fontSize = ((2.8 + 8.2 * Math.sqrt(+r.n / max)) * scale).toFixed(1) + "vh";
+    b.title = r.n + (r.n == 1 ? " person" : " people") + " · click to hide";
+    cloud.append(b);
+  });
+  old.forEach(el => el.remove());
+  first = false;
+}
+
+let last = [];
+async function load(){
+  try {
+    const r = await fetch(SB.url + "/rest/v1/wrapped_word_counts?select=word,n", {headers: {apikey: SB.key}});
+    if (!r.ok) throw 0;
+    last = await r.json();
+  } catch (e) {}
+  render(last);
+}
+showHiddenInfo(); load(); setInterval(load, 3000);
+</script>
+</body>
+</html>
