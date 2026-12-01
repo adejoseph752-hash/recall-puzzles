@@ -75,21 +75,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .pill.t{border:1.5px solid var(--line);color:var(--muted)}
 .unlock{margin:10px 0 2px;padding:10px 12px;border-radius:12px;text-align:center;font-size:14px;font-weight:700;background:rgba(29,185,84,.12);color:var(--green)}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:stretch;gap:8px;padding:10px 8px 10px 4px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
-.row.agree{background:var(--agreebg);border-color:var(--green)}
-.row.disagree{background:var(--disagreebg);border-color:var(--red)}
-.open{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;background:none;border:0;color:inherit;padding:6px 8px;border-radius:12px}
-.open .tp{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.open .tx{font-size:19px;font-weight:900;line-height:1.12;text-transform:uppercase;letter-spacing:-.01em}
-.open .see{font-size:12px;font-weight:700;color:var(--muted)}
-.row.agree .open .see,.row.disagree .open .see{color:var(--soft)}
-.votes{flex:none;width:92px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.row{display:flex;flex-direction:column;gap:12px;padding:14px 14px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);transition:background .25s,border-color .25s}
+.open{display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;color:inherit;padding:0;border-radius:10px}
+.open .tx{font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em;color:var(--green)}
+.open .see{font-size:12.5px;font-weight:800;color:var(--muted)}
+.votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vb{min-height:40px;border-radius:999px;font-size:13px;font-weight:900;background:transparent}
+.row .vb{min-height:44px;font-size:15px}
 .vb.a{border:1.5px solid var(--green);color:var(--green)}
 .vb.d{border:1.5px solid var(--red);color:var(--redtext)}
 .vb.a.on{background:var(--green);color:var(--bg)}
 .vb.d.on{background:var(--red);color:#fff;border-color:var(--red)}
-.row.agree .vb.d:not(.on),.row.disagree .vb.a:not(.on){opacity:.4}
+/* Voted rows go solid: green for agree, red for disagree */
+.row.agree{background:var(--green);border-color:var(--green)}
+.row.agree .tx,.row.agree .see{color:#0B0B0C}
+.row.agree .vb.a.on{background:#0B0B0C;color:var(--green);border-color:#0B0B0C}
+.row.agree .vb.d{border-color:rgba(11,11,12,.4);color:#0B0B0C;opacity:.6}
+.row.disagree{background:var(--red);border-color:var(--red)}
+.row.disagree .tx,.row.disagree .see{color:#FFFFFF}
+.row.disagree .vb.d.on{background:#0B0B0C;color:var(--redtext);border-color:#0B0B0C}
+.row.disagree .vb.a{border-color:rgba(255,255,255,.55);color:#FFFFFF;opacity:.7}
+@media (prefers-reduced-motion:reduce){.row{transition:none}}
 .foot{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
 .sync{margin:8px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:var(--redtext)}
 
