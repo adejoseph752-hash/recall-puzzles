@@ -50,7 +50,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .mywords span{display:inline-block;margin:2px 3px;padding:4px 10px;border-radius:999px;background:var(--green);color:var(--bg);font-weight:800}
 .cta.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
 .cta2{width:100%;min-height:60px;border:0;border-radius:999px;background:var(--green);color:var(--bg);font-size:19px;font-weight:900}
-.addword{display:block;margin:12px auto 0;background:none;border:0;color:var(--green);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.more{margin-top:18px;padding:18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.more h2{margin:0;font-size:17px;font-weight:900}
+.sentw{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sentw span{padding:5px 12px;border-radius:999px;background:#26262C;color:var(--muted);font-weight:800;font-size:15px}
+.morerow{width:100%;display:flex;gap:8px}
+.morerow input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;font-weight:700;text-align:center}
+.morerow input:focus{outline:none;border-color:var(--green)}
+.morerow button{flex:none;min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--green);color:var(--bg);font-weight:900;font-size:16px}
+.morerow input:disabled,.morerow button:disabled{opacity:.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .others b{color:var(--green);font-weight:800}
 
 /* List */
@@ -118,12 +127,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
     <span class="askhint">(in one word)</span>
     <input id="word" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. unhinged" aria-describedby="wordMsg">
     <p class="wordmsg" id="wordMsg" role="alert"></p>
-    <p class="mywords" id="mywords" hidden></p>
     <p class="others" id="others" hidden></p>
-    <button class="cta" type="submit" id="sendBtn">Send to the big screen</button>
-    <button class="cta2" type="button" id="toTakes" hidden>See the takes →</button>
+    <button class="cta" type="submit">Send &amp; see the takes →</button>
   </form>
-  <p class="fine">Your words go up on the big screen. No names. Up to 5 each.</p>
+  <p class="fine">Your word goes up on the big screen. No names.</p>
 </section>
 
 <section class="view" id="vList" hidden aria-labelledby="lTitle">
@@ -140,7 +147,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
   <ul class="list" id="list"></ul>
   <p class="sync" id="sync" hidden role="status"></p>
   <p class="foot">You can change your vote any time.</p>
-  <button class="addword" type="button" id="addWord">+ Add a word to the big screen</button>
+  <form class="more" id="moreForm" novalidate aria-labelledby="moreH">
+    <h2 id="moreH">Your words on the big screen</h2>
+    <p class="sentw" id="sentw"></p>
+    <label for="moreWord" class="sr">Add another word</label>
+    <div class="morerow">
+      <input id="moreWord" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Add another word">
+      <button type="submit" id="moreBtn">Send</button>
+    </div>
+    <p class="wordmsg" id="moreMsg" role="alert"></p>
+  </form>
 </section>
 
 <section class="view" id="vTake" hidden aria-labelledby="tText">
@@ -251,17 +267,21 @@ async function sendWords(){
   } catch (e) {}
 }
 function renderWords(){
-  const el = $("mywords"); el.textContent = "";
-  if (myWords.length){
-    el.append("Sent ✅ ");
-    myWords.forEach(w => { const sp = document.createElement("span"); sp.textContent = w; el.append(sp); });
-  }
-  el.hidden = !myWords.length;
+  const el = $("sentw"); el.textContent = "";
+  myWords.forEach(w => { const sp = document.createElement("span"); sp.textContent = w; el.append(sp); });
   const full = myWords.length >= MAXWORDS;
-  $("word").disabled = full; $("sendBtn").disabled = full;
-  $("sendBtn").textContent = full ? "That's your 5 words!" : myWords.length ? "Send another word" : "Send to the big screen";
-  $("sendBtn").className = "cta" + (myWords.length ? " ghost" : "");
-  $("toTakes").hidden = !myWords.length;
+  $("moreWord").disabled = full; $("moreBtn").disabled = full;
+  $("moreWord").placeholder = full ? "That's your 5 words!" : "Add another word";
+}
+function addWord(w, msg){
+  w = w.trim().replace(/\s+/g, " ").toLowerCase();
+  if (!w){ msg.textContent = "Give us one word first 🙂"; return false; }
+  if (w.split(" ").length > 2 || w.length > 24){ msg.textContent = "Just one word!"; return false; }
+  if (myWords.length >= MAXWORDS) return false;
+  msg.textContent = "";
+  myWords.push(w); pendingWords.push(w);
+  store.set("wr_words", myWords); store.set("wr_words_pending", pendingWords);
+  renderWords(); sendWords(); return true;
 }
 async function loadOthers(){
   try {
@@ -277,18 +297,13 @@ let exi = 0;
 setInterval(() => { exi = (exi + 1) % EXAMPLES.length; $("word").placeholder = "e.g. " + EXAMPLES[exi]; }, 2200);
 $("wordForm").onsubmit = e => {
   e.preventDefault();
-  const w = $("word").value.trim().replace(/\s+/g, " ").toLowerCase();
-  const msg = $("wordMsg");
-  if (myWords.length >= MAXWORDS) return;
-  if (!w){ msg.textContent = "Give us one word first 🙂"; $("word").focus(); return; }
-  if (w.split(" ").length > 2 || w.length > 24){ msg.textContent = "Just one word!"; $("word").focus(); return; }
-  msg.textContent = ""; $("word").value = "";
-  myWords.push(w); pendingWords.push(w);
-  store.set("wr_words", myWords); store.set("wr_words_pending", pendingWords);
-  renderWords(); sendWords(); loadOthers();
+  if (addWord($("word").value, $("wordMsg"))){ $("word").value = ""; location.hash = "takes"; }
+  else $("word").focus();
 };
-$("toTakes").onclick = () => { location.hash = "takes"; };
-$("addWord").onclick = () => { location.hash = "word"; };
+$("moreForm").onsubmit = e => {
+  e.preventDefault();
+  if (addWord($("moreWord").value, $("moreMsg"))) $("moreWord").value = "";
+};
 
 /* ---------- Voting ---------- */
 function vote(i, v){
@@ -362,17 +377,17 @@ async function refreshResults(){
 
 /* ---------- Routing (so the phone's back button works) ---------- */
 function route(){
-  clearInterval(poll); poll = null; renderList();
+  clearInterval(poll); poll = null; renderList(); renderWords();
   const m = location.hash.match(/^#take-(\d+)$/);
   if (m && TAKES[m[1] - 1] && myWords.length){
     current = m[1] - 1; renderTake(); show("vTake");
     if (done()){ flush().then(refreshResults); poll = setInterval(refreshResults, 5000); }
   } else if (location.hash === "#takes" && myWords.length){
     current = null; show("vList");
-  } else if (myWords.length && location.hash !== "#word"){
+  } else if (myWords.length){
     current = null; show("vList"); history.replaceState(null, "", "#takes");
   } else {
-    current = null; renderWords(); show("vWelcome"); loadOthers();
+    current = null; show("vWelcome"); loadOthers();
   }
 }
 $("back").onclick = () => { location.hash = "takes"; };
