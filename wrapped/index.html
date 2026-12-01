@@ -73,12 +73,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .pill.a{background:var(--green);color:var(--bg)}
 .pill.d{background:var(--red);color:#fff}
 .pill.t{border:1.5px solid var(--line);color:var(--muted)}
-.unlock{margin:10px 0 2px;padding:10px 12px;border-radius:12px;text-align:center;font-size:14px;font-weight:700;background:rgba(29,185,84,.12);color:var(--green)}
+.unlock{margin:10px 0 2px;padding:12px 14px;border-radius:14px;text-align:center;font-size:16px;font-weight:800;background:var(--green);color:#0B0B0C}
+.unlock b{font-weight:900}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .row{display:flex;flex-direction:column;gap:12px;padding:14px 14px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);transition:background .25s,border-color .25s}
 .open{display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;color:inherit;padding:0;border-radius:10px}
 .open .tx{font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em;color:var(--green)}
-.open .see{font-size:12.5px;font-weight:800;color:var(--muted)}
+.pct{width:100%;min-height:44px;padding:8px 14px;border-radius:14px;border:0;background:#0B0B0C;color:#FFFFFF;font-size:15px;font-weight:800;line-height:1.3;text-align:center}
+.pct b{font-weight:900;color:var(--green)}
+.row.disagree .pct b{color:var(--redtext)}
 .votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vb{min-height:40px;border-radius:999px;font-size:13px;font-weight:900;background:transparent}
 .row .vb{min-height:44px;font-size:15px}
@@ -88,11 +91,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .vb.d.on{background:var(--red);color:#fff;border-color:var(--red)}
 /* Voted rows go solid: green for agree, red for disagree */
 .row.agree{background:var(--green);border-color:var(--green)}
-.row.agree .tx,.row.agree .see{color:#0B0B0C}
+.row.agree .tx{color:#0B0B0C}
 .row.agree .vb.a.on{background:#0B0B0C;color:var(--green);border-color:#0B0B0C}
 .row.agree .vb.d{border-color:rgba(11,11,12,.4);color:#0B0B0C;opacity:.6}
 .row.disagree{background:var(--red);border-color:var(--red)}
-.row.disagree .tx,.row.disagree .see{color:#FFFFFF}
+.row.disagree .tx{color:#FFFFFF}
 .row.disagree .vb.d.on{background:#0B0B0C;color:var(--redtext);border-color:#0B0B0C}
 .row.disagree .vb.a{border-color:rgba(255,255,255,.55);color:#FFFFFF;opacity:.7}
 @media (prefers-reduced-motion:reduce){.row{transition:none}}
@@ -101,7 +104,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 
 /* Take */
 #vTake{align-items:center;text-align:center;gap:16px}
-.back{align-self:center;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:800}
+.back{width:100%;min-height:54px;padding:10px 18px;border-radius:999px;border:2px solid #FFFFFF;background:transparent;color:#FFFFFF;font-size:17px;font-weight:900;margin-top:4px}
 .tcard{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 20px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
 .ttopic{padding:6px 12px;border-radius:999px;border:1.5px solid #fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .ttext{margin:0;font-size:clamp(28px,8.4vw,38px);font-weight:900;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
@@ -149,7 +152,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
       <span class="pill d" id="cD">0 disagree</span>
       <span class="pill t" id="cT">10 to go</span>
     </div>
-    <p class="unlock" id="unlock" hidden>All done 🎉 Tap any take to see how the room voted.</p>
+    <p class="unlock" id="unlock" hidden>All done 🎉 Now go and find someone who disagrees.</p>
   </div>
   <ul class="list" id="list"></ul>
   <p class="sync" id="sync" hidden role="status"></p>
@@ -167,26 +170,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 </section>
 
 <section class="view" id="vTake" hidden aria-labelledby="tText">
-  <button class="back" type="button" id="back">← All takes</button>
   <div class="tcard">
     <h1 class="ttext" id="tText"></h1>
     <p class="tq" id="tQ" hidden></p>
     <div class="locked" id="tLocked" hidden>
-      <strong>Results unlock when you've voted on every take</strong>
-      <span id="tLeft"></span>
+      <strong>Vote on this take to see how the room voted</strong>
     </div>
     <div class="res" id="tRes" hidden aria-live="polite">
       <div class="bar" id="tBar"><span class="a" id="tBarA"></span><span class="d" id="tBarD"></span></div>
       <p class="resline" id="tLine"></p>
       <p class="changed" id="tChanged" hidden></p>
     </div>
-  </div>
-  <div class="mine">
-    <p id="tMine">Where do you stand?</p>
-    <div class="two">
-      <button class="vb a" type="button" id="tAgree">Agree</button>
-      <button class="vb d" type="button" id="tDisagree">Disagree</button>
+    <div class="mine">
+      <p id="tMine">Where do you stand?</p>
+      <div class="two">
+        <button class="vb a" type="button" id="tAgree">Agree</button>
+        <button class="vb d" type="button" id="tDisagree">Disagree</button>
+      </div>
     </div>
+    <button class="back" type="button" id="back">← Back to all takes</button>
   </div>
 </section>
 
@@ -319,8 +321,28 @@ function vote(i, v){
   votes[id] = v; pending[id] = v;
   store.set("wr_votes2", votes); store.set("wr_pending2", pending);
   renderList(); if (current === i) renderTake();
-  flush();
+  flush().then(refreshPcts).then(() => { if (current === i) renderTake(); });
 }
+
+/* ---------- How the room voted, on each card ---------- */
+function sameSide(t){
+  const r = results[t.id], v = votes[t.id];
+  if (!r || !v) return null;
+  const a = +r.agree, d = +r.disagree, n = a + d;
+  if (!n) return null;
+  return Math.round((v === "agree" ? a : d) / n * 100);
+}
+function updatePcts(){
+  document.querySelectorAll(".pct").forEach(el => {
+    const t = TAKES.find(k => k.id === +el.dataset.id), same = sameSide(t);
+    el.textContent = "";
+    if (same === null){ el.textContent = "Counting the room's votes…"; return; }
+    const b = document.createElement("b");
+    if (same >= 50){ b.textContent = same + "%"; el.append(b, " of the room is with you 🙌"); }
+    else { b.textContent = "Only " + same + "%"; el.append(b, " of the room is with you. Go find the other " + (100 - same) + "% 👀"); }
+  });
+}
+async function refreshPcts(){ if (await loadResults()) updatePcts(); }
 
 /* ---------- Views ---------- */
 function show(id){
@@ -332,16 +354,17 @@ function renderList(){
   $("cA").textContent = a + " agree"; $("cD").textContent = d + " disagree";
   $("cT").textContent = left + " to go"; $("cT").hidden = left === 0;
   $("unlock").hidden = !done();
+  setTimeout(updatePcts, 0);
   const ul = $("list"); ul.textContent = "";
   TAKES.forEach((t, i) => {
     const v = votes[t.id], li = document.createElement("li");
     li.className = "row" + (v ? " " + v : "");
     const open = document.createElement("button");
     open.type = "button"; open.className = "open";
-    open.setAttribute("aria-label", t.text + (done() ? ". See how the room voted" : ""));
+    open.setAttribute("aria-label", t.text + (v ? ". See how the room voted" : ""));
     const tx = document.createElement("span"); tx.className = "tx"; tx.textContent = t.text;
     open.append(tx);
-    if (done()){ const see = document.createElement("span"); see.className = "see"; see.textContent = "See how the room voted →"; open.append(see); }
+
     open.onclick = () => { location.hash = "take-" + (i + 1); };
     const box = document.createElement("div"); box.className = "votes";
     [["agree", "a", "Agree"], ["disagree", "d", "Disagree"]].forEach(([val, cls, label]) => {
@@ -352,19 +375,25 @@ function renderList(){
       b.onclick = () => vote(i, val);
       box.append(b);
     });
-    li.append(open, box); ul.append(li);
+    li.append(open, box);
+    if (v){
+      const pct = document.createElement("button");
+      pct.type = "button"; pct.className = "pct"; pct.dataset.id = t.id;
+      pct.onclick = () => { location.hash = "take-" + (i + 1); };
+      li.append(pct);
+    }
+    ul.append(li);
   });
 }
 function renderTake(){
   const i = current, t = TAKES[i], v = votes[t.id], left = TAKES.filter(k => !votes[k.id]).length;
   $("tText").textContent = t.text;
   $("tQ").hidden = !t.q; $("tQ").textContent = t.q || "";
-  $("tLocked").hidden = done(); $("tRes").hidden = !done();
-  $("tLeft").textContent = left + " take" + (left === 1 ? "" : "s") + " left to vote on.";
-  $("tMine").textContent = v ? (done() ? "You " + v + ". Changed your mind?" : "You " + v + ".") : "Where do you stand?";
+  $("tLocked").hidden = !!v; $("tRes").hidden = !v;
+  $("tMine").textContent = v ? "You " + v + ". Changed your mind?" : "Where do you stand?";
   $("tAgree").className = "vb a" + (v === "agree" ? " on" : ""); $("tAgree").setAttribute("aria-pressed", v === "agree");
   $("tDisagree").className = "vb d" + (v === "disagree" ? " on" : ""); $("tDisagree").setAttribute("aria-pressed", v === "disagree");
-  if (done()) renderResult();
+  if (v) renderResult();
 }
 function renderResult(){
   const r = results[TAKES[current].id];
@@ -372,12 +401,12 @@ function renderResult(){
   const a = +r.agree, d = +r.disagree, n = a + d, pa = n ? Math.round(a / n * 100) : 50, pd = 100 - pa;
   $("tBarA").style.width = pa + "%"; $("tBarD").style.width = pd + "%";
   $("tBarA").textContent = pa >= 18 ? pa + "% agree" : ""; $("tBarD").textContent = pd >= 18 ? pd + "% disagree" : "";
-  $("tLine").textContent = n + (n === 1 ? " person has" : " people have") + " voted · " + a + " agree · " + d + " disagree";
+  $("tLine").textContent = "";
   $("tChanged").hidden = !+r.changed;
   $("tChanged").textContent = r.changed + (+r.changed === 1 ? " person has" : " people have") + " changed their mind on this one 🔄";
 }
 async function refreshResults(){
-  if (current === null || !done()) return;
+  if (current === null || !votes[TAKES[current].id]) return;
   if (!(await loadResults()) && !results[TAKES[current].id]) $("tLine").textContent = "Couldn't load the room's votes. Trying again…";
   else renderResult();
 }
@@ -388,11 +417,11 @@ function route(){
   const m = location.hash.match(/^#take-(\d+)$/);
   if (m && TAKES[m[1] - 1] && myWords.length){
     current = m[1] - 1; renderTake(); show("vTake");
-    if (done()){ flush().then(refreshResults); poll = setInterval(refreshResults, 5000); }
+    flush().then(refreshResults); poll = setInterval(refreshResults, 5000);
   } else if (location.hash === "#takes" && myWords.length){
-    current = null; show("vList");
+    current = null; show("vList"); refreshPcts(); poll = setInterval(refreshPcts, 8000);
   } else if (myWords.length){
-    current = null; show("vList"); history.replaceState(null, "", "#takes");
+    current = null; show("vList"); history.replaceState(null, "", "#takes"); refreshPcts(); poll = setInterval(refreshPcts, 8000);
   } else {
     current = null; show("vWelcome"); loadOthers();
   }
