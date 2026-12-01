@@ -46,6 +46,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .ask input:focus{outline:none;border-color:var(--green)}
 .wordmsg{margin:0;min-height:1.2em;font-size:14px;font-weight:700;color:var(--redtext)}
 .others{margin:0;font-size:14px;color:var(--soft);line-height:1.5}
+.mywords{margin:0;font-size:15px;font-weight:700;line-height:1.6}
+.mywords span{display:inline-block;margin:2px 3px;padding:4px 10px;border-radius:999px;background:var(--green);color:var(--bg);font-weight:800}
+.cta.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+.cta2{width:100%;min-height:60px;border:0;border-radius:999px;background:var(--green);color:var(--bg);font-size:19px;font-weight:900}
+.addword{display:block;margin:12px auto 0;background:none;border:0;color:var(--green);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
 .others b{color:var(--green);font-weight:800}
 
 /* List */
@@ -113,10 +118,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
     <span class="askhint">(in one word)</span>
     <input id="word" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. unhinged" aria-describedby="wordMsg">
     <p class="wordmsg" id="wordMsg" role="alert"></p>
+    <p class="mywords" id="mywords" hidden></p>
     <p class="others" id="others" hidden></p>
-    <button class="cta" type="submit">Send &amp; see the takes →</button>
+    <button class="cta" type="submit" id="sendBtn">Send to the big screen</button>
+    <button class="cta2" type="button" id="toTakes" hidden>See the takes →</button>
   </form>
-  <p class="fine">Your word goes up on the big screen. No names.</p>
+  <p class="fine">Your words go up on the big screen. No names. Up to 5 each.</p>
 </section>
 
 <section class="view" id="vList" hidden aria-labelledby="lTitle">
@@ -133,6 +140,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
   <ul class="list" id="list"></ul>
   <p class="sync" id="sync" hidden role="status"></p>
   <p class="foot">You can change your vote any time.</p>
+  <button class="addword" type="button" id="addWord">+ Add a word to the big screen</button>
 </section>
 
 <section class="view" id="vTake" hidden aria-labelledby="tText">
@@ -179,7 +187,7 @@ const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishabl
 /* ---------- Storage on this phone ---------- */
 /* Visiting with ?reset clears this phone's answers so it can start again (for testing). */
 if (/[?&]reset\b/.test(location.search)){
-  try { ["wr_device","wr_votes2","wr_pending2","wr_word","wr_word_sent"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { ["wr_device","wr_votes2","wr_pending2","wr_word","wr_word_sent","wr_words","wr_words_pending"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   history.replaceState(null, "", location.pathname);
 }
 const mem = {};
@@ -228,13 +236,32 @@ async function loadResults(){
 }
 
 /* ---------- The one-word question ---------- */
-let myWord = store.get("wr_word") || null, wordSent = store.get("wr_word_sent") || false;
-async function sendWord(){
-  if (!myWord || wordSent) return;
+const MAXWORDS = 5;
+let myWords = store.get("wr_words"), pendingWords = store.get("wr_words_pending") || [];
+if (!myWords){                                  // carry over a word sent with the earlier version
+  const old = store.get("wr_word"); myWords = old ? [old] : []; pendingWords = old ? [old] : [];
+  store.set("wr_words", myWords); store.set("wr_words_pending", pendingWords);
+}
+async function sendWords(){
+  if (!pendingWords.length) return;
+  const batch = pendingWords.slice();
   try {
-    await sb("wrapped_words?on_conflict=device", {method: "POST", headers: {Prefer: "resolution=merge-duplicates,return=minimal"}, body: JSON.stringify({device: deviceId(), word: myWord})});
-    wordSent = true; store.set("wr_word_sent", true);
+    await sb("wrapped_answers", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify(batch.map(w => ({device: deviceId(), word: w})))});
+    pendingWords = pendingWords.slice(batch.length); store.set("wr_words_pending", pendingWords);
   } catch (e) {}
+}
+function renderWords(){
+  const el = $("mywords"); el.textContent = "";
+  if (myWords.length){
+    el.append("Sent ✅ ");
+    myWords.forEach(w => { const sp = document.createElement("span"); sp.textContent = w; el.append(sp); });
+  }
+  el.hidden = !myWords.length;
+  const full = myWords.length >= MAXWORDS;
+  $("word").disabled = full; $("sendBtn").disabled = full;
+  $("sendBtn").textContent = full ? "That's your 5 words!" : myWords.length ? "Send another word" : "Send to the big screen";
+  $("sendBtn").className = "cta" + (myWords.length ? " ghost" : "");
+  $("toTakes").hidden = !myWords.length;
 }
 async function loadOthers(){
   try {
@@ -250,14 +277,18 @@ let exi = 0;
 setInterval(() => { exi = (exi + 1) % EXAMPLES.length; $("word").placeholder = "e.g. " + EXAMPLES[exi]; }, 2200);
 $("wordForm").onsubmit = e => {
   e.preventDefault();
-  const w = $("word").value.trim().replace(/\s+/g, " ");
+  const w = $("word").value.trim().replace(/\s+/g, " ").toLowerCase();
   const msg = $("wordMsg");
+  if (myWords.length >= MAXWORDS) return;
   if (!w){ msg.textContent = "Give us one word first 🙂"; $("word").focus(); return; }
   if (w.split(" ").length > 2 || w.length > 24){ msg.textContent = "Just one word!"; $("word").focus(); return; }
-  msg.textContent = "";
-  myWord = w.toLowerCase(); wordSent = false; store.set("wr_word", myWord); store.set("wr_word_sent", false);
-  sendWord(); location.hash = "takes";
+  msg.textContent = ""; $("word").value = "";
+  myWords.push(w); pendingWords.push(w);
+  store.set("wr_words", myWords); store.set("wr_words_pending", pendingWords);
+  renderWords(); sendWords(); loadOthers();
 };
+$("toTakes").onclick = () => { location.hash = "takes"; };
+$("addWord").onclick = () => { location.hash = "word"; };
 
 /* ---------- Voting ---------- */
 function vote(i, v){
@@ -333,23 +364,23 @@ async function refreshResults(){
 function route(){
   clearInterval(poll); poll = null; renderList();
   const m = location.hash.match(/^#take-(\d+)$/);
-  if (m && TAKES[m[1] - 1] && myWord){
+  if (m && TAKES[m[1] - 1] && myWords.length){
     current = m[1] - 1; renderTake(); show("vTake");
     if (done()){ flush().then(refreshResults); poll = setInterval(refreshResults, 5000); }
-  } else if (location.hash === "#takes" && myWord){
+  } else if (location.hash === "#takes" && myWords.length){
     current = null; show("vList");
-  } else if (myWord){
+  } else if (myWords.length && location.hash !== "#word"){
     current = null; show("vList"); history.replaceState(null, "", "#takes");
   } else {
-    current = null; show("vWelcome"); loadOthers();
+    current = null; renderWords(); show("vWelcome"); loadOthers();
   }
 }
 $("back").onclick = () => { location.hash = "takes"; };
 $("tAgree").onclick = () => vote(current, "agree");
 $("tDisagree").onclick = () => vote(current, "disagree");
 window.addEventListener("hashchange", route);
-window.addEventListener("online", () => { flush(); sendWord(); });
-route(); flush(); sendWord();
+window.addEventListener("online", () => { flush(); sendWords(); });
+route(); flush(); sendWords();
 </script>
 </body>
 </html>
