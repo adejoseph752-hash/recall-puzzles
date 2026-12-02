@@ -421,9 +421,9 @@ function route(){
     current = m[1] - 1; renderTake(); show("vTake");
     flush().then(refreshResults); poll = setInterval(refreshResults, 5000);
   } else if (location.hash === "#takes" && myWords.length){
-    current = null; show("vList"); refreshPcts(); poll = setInterval(refreshPcts, 20000);
+    current = null; show("vList"); refreshPcts(); poll = setInterval(refreshPcts, 600000);
   } else if (myWords.length){
-    current = null; show("vList"); history.replaceState(null, "", "#takes"); refreshPcts(); poll = setInterval(refreshPcts, 20000);
+    current = null; show("vList"); history.replaceState(null, "", "#takes"); refreshPcts(); poll = setInterval(refreshPcts, 600000);
   } else {
     current = null; show("vWelcome"); loadOthers();
   }
