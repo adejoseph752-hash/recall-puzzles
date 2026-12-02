@@ -338,8 +338,10 @@ function updatePcts(){
     el.textContent = "";
     if (same === null){ el.textContent = "Counting the room's votes…"; return; }
     const b = document.createElement("b");
-    if (same >= 50){ b.textContent = same + "%"; el.append(b, " of the room is with you 🙌"); }
-    else { b.textContent = "Only " + same + "%"; el.append(b, " of the room is with you. Go find the other " + (100 - same) + "% 👀"); }
+    const other = votes[t.id] === "agree" ? "disagree" : "agree";
+    if (same === 100){ b.textContent = "100%"; el.append(b, " of the room is with you so far 🙌"); }
+    else if (same >= 50){ b.textContent = same + "%"; el.append(b, " of the room is with you. Go find out why the other " + (100 - same) + "% " + other + "."); }
+    else { b.textContent = "Only " + same + "%"; el.append(b, " of the room is with you. Go find out why the other " + (100 - same) + "% " + other + " 👀"); }
   });
 }
 async function refreshPcts(){ if (await loadResults()) updatePcts(); }
@@ -419,9 +421,9 @@ function route(){
     current = m[1] - 1; renderTake(); show("vTake");
     flush().then(refreshResults); poll = setInterval(refreshResults, 5000);
   } else if (location.hash === "#takes" && myWords.length){
-    current = null; show("vList"); refreshPcts(); poll = setInterval(refreshPcts, 8000);
+    current = null; show("vList"); refreshPcts(); poll = setInterval(refreshPcts, 20000);
   } else if (myWords.length){
-    current = null; show("vList"); history.replaceState(null, "", "#takes"); refreshPcts(); poll = setInterval(refreshPcts, 8000);
+    current = null; show("vList"); history.replaceState(null, "", "#takes"); refreshPcts(); poll = setInterval(refreshPcts, 20000);
   } else {
     current = null; show("vWelcome"); loadOthers();
   }
