@@ -124,6 +124,18 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .mine .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mine .vb{min-height:60px;font-size:18px}
 @media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+/* Context cards */
+.ctx{width:100%;display:flex;flex-direction:column;gap:10px}
+.cq{margin:0;font-size:19px;font-weight:900;line-height:1.25;text-align:center}
+.cq.end{color:var(--green)}
+.cquote{margin:0;padding:14px 16px;border-radius:16px;background:#0B0B0C;border:1px solid var(--line);text-align:center}
+.cquote b{display:block;font-size:22px;font-weight:900;font-style:italic}
+.cquote span{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.cc{margin:0;padding:12px 14px;border-radius:14px;background:#0B0B0C;border:1px solid var(--line);border-top:4px solid var(--muted);text-align:left;font-size:15px;line-height:1.4;color:var(--soft)}
+.cc .lb{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;margin-bottom:3px}
+.cc.d{border-top-color:var(--red)} .cc.d .lb{color:var(--redtext)}
+.cc.a{border-top-color:var(--green)} .cc.a .lb{color:var(--green)}
+.cc.i .lb{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -173,6 +185,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
   <div class="tcard">
     <h1 class="ttext" id="tText"></h1>
     <p class="tq" id="tQ" hidden></p>
+    <div class="ctx" id="tCtx"></div>
     <div class="locked" id="tLocked" hidden>
       <strong>Vote on this take to see how the room voted</strong>
     </div>
@@ -196,16 +209,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 "use strict";
 /* ---------- The takes: edit this list to change what guests vote on ---------- */
 const TAKES = [
-  {id: 101, text: "\u201cAccess to social media should be a human right!\u201d"},
-  {id: 102, text: "\u201cIf AI made work optional, I\u2019d happily never work again!\u201d"},
-  {id: 103, text: "\u201cThe woke era did more harm than good.\u201d"},
-  {id: 104, text: "\u201cTrillionaires shouldn\u2019t exist.\u201d"},
-  {id: 105, text: "\u201cModern feminism is pushing young men into the manosphere.\u201d"},
-  {id: 106, text: "\u201cI want a man I can turn my brain off around.\u201d", q: "Agree = relatable. Disagree = red flag \ud83d\udea9"},
-  {id: 108, text: "\u201cThe death of dating apps is a good thing.\u201d"},
-  {id: 109, text: "\u201cWe should ban porn.\u201d"},
-  {id: 110, text: "\u201cFixing the economy won\u2019t fix our sex lives.\u201d"},
-  {id: 111, text: "\u201cHuman rights are worth going to war for.\u201d"}
+  {"id": 101, "text": "“Access to social media should be a human right!”", "ctx": {"open": "Should a tech company be able to cut you off from your friends and family?", "info": "Last month, Meta removed Russell Brand’s Instagram and Facebook after his conviction.", "dis": "Next year, under-16s in the UK will be banned from TikTok, Instagram, YouTube, Snapchat and X.", "agr": "9 in 10 UK adults use WhatsApp, and we spend 4.5 hours online a day.", "close": "We use it every day. Is it time to make it a legal right?"}},
+  {"id": 102, "text": "“If AI made work optional, I’d happily never work again!”", "ctx": {"open": "Free, or lost? How would you feel if you never had to work again?", "info": "This year, 1 in 3 UK employers cut entry-level jobs, with AI part of the reason.", "dis": "One UK study found retiring raises your risk of clinical depression by about 40%.", "agr": "Elon Musk says AI will soon make work optional, and in January a UK minister proposed a universal basic income to cushion jobs lost to AI.", "close": "Should we put limits on AI to protect our sense of purpose?"}},
+  {"id": 103, "text": "“The woke era did more harm than good.”", "ctx": {"quote": "“All y’all look alike!”", "quoteBy": "Chris Tucker, Rush Hour 2 (2001)", "open": "How would people react if a film made this joke in 2026?", "dis": "Some say being more mindful of how our words affect marginalised communities has made society better. US TV now shows Rush Hour with a warning that it’s “outdated and at times offensive.”", "agr": "Others say no one can take a joke anymore, and everyone’s too focused on identity. In 2026, the high-profile case of Jason Arday highlighted the problems with an obsession with identity (DEI, racism and cancel culture).", "close": "Has woke become more trouble than it’s worth?"}},
+  {"id": 104, "text": "“Trillionaires shouldn’t exist.”", "ctx": {"open": "If you were Elon Musk, would you give your money away?", "info": "In June, Musk became the world’s first trillionaire, worth an estimated $1.1 trillion after SpaceX went public.", "dis": "He built his fortune by pushing EVs and clean energy into the mainstream, and by making rockets reusable. Why shouldn’t he be rewarded?", "agr": "EV batteries rely on cobalt, mostly mined in Congo, where a 2025 study found more than a third of small-scale miners in forced labour.", "close": "Can you make $1 trillion ethically?"}},
+  {"id": 105, "text": "“Modern feminism is pushing young men into the manosphere.”", "ctx": {"open": "Don’t we all agree that men are trash?", "dis": "“Be serious. Women are finally pulling ahead: 55% of UK undergraduates are women now. The manosphere is just men who can’t cope with a more equal world.”", "agr": "“Modern feminism has gone bioessentialist: men are trash, women are angels by nature. If that’s all young men hear online, of course they’ll go where it isn’t being said. Half of them already think you can get your reputation destroyed just for speaking your mind.”", "close": "Do women bear some responsibility for the manosphere?"}},
+  {"id": 106, "text": "“I want a man I can turn my brain off around.”", "ctx": {"open": "Cute phrase, or quiet red flag?", "dis": "“68% of UK men hide their mental health struggles. Maybe men aren’t opening up because women’s brains are ‘off’.”", "agr": "“Men are overthinking it. It’s a cute, harmless phrase about how safe a woman feels when she’s in love. Nobody literally turns their brain off.”", "close": "Do women ask men to be vulnerable, then leave no room for it?"}},
+  {"id": 108, "text": "“Men are too shy to shoot their shot in person.”", "ctx": {"open": "Ladies, when was the last time you approached a man?", "info": "In August, Bumble scrapped its famous “women message first” rule after its own research found 66% of women would rather the man went first.", "dis": "“Women only have themselves to blame. For years, approaching a woman was seen as creepy.”", "agr": "“It’s not about that. Men today just don’t have the confidence of older generations, so they hide behind dating apps.”", "close": "Do women owe men an apology?"}},
+  {"id": 109, "text": "“We should ban porn.”", "ctx": {"open": "Is porn the reason young people aren’t having sex?", "info": "Last month, the UK’s biggest sex survey found 1 in 3 16–24-year-olds have never had sex, up from 1 in 5. Yet nearly 9 in 10 young men and half of young women watched porn in the past year.", "dis": "“If we ban porn for being harmful, then we also have to ban action movies.”", "agr": "“Porn is now the main way young people learn about sex. That can’t be good for society.”", "close": "Would banning porn make us a more sex-positive country?"}},
+  {"id": 110, "text": "“Fixing the economy won’t fix our sex lives.”", "ctx": {"open": "Are you having as much sex as you’d like?", "info": "Last month’s big UK sex survey found under-45s now have sex about twice a month, half as often as in 1990.", "dis": "“Everyone’s living at home. Nearly 30% of 20–34-year-olds live with their parents. You can’t exactly have sex at your mum’s house.”", "agr": "“People are using the economy as an excuse. If you really wanted to, you would.”", "close": "Would you have more sex if you made more money?"}},
+  {"id": 111, "text": "“Human rights are worth going to war for.”", "ctx": {"open": "Is it ever really about human rights?", "info": "In January, the US captured Venezuela’s leader Maduro, calling him a dictator. In March, the US and Israel struck Iran.", "dis": "“Human rights is the excuse. It’s always about oil and power.”", "agr": "“Look at Afghanistan. The West left in 2021, and the Taliban now ban girls from school after age 12.”", "close": "Would you send British troops to stop it?"}}
 ];
 const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
 
@@ -387,10 +400,21 @@ function renderList(){
     ul.append(li);
   });
 }
+function renderCtx(c){
+  const box = $("tCtx"); box.textContent = "";
+  if (!c){ box.hidden = true; return; } box.hidden = false;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; return e; };
+  if (c.quote){ const q = el("p", "cquote"); q.append(el("b", "", c.quote), el("span", "", c.quoteBy)); box.append(q); }
+  box.append(el("p", "cq", c.open));
+  const card = (cls, label, txt) => { if (!txt) return; const p = el("p", "cc " + cls); p.append(el("span", "lb", label), txt); box.append(p); };
+  card("i", "CONTEXT", c.info); card("d", "DISAGREE", c.dis); card("a", "AGREE", c.agr);
+  box.append(el("p", "cq end", c.close));
+}
 function renderTake(){
   const i = current, t = TAKES[i], v = votes[t.id], left = TAKES.filter(k => !votes[k.id]).length;
   $("tText").textContent = t.text;
   $("tQ").hidden = !t.q; $("tQ").textContent = t.q || "";
+  renderCtx(t.ctx);
   $("tLocked").hidden = !!v; $("tRes").hidden = !v;
   $("tMine").textContent = v ? "You " + v + ". Changed your mind?" : "Where do you stand?";
   $("tAgree").className = "vb a" + (v === "agree" ? " on" : ""); $("tAgree").setAttribute("aria-pressed", v === "agree");
