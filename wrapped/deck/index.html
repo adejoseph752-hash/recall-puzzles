@@ -171,13 +171,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .lefthead{align-items:stretch;justify-content:flex-start;text-align:left;gap:3.4vh}
 .lefthead .h{font-size:10vh;color:var(--green);text-align:left}
 .lefthead .list{width:100%}
-.hosts2{display:grid;grid-template-columns:1.35fr 1fr;gap:2.4vw;width:100%;flex:1;min-height:0}
+.hosts2{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;width:100%;flex:1;min-height:0}
 .host2{background:var(--card);border-radius:3vh;border-top:1vh solid var(--green);padding:2.6vh 2vw;display:flex;flex-direction:column;align-items:center;gap:1.2vh;min-height:0}
 .pics{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1vw}
 .pics img{width:100%;height:100%;object-fit:cover;border-radius:1.6vh;display:block;min-height:0}
 .pics .col{display:grid;grid-template-rows:1fr 1fr;gap:1vw;min-height:0}
 .pics.one{grid-template-columns:1fr}
-.pics img.fit{object-fit:contain;background:#000}
+.pics{position:relative}
+.pics img.chatlabel{position:absolute;right:-1.2vw;bottom:-2.4vh;width:36%;height:auto;object-fit:contain;border-radius:1.4vh;box-shadow:0 1.6vh 4vh rgba(0,0,0,.7);transform:rotate(-2deg)}
 .pics.two{grid-template-columns:1fr 1fr}
 .pics img{object-position:center 25%}
 .ife .pics{height:58vh;max-height:none;width:min(70vw,1300px)}
@@ -264,13 +265,14 @@ const SLIDES = [
   // Hosts
   () => { const s = sec("lefthead"), g = el("div", "hosts2");
     const img = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
-    const aj = el("div", "host2"), p = el("div", "pics"), chat = img("info-daddy-chat-crop.jpg"); chat.className = "fit";
-    p.append(img("aj-legs.jpg"), img("aj-serious.jpg"), chat); p.style.gridTemplateColumns = "0.8fr 0.9fr 1.5fr";
+    const aj = el("div", "host2"), p = el("div", "pics two"), chat = img("info-daddy-chat-crop.jpg"); chat.className = "chatlabel";
+    const legs = img("aj-legs-crop.jpg"); legs.style.objectPosition = "center top";
+    p.append(legs, img("aj-serious.jpg"), chat); p.style.gridTemplateColumns = "1.2fr 1fr";
     const n = el("h3", "", "AJ");
     aj.append(p, n, el("div", "role", "Founder, WhatInTheWorldWeekly"), el("div", "handle", "@WhatInTheWorldWeekly"), el("div", "line", "…building an information universe"));
     const co = el("div", "host2"), p2 = el("div", "pics two"); p2.append(img("ife-2.jpg"), img("ife-1.jpg"));
     co.append(p2, el("h3", "", "Ifetola"), el("div", "role", "Founder, Sòrò Social"), el("div", "handle", "@sorosocial"), el("div", "line", "[One line to come]"));
-    g.append(aj, co); s.append(el("h2", "h", "Your hosts"), g); return s; },
+    g.append(aj, co); const t = el("h2", "h", "Your hosts"); t.style.textAlign = "center"; s.append(t, g); return s; },
 
   // House rules
   () => { const s = sec("lefthead"), l = el("div", "rules");
