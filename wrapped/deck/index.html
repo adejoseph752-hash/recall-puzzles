@@ -224,10 +224,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .hrow img{height:100%;width:auto;max-width:100%;min-width:0;border-radius:2vh;object-fit:cover;display:block}
 .hrow img.fit{object-fit:contain;align-self:center;height:auto;max-height:100%;width:34%}
 .hinfo{display:flex;flex-direction:column;align-items:center;gap:.6vh}
-.hinfo .h{font-size:10vh;color:#fff}
-.hinfo .role{font-size:3.4vh;font-weight:800;color:var(--soft)}
-.hinfo .handle{font-size:4vh;font-weight:900;color:var(--green)}
-.hinfo .line{font-size:3.4vh;font-weight:800;font-style:italic}
+.hinfo .h{font-size:6.4vh;color:#fff}
+.hosttitle{font-size:10vh;color:var(--green);text-align:center;margin:0}
+.hinfo .role{font-size:3vh;font-weight:800;color:var(--soft)}
+.hinfo .handle{font-size:3.4vh;font-weight:900;color:var(--green)}
+.hinfo .line{font-size:3vh;font-weight:800;font-style:italic}
 </style>
 </head>
 <body>
@@ -337,7 +338,7 @@ function host(name, role, handle, line, pics){
     pics.forEach(src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; if (src.includes("chat")) i.className = "fit"; row.append(i); });
     const info = el("div", "hinfo"), n = el("h2", "h", name);
     info.append(n, el("div", "role", role), el("div", "handle", handle), el("div", "line", line));
-    s.append(el("div", "kick", "Your hosts"), row, info); return s; };
+    const t = el("h2", "h hosttitle", "Your hosts"); s.append(t, row, info); return s; };
 }
 
 // A full-screen collage slide (built at 1920×1080), with the room's live split along the bottom
