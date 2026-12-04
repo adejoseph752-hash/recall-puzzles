@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .float.agree{color:var(--green)} .float.disagree{color:var(--redtext)}
 
 /* Take: full-bleed colour of the majority */
-.take{gap:5vh}
+.take{gap:5vh;padding-bottom:22vh}
 .take.agree{background:var(--green);color:#0B0B0C}
 .take.disagree{background:var(--red);color:#fff}
 .take .kicker{font-size:3vh;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
@@ -98,9 +98,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .followup img{max-width:100%;max-height:100%;object-fit:contain}
 /* Corner QR */
 .corner{position:fixed;right:2vw;bottom:2.4vh;z-index:50;display:flex;align-items:center;gap:1.2vw;padding:1vh 1vw 1vh 1.4vw;border-radius:1.8vh;background:rgba(11,11,12,.9);border:1px solid var(--line)}
-.corner span{font-size:2vh;font-weight:900;text-align:right;line-height:1.15;color:#fff}
+.corner span{font-size:3vh;font-weight:900;text-align:right;line-height:1.15;color:#fff}
 .corner span em{display:block;font-style:normal;color:var(--green)}
-.qrmini{width:11vh;height:11vh;background:#fff;border-radius:1vh;padding:.7vh}
+.qrmini{width:17vh;height:17vh;background:#fff;border-radius:1vh;padding:.7vh}
 .corner.hide{opacity:0}
 .help{position:fixed;left:1vw;bottom:1vh;font-size:12px;color:#55555c;z-index:60}
 .paused .help::after{content:" · PAUSED";color:var(--redtext)}
@@ -119,7 +119,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
 const JOIN = "https://play.whatintheworldgames.com/wrapped/";
 const DEMO = /[?&]demo\b/.test(location.search);       // ?demo shows made-up numbers for checking the look
-const TIME = {welcome: 8, qr: 12, take: 7, follow: 15, divisive: 12, consensus: 12, words: 12};
+const TIME = {welcome: 10, qr: 12, take: 12, follow: 15, divisive: 12, consensus: 12, words: 12};
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const plain = s => s.replace(/[“”]/g, "");
@@ -161,7 +161,7 @@ function bar(s){
 const MAKE = {
   welcome(){
     const s = el("section", "slide welcome");
-    s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcomes you to"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)"));
+    s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcome you to"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)"));
     return s;
   },
   qr(){
@@ -225,11 +225,9 @@ const MAKE = {
 
 /* Running order: welcome, QR, then each take (verdict + arguments), with a QR, the divisive board and the word cloud every few takes. */
 function playlist(){
-  const list = [["welcome"], ["qr"]];
-  TAKES.forEach((t, i) => {
-    list.push(["take", t, i], ["follow", t]);
-    if (i % 4 === 3) list.push([["divisive"], ["consensus"]][((i + 1) / 4 - 1) % 2], ["qr"]);
-  });
+  // Welcome, then one slide per take with its live split. (Spotlight, QR and follow-up slides are parked for now.)
+  const list = [["welcome"]];
+  TAKES.forEach((t, i) => list.push(["take", t, i]));
   return list;
 }
 
