@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 /* Welcome */
 #vWelcome{align-items:center;text-align:center;gap:16px}
 .hosts{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.wordmark{margin:0;font-weight:900;font-size:clamp(56px,17vw,84px);line-height:.9;letter-spacing:-.02em;color:var(--green);text-transform:uppercase}
+.wordmark{margin:0;white-space:nowrap;font-weight:900;font-size:clamp(36px,11.4vw,58px);line-height:.9;letter-spacing:-.02em;color:var(--green);text-transform:uppercase}
 .strap{margin:0;font-size:17px;font-weight:700}
 .when{margin:-12px 0 0;font-size:14px;color:var(--muted)}
 .how{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;margin:4px 0}
@@ -161,7 +161,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <section class="view" id="vWelcome" aria-labelledby="wTitle">
   <div class="hosts">WhatInTheWorld × Sòrò Social</div>
   <p class="hello">Welcome to</p>
-  <h1 class="wordmark" id="wTitle">2026<br>Wrapped</h1>
+  <h1 class="wordmark" id="wTitle">2026 Wrapped</h1>
   <p class="tag">(a conversation party about the year’s hottest takes!)</p>
   <div class="how">
     <div class="step"><b>1</b><span><em>Agree</em> or <i>disagree</i> with 12 of this year’s hottest takes.</span></div>
@@ -393,7 +393,7 @@ function renderList(){
     const open = document.createElement("button");
     open.type = "button"; open.className = "open";
     open.setAttribute("aria-label", t.text + (v ? ". See how the room voted" : ""));
-    const num = document.createElement("span"); num.className = "num"; num.textContent = "Take " + (i + 1);
+    const num = document.createElement("span"); num.className = "num"; num.textContent = "Take #" + (i + 1);
     const tx = document.createElement("span"); tx.className = "tx"; tx.textContent = t.text;
     open.append(num, tx);
 
@@ -428,7 +428,7 @@ function renderCtx(c){
 }
 function renderTake(){
   const i = current, t = TAKES[i], v = votes[t.id], left = TAKES.filter(k => !votes[k.id]).length;
-  $("tText").textContent = t.text; $("tNum").textContent = "Take " + (i + 1) + " of " + TAKES.length;
+  $("tText").textContent = t.text; $("tNum").textContent = "Take #" + (i + 1) + " of " + TAKES.length;
   $("tQ").hidden = !t.q; $("tQ").textContent = t.q || "";
   renderCtx(t.ctx);
   $("tLocked").hidden = true; $("tRes").hidden = true; /* the room's split lives on the main list, not here */
