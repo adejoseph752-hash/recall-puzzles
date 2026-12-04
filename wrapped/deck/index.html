@@ -177,6 +177,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .pics img{width:100%;height:100%;object-fit:cover;border-radius:1.6vh;display:block;min-height:0}
 .pics .col{display:grid;grid-template-rows:1fr 1fr;gap:1vw;min-height:0}
 .pics.one{grid-template-columns:1fr}
+.pics.two{grid-template-columns:1fr 1fr}
+.pics img{object-position:center 25%}
+.ife .pics{height:58vh;max-height:none;width:min(70vw,1300px)}
+.ife .huge{font-size:14vh}
 .ph2{border:.4vh dashed var(--line);border-radius:1.6vh;display:grid;place-items:center;color:#55555c;font-size:2.4vh;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
 .host2 h3{margin:.6vh 0 0;font-size:6.4vh;font-weight:900;white-space:nowrap}
 .host2 h3 small{font-size:.42em;font-weight:800;color:var(--soft);margin-left:.6vw}
@@ -227,6 +231,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
 const JOIN = "https://play.whatintheworldgames.com/wrapped/";
 const DEMO = /[?&]demo\b/.test(location.search);
+const SURPRISE = /[?&]surprise\b/.test(location.search);
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const plain = s => s.replace(/[“”]/g, "");
@@ -263,7 +268,7 @@ const SLIDES = [
     p.append(img("aj-legs.jpg"), img("aj-serious.jpg"), col);
     const n = el("h3", "", "AJ"); n.append(el("small", "", "(The Information Daddy)"));
     aj.append(p, n, el("div", "role", "Founder, WhatInTheWorld"), el("div", "handle", "@WhatInTheWorldWeekly"), el("div", "line", "…building an information universe"));
-    const co = el("div", "host2"), p2 = el("div", "pics one"); p2.append(el("div", "ph2", "Photo of Ifetola"));
+    const co = el("div", "host2"), p2 = el("div", "pics two"); p2.append(img("ife-2.jpg"), img("ife-1.jpg"));
     co.append(p2, el("h3", "", "Ifetola"), el("div", "role", "Founder, Sòrò Social"), el("div", "handle", "@sorosocial"), el("div", "line", "[One line to come]"));
     g.append(aj, co); s.append(el("h2", "h", "Your hosts"), g); return s; },
 
@@ -315,9 +320,10 @@ const SLIDES = [
   // Thank you, audience
   () => { const s = sec("thanks"); s.append(el("h2", "huge", "Thank you!"), el("div", "huge2", "For coming, for voting, and for being so engaging tonight 💚")); return s; },
 
-  // Thank you, Ifetola
-  () => { const s = sec("ife"), p = el("div", "pics one"); p.append(el("div", "ph2", "Photos of Ifetola"));
-    s.append(p, el("h2", "huge", "Thank you, Ifetola!")); return s; },
+  // Thank you, Ifetola: a surprise, only shown when the link ends in ?surprise
+  ...(SURPRISE ? [() => { const s = sec("ife"), p = el("div", "pics two"), im = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
+    p.append(im("ife-1.jpg"), im("ife-2.jpg"));
+    s.append(p, el("h2", "huge", "Thank you, Ifetola!")); return s; }] : []),
 
   // Mingle
   () => { const s = sec("thanks"); s.append(el("h2", "huge", "Now go mingle 🍸"), el("div", "huge2", "Enjoy the rest of your evening!")); return s; },
