@@ -19,7 +19,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 
 /* Welcome */
 .welcome .big{font-size:min(10vw,22vh);color:var(--green);white-space:nowrap;margin-top:2vh}
-.welcome .sub{margin-top:4vh;font-size:5.2vh;font-weight:800}
+.welcome .hello{margin-top:3vh;font-size:7vh;font-weight:900;color:#fff}
+.welcome .sub{margin-top:1.4vh;font-size:3.6vh;font-weight:700;color:var(--soft)}
 .welcome .when{margin-top:1.4vh;font-size:3vh;font-weight:700;color:var(--soft)}
 
 /* QR with takes scattered round it */
@@ -158,14 +159,14 @@ function bar(s){
 const MAKE = {
   welcome(){
     const s = el("section", "slide welcome");
-    s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("h1", "big", "2026 Wrapped"), el("div", "sub", "A conversation party about the year’s hottest takes"));
+    s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "Welcome to"), el("h1", "big", "2026 Wrapped"), el("div", "sub", "(a conversation party about the year’s hottest takes!)"));
     return s;
   },
   qr(){
     const s = el("section", "slide qrslide");
     // Takes dotted around the QR code
     const spots = [[3,7],[75,7],[3,23],[75,23],[3,39],[75,39],[3,55],[75,55],[3,71],[75,71],[3,87],[75,87]];
-    TAKES.slice(0, spots.length).forEach((t, i) => { const v = split(t), f = el("div", "float" + (v.n ? (v.pa > 50 ? " agree" : v.pa < 50 ? " disagree" : "") : ""), plain(t.text)); f.style.left = spots[i][0] + "vw"; f.style.top = spots[i][1] + "vh"; s.append(f); });
+    TAKES.slice(0, spots.length).forEach((t, i) => { const v = split(t), f = el("div", "float" + (v.n ? (v.pa > 50 ? " agree" : v.pa < 50 ? " disagree" : "") : ""), (i + 1) + ". " + plain(t.text)); f.style.left = spots[i][0] + "vw"; f.style.top = spots[i][1] + "vh"; s.append(f); });
     const c = el("div", "center"), h = el("h2"); h.innerHTML = "Scan to give <em>your take</em>";
     const q = el("div", "qrbig"); qr(q, 600);
     c.append(h, q, el("div", "url", "play.whatintheworldgames.com/wrapped")); s.append(c);
@@ -192,16 +193,17 @@ const MAKE = {
     const ranked = TAKES.map(t => ({t, v: split(t)})).filter(x => x.v.n >= 2).sort((x, y) => Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50)).slice(0, 2);
     if (!ranked.length) return null;
     const s = el("section", "slide spot"), h = el("h2"); h.innerHTML = "Split down <em>the middle</em>";
-    s.append(h); ranked.forEach(({t, v}) => { const b = el("div", "spotrow"); b.append(el("div", "st", plain(t.text)), bar(v)); s.append(b); });
-    s.append(el("div", "sub2", "Find someone on the other side 👀")); return s;
+    const n = t => TAKES.indexOf(t) + 1;
+    s.append(h); ranked.forEach(({t, v}) => { const b = el("div", "spotrow"); b.append(el("div", "st", "Take " + n(t) + ": " + plain(t.text)), bar(v)); s.append(b); });
+    s.append(el("div", "sub2", ranked.length > 1 ? "Takes " + n(ranked[0].t) + " and " + n(ranked[1].t) + " are dividing the room 👀" : "Take " + n(ranked[0].t) + " is dividing the room 👀")); return s;
   },
   consensus(){
     // The most one-sided take, only if 85%+ of the room are on one side
     const best = TAKES.map(t => ({t, v: split(t)})).filter(x => x.v.n >= 5 && Math.abs(x.v.pa - 50) >= 35).sort((x, y) => Math.abs(y.v.pa - 50) - Math.abs(x.v.pa - 50))[0];
     if (!best) return null;
     const {t, v} = best, agreeWin = v.pa > 50, few = agreeWin ? v.d : v.a, side = agreeWin ? "disagrees" : "agrees";
-    const s = el("section", "slide spot " + (agreeWin ? "agreeall" : "disagreeall")), h = el("h2", "", "The room has spoken");
-    const line = few === 0 ? "Everyone " + (agreeWin ? "agrees" : "disagrees") + ". Not one rebel." : few === 1 ? "So who’s the 1 person who " + side + "? 👀" : "So who are the " + few + " people who " + (agreeWin ? "disagree" : "agree") + "? 👀";
+    const num = TAKES.indexOf(t) + 1, s = el("section", "slide spot " + (agreeWin ? "agreeall" : "disagreeall")), h = el("h2", "", "Everyone " + (agreeWin ? "agrees" : "disagrees") + " on take " + num);
+    const line = few === 0 ? "Not one rebel." : few === 1 ? "(Except 1 person 👀 Who is it?)" : "(Except " + few + " people 👀 Who are they?)";
     s.append(h, el("div", "st big2", plain(t.text)), bar(v), el("div", "sub2", line)); return s;
   },
   follow(t){
@@ -224,7 +226,7 @@ function playlist(){
   const list = [["welcome"], ["qr"]];
   TAKES.forEach((t, i) => {
     list.push(["take", t, i], ["follow", t]);
-    if (i % 4 === 3) list.push([["divisive"], ["consensus"], ["words"]][((i + 1) / 4 - 1) % 3], ["qr"]);
+    if (i % 4 === 3) list.push([["divisive"], ["consensus"]][((i + 1) / 4 - 1) % 2], ["qr"]);
   });
   return list;
 }

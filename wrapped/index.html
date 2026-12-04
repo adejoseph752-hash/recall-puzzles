@@ -147,15 +147,29 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 .cc.i .lb{color:var(--soft)!important}
 .cl{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .cl li::marker{color:var(--muted)}
+#vWelcome{justify-content:center}
+#vWelcome .how{flex:none;margin:14px 0}
+.hello{margin:6px 0 -8px;font-size:22px;font-weight:900;color:#fff}
+.tag{margin:-6px 0 0;font-size:15px;font-weight:700;color:var(--soft)}
+.num{display:block;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.row.agree .num{color:rgba(11,11,12,.65)} .row.disagree .num{color:rgba(255,255,255,.75)}
+.tnum{margin:0 0 -6px;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <section class="view" id="vWelcome" aria-labelledby="wTitle">
   <div class="hosts">WhatInTheWorld × Sòrò Social</div>
+  <p class="hello">Welcome to</p>
   <h1 class="wordmark" id="wTitle">2026<br>Wrapped</h1>
-  <p class="strap">Welcome! Before the takes…</p>
-  <form class="ask" id="wordForm" novalidate>
+  <p class="tag">(a conversation party about the year’s hottest takes!)</p>
+  <div class="how">
+    <div class="step"><b>1</b><span><em>Agree</em> or <i>disagree</i> with 12 of this year’s hottest takes.</span></div>
+    <div class="step"><b>2</b><span>Tap a take to see the context and both sides.</span></div>
+    <div class="step"><b>3</b><span>Find someone who disagrees with you and talk it out 🔥</span></div>
+  </div>
+  <button class="cta" type="button" id="enter">See the takes →</button>
+  <form class="ask" id="wordForm" novalidate hidden>
     <label class="askq" for="word">How would you describe the socio-political state of the world right now?</label>
     <span class="askhint">(in one word)</span>
     <input id="word" type="text" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. unhinged" aria-describedby="wordMsg">
@@ -163,7 +177,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
     <p class="others" id="others" hidden></p>
     <button class="cta" type="submit">Send &amp; see the takes →</button>
   </form>
-  <p class="fine">Your word goes up on the big screen. No names.</p>
+  <p class="fine">No names. Just takes.</p>
 </section>
 
 <section class="view" id="vList" hidden aria-labelledby="lTitle">
@@ -180,7 +194,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
   <ul class="list" id="list"></ul>
   <p class="sync" id="sync" hidden role="status"></p>
   <p class="foot">You can change your vote any time.</p>
-  <form class="more" id="moreForm" novalidate aria-labelledby="moreH">
+  <form class="more" id="moreForm" novalidate aria-labelledby="moreH" hidden>
     <h2 id="moreH">Your words on the big screen</h2>
     <p class="sentw" id="sentw"></p>
     <label for="moreWord" class="sr">Add another word</label>
@@ -194,6 +208,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 
 <section class="view" id="vTake" hidden aria-labelledby="tText">
   <div class="tcard">
+    <p class="tnum" id="tNum"></p>
     <h1 class="ttext" id="tText"></h1>
     <p class="tq" id="tQ" hidden></p>
     <div class="ctx" id="tCtx"></div>
@@ -225,7 +240,7 @@ const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishabl
 
 /* ---------- Storage on this phone ---------- */
 /* Visiting with ?reset clears this phone's answers so it can start again (for testing). */
-if (/[?&]reset\b/.test(location.search)){
+if (/[?&]reset\b/.test(location.search)){ try { localStorage.removeItem("wr_in"); } catch (e) {}
   try { ["wr_device","wr_votes2","wr_pending2","wr_word","wr_word_sent","wr_words","wr_words_pending"].forEach(k => localStorage.removeItem(k)); } catch (e) {}
   history.replaceState(null, "", location.pathname);
 }
@@ -378,8 +393,9 @@ function renderList(){
     const open = document.createElement("button");
     open.type = "button"; open.className = "open";
     open.setAttribute("aria-label", t.text + (v ? ". See how the room voted" : ""));
+    const num = document.createElement("span"); num.className = "num"; num.textContent = "Take " + (i + 1);
     const tx = document.createElement("span"); tx.className = "tx"; tx.textContent = t.text;
-    open.append(tx);
+    open.append(num, tx);
 
     open.onclick = () => { location.hash = "take-" + (i + 1); };
     const box = document.createElement("div"); box.className = "votes";
@@ -412,7 +428,7 @@ function renderCtx(c){
 }
 function renderTake(){
   const i = current, t = TAKES[i], v = votes[t.id], left = TAKES.filter(k => !votes[k.id]).length;
-  $("tText").textContent = t.text;
+  $("tText").textContent = t.text; $("tNum").textContent = "Take " + (i + 1) + " of " + TAKES.length;
   $("tQ").hidden = !t.q; $("tQ").textContent = t.q || "";
   renderCtx(t.ctx);
   $("tLocked").hidden = true; $("tRes").hidden = true; /* the room's split lives on the main list, not here */
@@ -438,18 +454,20 @@ async function refreshResults(){
 }
 
 /* ---------- Routing (so the phone's back button works) ---------- */
+let entered = false; try { entered = localStorage.getItem("wr_in") === "1"; } catch (e) {}
+$("enter").onclick = () => { entered = true; try { localStorage.setItem("wr_in", "1"); } catch (e) {} location.hash = "takes"; route(); };
 function route(){
   clearInterval(poll); poll = null; renderList(); renderWords();
   const m = location.hash.match(/^#take-(\d+)$/);
-  if (m && TAKES[m[1] - 1] && myWords.length){
+  if (m && TAKES[m[1] - 1] && (entered || myWords.length)){
     current = m[1] - 1; renderTake(); show("vTake");
     flush().then(refreshResults); poll = setInterval(refreshResults, 5000);
-  } else if (location.hash === "#takes" && myWords.length){
+  } else if (location.hash === "#takes" && (entered || myWords.length)){
     current = null; show("vList"); refreshPcts(); poll = setInterval(refreshPcts, 600000);
-  } else if (myWords.length){
+  } else if ((entered || myWords.length)){
     current = null; show("vList"); history.replaceState(null, "", "#takes"); refreshPcts(); poll = setInterval(refreshPcts, 600000);
   } else {
-    current = null; show("vWelcome"); loadOthers();
+    current = null; show("vWelcome");
   }
 }
 $("back").onclick = () => { location.hash = "takes"; };
