@@ -225,7 +225,13 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .hrow img.fit{object-fit:contain;align-self:center;height:auto;max-height:100%;width:34%}
 .hinfo{display:flex;flex-direction:column;align-items:center;gap:.6vh}
 .hinfo .h{font-size:6.4vh;color:#fff}
-.hosttitle{font-size:10vh;color:var(--green);text-align:center;margin:0}
+.hosttitle{font-size:9vh;color:var(--green);text-align:center;margin:0}
+.hosttitle span{color:#fff}
+.hrow.three{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:1.6vw}
+.hrow.three img{height:100%;max-height:100%;width:auto;max-width:100%;min-height:0}
+.hrow.three img:first-child{justify-self:end}
+.hrow.three img.fit{width:100%;height:auto;justify-self:start}
+.hinfo .role{margin-top:.4vh}
 .hinfo .role{font-size:3vh;font-weight:800;color:var(--soft)}
 .hinfo .handle{font-size:3.4vh;font-weight:900;color:var(--green)}
 .hinfo .line{font-size:3vh;font-weight:800;font-style:italic}
@@ -274,7 +280,7 @@ const SLIDES = [
 
   // Hosts: one page each (Ifetola first, then AJ)
   host("Ifetola", "Founder, Sòrò Social", "@sorosocial", "[One line to come]", ["ife-2.jpg", "ife-1.jpg"]),
-  host("AJ", "Founder, WhatInTheWorldWeekly", "@WhatInTheWorldWeekly", "…building an information universe", ["aj-legs-crop.jpg", "aj-serious.jpg", "info-daddy-chat-crop.jpg"]),
+  host("AJ", "Founder, WhatInTheWorldWeekly", "@whatintheworldweekly", "…building an information universe", ["aj-legs-crop.jpg", "aj-serious.jpg", "info-daddy-chat-crop.jpg"]),
 
   // House rules
   () => { const s = sec("lefthead"), l = el("div", "rules");
@@ -335,10 +341,11 @@ const SLIDES = [
 
 function host(name, role, handle, line, pics){
   return () => { const s = sec("hostpage"), row = el("div", "hrow");
+    if (pics.length === 3) row.classList.add("three");
     pics.forEach(src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; if (src.includes("chat")) i.className = "fit"; row.append(i); });
-    const info = el("div", "hinfo"), n = el("h2", "h", name);
-    info.append(n, el("div", "role", role), el("div", "handle", handle), el("div", "line", line));
-    const t = el("h2", "h hosttitle", "Your hosts"); s.append(t, row, info); return s; };
+    const info = el("div", "hinfo");
+    info.append(el("div", "role", role), el("div", "handle", handle), el("div", "line", line));
+    const t = el("h2", "h hosttitle"); t.append("Your host: "); t.append(el("span", "", name)); s.append(t, row, info); return s; };
 }
 
 // A full-screen collage slide (built at 1920×1080), with the room's live split along the bottom
