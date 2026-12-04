@@ -165,11 +165,58 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .focus .split{height:9vh}
 .focus .ask{font-size:4.6vh}
 .count{position:fixed;left:1vw;top:1vh;font-size:12px;color:#55555c;z-index:60}
+
+/* ---- v2 ---- */
+.slide{padding:5vh 5vw 6vh}
+.lefthead{align-items:stretch;justify-content:flex-start;text-align:left;gap:3.4vh}
+.lefthead .h{font-size:10vh;color:var(--green);text-align:left}
+.lefthead .list{width:100%}
+.hosts2{display:grid;grid-template-columns:1.35fr 1fr;gap:2.4vw;width:100%;flex:1;min-height:0}
+.host2{background:var(--card);border-radius:3vh;border-top:1vh solid var(--green);padding:2.6vh 2vw;display:flex;flex-direction:column;align-items:center;gap:1.2vh;min-height:0}
+.pics{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:1vw}
+.pics img{width:100%;height:100%;object-fit:cover;border-radius:1.6vh;display:block;min-height:0}
+.pics .col{display:grid;grid-template-rows:1fr 1fr;gap:1vw;min-height:0}
+.pics.one{grid-template-columns:1fr}
+.ph2{border:.4vh dashed var(--line);border-radius:1.6vh;display:grid;place-items:center;color:#55555c;font-size:2.4vh;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.host2 h3{margin:.6vh 0 0;font-size:6.4vh;font-weight:900;white-space:nowrap}
+.host2 h3 small{font-size:.42em;font-weight:800;color:var(--soft);margin-left:.6vw}
+.host2 .role{font-size:2.8vh;font-weight:800;color:var(--soft)}
+.host2 .handle{font-size:3.2vh;font-weight:900;color:var(--green)}
+.host2 .line{font-size:3vh;font-weight:800;font-style:italic;color:#fff}
+.rules{width:100%;flex:1;display:flex;flex-direction:column;gap:1.6vh}
+.rule2{flex:1;position:relative;display:flex;align-items:center;gap:2vw;background:var(--card);border-radius:2.4vh;padding:1.4vh 2.4vw}
+.rule2 b{flex:none;width:7.4vh;height:7.4vh;border-radius:50%;background:var(--green);color:#0B0B0C;display:grid;place-items:center;font-size:4vh;font-weight:900}
+.rule2 span{font-size:4.4vh;font-weight:900;line-height:1.1}
+.rule2 small{display:block;font-size:2.8vh;font-weight:700;color:var(--soft);margin-top:.6vh;font-style:italic}
+.rule2 .tag{position:absolute;right:2vw;top:50%;transform:translateY(-50%);font-size:1.8vh;font-weight:800;color:#3a3a42;letter-spacing:.1em;text-transform:uppercase}
+.rule2 .note{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%);max-width:24vw;text-align:right;line-height:1.2;font-size:2.4vh;font-weight:800;color:var(--green);font-style:italic}
+.ag{width:100%;flex:1;display:flex;flex-direction:column;gap:1.4vh}
+.ag .it{flex:1;display:flex;align-items:center;gap:2vw;background:var(--card);border-radius:2.4vh;padding:1vh 2.4vw}
+.ag .it em{flex:none;font-style:normal;background:var(--green);color:#0B0B0C;font-weight:900;font-size:3.4vh;border-radius:1vh;padding:.6vh 1.2vw}
+.ag .it span{font-size:4vh;font-weight:900;line-height:1.1}
+.ag .brk{background:none;border:.4vh dashed var(--green);justify-content:center}
+.ag .brk span{color:var(--green)}
+.lefthead .grid2{width:100%;flex:1;align-content:space-between}
+.collage{padding:0!important;display:block}
+.frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.frame iframe{width:1920px;height:1080px;border:0;display:block}
+.frame .livebar{position:absolute;left:40px;right:40px;top:975px;height:76px;display:flex;align-items:center;gap:24px}
+.frame .livebar b{flex:none;font-size:26px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.frame .livebar .split{flex:1;width:auto;height:64px;font-size:28px;box-shadow:none}
+.frame .livebar .split .a{background:var(--green);color:#0B0B0C} .frame .livebar .split .d{background:var(--red);color:#fff}
+.huge{margin:0;font-size:20vh;font-weight:900;line-height:.9;text-transform:uppercase;color:var(--green);letter-spacing:-.02em}
+.thanks,.brkslide{gap:5vh}
+.huge2{font-size:6vh;font-weight:900;max-width:80vw;line-height:1.15}
+.brkslide .huge{font-size:15vh}
+.ife{gap:3vh}
+.ife .pics{max-height:52vh;width:min(90vw,1700px)}
+.remember{justify-content:flex-start;align-items:stretch;text-align:left}
+.remember .h{font-size:10vh;color:var(--green)}
+.remember .slots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
 </style>
 </head>
 <body>
 <div id="stage"></div>
-<div class="corner" id="corner"><span>Scan to give<em>your take</em></span><div class="qrmini" id="qrMini"></div></div>
 <div class="help">→ / space / click: next · ←: back · F full screen</div>
 <div class="count" id="count"></div>
 
@@ -186,7 +233,6 @@ const plain = s => s.replace(/[“”]/g, "");
 const byId = id => TAKES.find(t => t.id === id);
 const num = t => TAKES.indexOf(t) + 1;
 function qr(node, size){ try { new QRCode(node, {text: JOIN, width: size, height: size, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = "QR"; } }
-qr($("qrMini"), 240);
 
 let results = {};
 async function load(){
@@ -206,44 +252,88 @@ const numbered = (t, cls) => { const d = el("div", cls); const e = el("em", "", 
 
 /* ---------- The deck, in order. Edit the words here. ---------- */
 const SLIDES = [
+  // Welcome (same as the loop)
   () => { const s = sec("welcome"); s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcome you to…"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)")); return s; },
 
-  () => { const s = sec("deck"), g = el("div", "hosts");
-    const aj = el("div", "host"); aj.append(el("div", "slot", "“Information Daddy” screenshot / video clip"), el("h3", "", "AJ"), el("div", "role", "Founder, WhatInTheWorld"), el("div", "handle", "@whatintheworldweekly"), el("div", "line", "Building an information universe"));
-    const co = el("div", "host"); co.append(el("div", "slot", "Co-host photo"), el("h3", "", "[Co-host name]"), el("div", "role", "Sòrò Social"), el("div", "handle", "@[handle]"), el("div", "line", "[One line about her]"));
-    g.append(aj, co); s.append(el("div", "kick", "Your hosts"), g); return s; },
+  // Hosts
+  () => { const s = sec("lefthead"), g = el("div", "hosts2");
+    const img = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
+    const aj = el("div", "host2"), p = el("div", "pics"), col = el("div", "col");
+    col.append(img("aj-tiktok-profile.jpg"), img("info-daddy-chat.jpg"));
+    p.append(img("aj-legs.jpg"), img("aj-serious.jpg"), col);
+    const n = el("h3", "", "AJ"); n.append(el("small", "", "(The Information Daddy)"));
+    aj.append(p, n, el("div", "role", "Founder, WhatInTheWorld"), el("div", "handle", "@WhatInTheWorldWeekly"), el("div", "line", "…building an information universe"));
+    const co = el("div", "host2"), p2 = el("div", "pics one"); p2.append(el("div", "ph2", "Photo of Ifetola"));
+    co.append(p2, el("h3", "", "Ifetola"), el("div", "role", "Founder, Sòrò Social"), el("div", "handle", "@sorosocial"), el("div", "line", "[One line to come]"));
+    g.append(aj, co); s.append(el("h2", "h", "Your hosts"), g); return s; },
 
-  () => { const s = sec("deck"), l = el("div", "list");
-    [["Vote honestly.", "No names, ever. Nobody can see how you voted."], ["Attack the take, not the person.", ""], ["Find someone who disagrees.", "That’s the whole point of tonight."], ["Changing your mind is allowed.", "We’re counting, and it’s a flex, not a loss."], ["Phones out, but only to vote 😉", ""]]
-      .forEach(([a, b], i) => { const r = el("div", "li"), sp = el("span", "", a); if (b) sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); l.append(r); });
+  // House rules
+  () => { const s = sec("lefthead"), l = el("div", "rules");
+    [["Answer first.", "Start with your position, then tell us why after.", "run demo", ""],
+     ["Challenge the take, not the person.", "(You can challenge them if you want, but keep it cute x)", "", ""],
+     ["We welcome all opinions and takes.", "(No “qualifications” are needed to share your opinion.)", "", ""],
+     ["Try to speak to someone new.", "(Having substantive conversation can be fun!)", "", ""],
+     ["Please take lots of pictures and videos.", "(Really, it would help us a lot. We don’t have a big content team.)", "", "Remember to tell everyone how amazing they look!"]]
+      .forEach(([a, b, tag, note], i) => { const r = el("div", "rule2"), sp = el("span", "", a); sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); if (tag) r.append(el("div", "tag", tag)); if (note) r.append(el("div", "note", note)); l.append(r); });
     s.append(el("h2", "h", "House rules"), l); return s; },
 
-  () => { const s = sec("deck"), l = el("div", "list");
-    [["Vote on all 12 takes", "Scan the QR. Agree or disagree."], ["The room’s verdict", "Where we stand, live"], ["Focus 1: AI and work", ""], ["Focus 2: The woke era", ""], ["Focus 3: Mo Gilligan and the internet mob", ""], ["Who changed their mind?", "The final verdict"]]
-      .forEach(([a, b], i) => { const r = el("div", "li"), sp = el("span", "", a); if (b) sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); l.append(r); });
-    s.append(el("h2", "h", "Tonight"), l); return s; },
+  // Agenda
+  () => { const s = sec("lefthead"), l = el("div", "ag");
+    const item = id => { const t = byId(id), r = el("div", "it"); r.append(el("em", "", "Take #" + num(t)), el("span", "", plain(t.text))); return r; };
+    const brk = el("div", "it brk"); brk.append(el("span", "", "☕ Break: speak to your fellow fine boys and girls"));
+    l.append(item(105), item(111), brk, item(101), item(103), item(102));
+    s.append(el("h2", "h", "Agenda"), l); return s; },
 
-  () => { const s = sec("board", true), g = el("div", "grid2");
-    TAKES.map(t => ({t, v: split(t)})).sort((x, y) => (y.v.n > 0) - (x.v.n > 0) || Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50))
-      .forEach(({t, v}) => { const m = el("div", "mini"); m.append(numbered(t, "t"), bar(v)); g.append(m); });
-    const h = el("h2"); h.innerHTML = "The room’s <em>verdict</em>"; s.append(h, el("div", "kick", "Most divisive first"), g); return s; },
+  // The room's verdict, in take order
+  () => { const s = sec("lefthead", true), g = el("div", "grid2");
+    TAKES.forEach(t => { const m = el("div", "mini"); m.append(numbered(t, "t"), bar(split(t))); g.append(m); });
+    const h = el("h2", "h"); h.textContent = "The room’s verdict"; s.append(h, g); return s; },
 
-  focus(1, "AI and work", 102),
-  focus(2, "The woke era", 103, s => { const q = el("div", "quote2", "“All y’all look alike!”"); q.append(el("small", "", "Chris Tucker, Rush Hour 2 (2001)")); return q; }),
-  () => { const s = sec("mem"); const f = el("ul", "facts");
-    ["In 2023, he became Cambridge’s youngest ever Black professor.", "In summer 2026, an anti-DEI blogger accused him of plagiarism. The story went global.", "He resigned in August, and died days later, aged 41."].forEach(x => f.append(el("li", "", x)));
-    s.append(el("div", "kick", "Focus 2 · The woke era"), el("h2", "h", "Professor Jason Arday"), f, el("div", "ask", "We celebrated his identity, then attacked it. Did anyone actually look at the work?")); return s; },
-  focus(3, "Mo Gilligan and the internet mob", 113, s => { const q = el("div", "quote2", "“I’m the first Black man in history to have pavlova.”"); q.style.fontSize = "7vh"; q.append(el("small", "", "Mo Gilligan, Table Manners podcast")); return q; }),
+  collage("slide-manosphere.html", 105),
+  collage("slide-r2p.html", 111),
 
+  // Break
+  () => { const s = sec("brkslide"); s.append(el("div", "kick", "Break"), el("h2", "huge", "Speak to your fellow fine boys and girls"), el("div", "huge2", "Grab a drink, find someone who voted differently 👀")); return s; },
+
+  collage("slide-social.html", 101, false),
+  collage("slide-woke-1.html", 103, false),
+  collage("slide-woke-2.html", 103),
+  collage("slide-ai.html", 102),
+
+  // Minds changed
   () => { const s = sec("deck", true); const total = Object.values(results).reduce((a, r) => a + (+r.changed || 0), 0);
     s.append(el("div", "kick", "The final verdict"), el("div", "bignum", total), el("h2", "h", total === 1 ? "mind changed tonight" : "minds changed tonight"));
     const top = TAKES.map(t => ({t, v: split(t)})).filter(x => x.v.n).sort((x, y) => Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50))[0];
     if (top){ const m = el("div", "mini"); m.style.width = "min(80vw,1500px)"; m.append(el("div", "kick", "Still splitting the room"), numbered(top.t, "t"), bar(top.v)); s.append(m); }
     return s; },
 
-  () => { const s = sec("thanks"); const q = el("div", "qrbig2"); qr(q, 600);
-    s.append(el("h2", "h", "Thank you!"), el("div", "sub", "Keep arguing. Kindly."), q, el("div", "handle", "@whatintheworldweekly · Sòrò Social")); s.querySelector(".sub").style.cssText = "font-size:5vh;font-weight:800"; s.querySelector(".handle").style.cssText = "font-size:3.6vh;font-weight:900;color:var(--green)"; s.dataset.nocorner = 1; return s; },
+  // How should you remember 2026? (feel-good stories to come)
+  () => { const s = sec("lefthead remember"), g = el("div", "slots");
+    for (let i = 0; i < 3; i++) g.append(el("div", "ph2", "Feel-good story"));
+    s.append(el("h2", "h", "How should you remember 2026?"), g); return s; },
+
+  // Thank you, audience
+  () => { const s = sec("thanks"); s.append(el("h2", "huge", "Thank you!"), el("div", "huge2", "For coming, for voting, and for being so engaging tonight 💚")); return s; },
+
+  // Thank you, Ifetola
+  () => { const s = sec("ife"), p = el("div", "pics one"); p.append(el("div", "ph2", "Photos of Ifetola"));
+    s.append(p, el("h2", "huge", "Thank you, Ifetola!")); return s; },
+
+  // Mingle
+  () => { const s = sec("thanks"); s.append(el("h2", "huge", "Now go mingle 🍸"), el("div", "huge2", "Enjoy the rest of your evening!")); return s; },
 ];
+
+// A full-screen collage slide (built at 1920×1080), with the room's live split along the bottom
+function collage(file, id, withBar = true){
+  return () => { const t = byId(id), s = sec("collage"), f = el("div", "frame"), fr = el("iframe");
+    fr.src = "assets/" + file; fr.setAttribute("scrolling", "no"); fr.title = "";
+    f.append(fr);
+    if (withBar){ const lb = el("div", "livebar"); lb.append(el("b", "", "The room right now"), bar(split(t))); f.append(lb);
+      s.refresh = () => lb.replaceChild(bar(split(t)), lb.querySelector(".split")); }
+    const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); f.style.transform = "translate(-50%,-50%) scale(" + k + ")"; };
+    fit(); addEventListener("resize", fit);
+    s.append(f); return s; };
+}
 
 function focus(n, title, id, extra){
   return () => { const t = byId(id), s = sec("focus", true);
@@ -260,7 +350,6 @@ function show(i, fade = true){
   const s = SLIDES[pos]();
   if (!fade) s.classList.add("on");
   $("stage").append(s); if (fade) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
-  $("corner").classList.toggle("hide", !!s.dataset.nocorner);
   $("count").textContent = (pos + 1) + " / " + SLIDES.length;
   const old = cur; cur = s; if (old){ if (fade){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); } else old.remove(); }
   try { history.replaceState(null, "", "#" + (pos + 1)); } catch (e) {}
@@ -273,7 +362,7 @@ document.addEventListener("keydown", e => {
 document.addEventListener("click", () => show(pos + 1));
 load().then(() => show((+location.hash.slice(1) || 1) - 1, false));
 // Live slides refresh their numbers quietly every 10 seconds
-setInterval(() => load().then(() => { if (cur && cur.dataset.live) show(pos, false); }), 10000);
+setInterval(() => load().then(() => { if (cur && cur.refresh) cur.refresh(); else if (cur && cur.dataset.live) show(pos, false); }), 10000);
 </script>
 </body>
 </html>
