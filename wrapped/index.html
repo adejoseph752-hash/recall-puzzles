@@ -425,7 +425,7 @@ function renderTake(){
   $("tText").textContent = t.text;
   $("tQ").hidden = !t.q; $("tQ").textContent = t.q || "";
   renderCtx(t.ctx);
-  $("tLocked").hidden = !!v; $("tRes").hidden = !v;
+  $("tLocked").hidden = true; $("tRes").hidden = true; /* the room's split lives on the main list, not here */
   $("tMine").textContent = v ? "You " + v + ". Changed your mind?" : "Where do you stand?";
   $("tAgree").className = "vb a" + (v === "agree" ? " on" : ""); $("tAgree").setAttribute("aria-pressed", v === "agree");
   $("tDisagree").className = "vb d" + (v === "disagree" ? " on" : ""); $("tDisagree").setAttribute("aria-pressed", v === "disagree");
