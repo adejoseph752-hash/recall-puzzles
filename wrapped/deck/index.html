@@ -177,6 +177,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .pics img{width:100%;height:100%;object-fit:cover;border-radius:1.6vh;display:block;min-height:0}
 .pics .col{display:grid;grid-template-rows:1fr 1fr;gap:1vw;min-height:0}
 .pics.one{grid-template-columns:1fr}
+.pics img.fit{object-fit:contain;background:#000}
 .pics.two{grid-template-columns:1fr 1fr}
 .pics img{object-position:center 25%}
 .ife .pics{height:58vh;max-height:none;width:min(70vw,1300px)}
@@ -263,11 +264,10 @@ const SLIDES = [
   // Hosts
   () => { const s = sec("lefthead"), g = el("div", "hosts2");
     const img = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
-    const aj = el("div", "host2"), p = el("div", "pics"), col = el("div", "col");
-    col.append(img("aj-tiktok-profile.jpg"), img("info-daddy-chat.jpg"));
-    p.append(img("aj-legs.jpg"), img("aj-serious.jpg"), col);
-    const n = el("h3", "", "AJ"); n.append(el("small", "", "(The Information Daddy)"));
-    aj.append(p, n, el("div", "role", "Founder, WhatInTheWorld"), el("div", "handle", "@WhatInTheWorldWeekly"), el("div", "line", "…building an information universe"));
+    const aj = el("div", "host2"), p = el("div", "pics"), chat = img("info-daddy-chat-crop.jpg"); chat.className = "fit";
+    p.append(img("aj-legs.jpg"), img("aj-serious.jpg"), chat); p.style.gridTemplateColumns = "0.8fr 0.9fr 1.5fr";
+    const n = el("h3", "", "AJ");
+    aj.append(p, n, el("div", "role", "Founder, WhatInTheWorldWeekly"), el("div", "handle", "@WhatInTheWorldWeekly"), el("div", "line", "…building an information universe"));
     const co = el("div", "host2"), p2 = el("div", "pics two"); p2.append(img("ife-2.jpg"), img("ife-1.jpg"));
     co.append(p2, el("h3", "", "Ifetola"), el("div", "role", "Founder, Sòrò Social"), el("div", "handle", "@sorosocial"), el("div", "line", "[One line to come]"));
     g.append(aj, co); s.append(el("h2", "h", "Your hosts"), g); return s; },
