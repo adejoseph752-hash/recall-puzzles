@@ -219,6 +219,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .remember{justify-content:flex-start;align-items:stretch;text-align:left}
 .remember .h{font-size:10vh;color:var(--green)}
 .remember .slots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+.hostpage{gap:2.4vh;padding:4vh 4vw 5vh}
+.hrow{flex:1;min-height:0;width:100%;display:flex;justify-content:center;gap:1.6vw}
+.hrow img{height:100%;width:auto;max-width:100%;min-width:0;border-radius:2vh;object-fit:cover;display:block}
+.hrow img.fit{object-fit:contain;align-self:center;height:auto;max-height:100%;width:34%}
+.hinfo{display:flex;flex-direction:column;align-items:center;gap:.6vh}
+.hinfo .h{font-size:10vh;color:#fff}
+.hinfo .role{font-size:3.4vh;font-weight:800;color:var(--soft)}
+.hinfo .handle{font-size:4vh;font-weight:900;color:var(--green)}
+.hinfo .line{font-size:3.4vh;font-weight:800;font-style:italic}
 </style>
 </head>
 <body>
@@ -262,17 +271,9 @@ const SLIDES = [
   // Welcome (same as the loop)
   () => { const s = sec("welcome"); s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcome you to…"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)")); return s; },
 
-  // Hosts
-  () => { const s = sec("lefthead"), g = el("div", "hosts2");
-    const img = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
-    const aj = el("div", "host2"), p = el("div", "pics two"), chat = img("info-daddy-chat-crop.jpg"); chat.className = "chatlabel";
-    const legs = img("aj-legs-crop.jpg"); legs.style.objectPosition = "center top";
-    p.append(legs, img("aj-serious.jpg"), chat); p.style.gridTemplateColumns = "1.2fr 1fr";
-    const n = el("h3", "", "AJ");
-    aj.append(p, n, el("div", "role", "Founder, WhatInTheWorldWeekly"), el("div", "handle", "@WhatInTheWorldWeekly"), el("div", "line", "…building an information universe"));
-    const co = el("div", "host2"), p2 = el("div", "pics two"); p2.append(img("ife-2.jpg"), img("ife-1.jpg"));
-    co.append(p2, el("h3", "", "Ifetola"), el("div", "role", "Founder, Sòrò Social"), el("div", "handle", "@sorosocial"), el("div", "line", "[One line to come]"));
-    g.append(aj, co); const t = el("h2", "h", "Your hosts"); t.style.textAlign = "center"; s.append(t, g); return s; },
+  // Hosts: one page each (Ifetola first, then AJ)
+  host("Ifetola", "Founder, Sòrò Social", "@sorosocial", "[One line to come]", ["ife-2.jpg", "ife-1.jpg"]),
+  host("AJ", "Founder, WhatInTheWorldWeekly", "@WhatInTheWorldWeekly", "…building an information universe", ["aj-legs-crop.jpg", "aj-serious.jpg", "info-daddy-chat-crop.jpg"]),
 
   // House rules
   () => { const s = sec("lefthead"), l = el("div", "rules");
@@ -330,6 +331,14 @@ const SLIDES = [
   // Mingle
   () => { const s = sec("thanks"); s.append(el("h2", "huge", "Now go mingle 🍸"), el("div", "huge2", "Enjoy the rest of your evening!")); return s; },
 ];
+
+function host(name, role, handle, line, pics){
+  return () => { const s = sec("hostpage"), row = el("div", "hrow");
+    pics.forEach(src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; if (src.includes("chat")) i.className = "fit"; row.append(i); });
+    const info = el("div", "hinfo"), n = el("h2", "h", name);
+    info.append(n, el("div", "role", role), el("div", "handle", handle), el("div", "line", line));
+    s.append(el("div", "kick", "Your hosts"), row, info); return s; };
+}
 
 // A full-screen collage slide (built at 1920×1080), with the room's live split along the bottom
 function collage(file, id, withBar = true){
