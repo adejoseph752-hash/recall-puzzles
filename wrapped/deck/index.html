@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2026 Wrapped · Main deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap">
+<style>
+:root{--bg:#0B0B0C;--card:#16161A;--line:#2A2A31;--ink:#fff;--soft:#D6D6DA;--muted:#A4A4AC;--green:#1DB954;--red:#E5383B;--redtext:#FF6B6E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;cursor:default}
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 7vw 8vh;opacity:0;transition:opacity .8s ease;background:var(--bg)}
+.slide.on{opacity:1}
+.brand{font-weight:900;font-size:2.4vh;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.big{margin:0;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
+
+/* Welcome */
+.welcome{gap:2.6vh}
+.welcome .brand{font-size:6.4vh;letter-spacing:.06em;color:#fff}
+.welcome .big{font-size:min(9.4vw,21vh);color:var(--green);white-space:nowrap;margin:1vh 0}
+.welcome .hello{font-size:12vh;font-weight:900;color:var(--soft);line-height:1}
+.welcome .sub{margin-top:1vh;font-size:5.4vh;font-weight:700;color:var(--soft)}
+.welcome .when{margin-top:1.4vh;font-size:3vh;font-weight:700;color:var(--soft)}
+
+/* QR with takes scattered round it */
+.qrslide .center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.4vh;background:var(--bg);padding:3vh 3vw;border-radius:3vh}
+.qrslide h2{margin:0;font-size:6.4vh;font-weight:900;line-height:1}
+.qrslide h2 em{font-style:normal;color:var(--green)}
+.qrbig{width:38vh;height:38vh;background:#fff;border-radius:2.4vh;padding:2vh}
+.qrbig img,.qrbig canvas,.qrmini img,.qrmini canvas{width:100%!important;height:100%!important;display:block}
+.qrslide .url{font-size:2.8vh;font-weight:800;color:var(--soft)}
+.float{position:absolute;width:22vw;font-weight:900;text-transform:uppercase;line-height:1.05;font-size:2.6vh;color:var(--muted);opacity:.85}
+.float.agree{color:var(--green)} .float.disagree{color:var(--redtext)}
+
+/* Take: full-bleed colour of the majority */
+.take{gap:5vh;padding-bottom:22vh}
+.take.agree{background:var(--green);color:#0B0B0C}
+.take.disagree{background:var(--red);color:#fff}
+.take .kicker{font-size:3vh;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.take .big{font-size:12vh;max-width:88vw}
+.split{width:min(82vw,1500px);display:flex;height:11vh;border-radius:999px;overflow:hidden;font-weight:900;font-size:4.4vh;box-shadow:0 0 0 .5vh rgba(11,11,12,.25)}
+.split span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.split .a{background:#0B0B0C;color:var(--green)}
+.split .d{background:#fff;color:var(--red)}
+.take.disagree .split .a{background:var(--green);color:#0B0B0C}
+.take.disagree .split .d{background:#0B0B0C;color:var(--redtext)}
+.take.none .split .a{background:var(--green);color:#0B0B0C}
+.take.none .split .d{background:var(--red);color:#fff}
+.take .verdict{font-size:4.4vh;font-weight:900}
+
+/* The arguments */
+.args{gap:3.4vh;padding-bottom:12vh}
+.args .label{font-size:3.6vh;font-weight:900;text-transform:uppercase;color:var(--green);max-width:80vw;line-height:1.15}
+.args .quote{font-size:5vh;font-weight:900;font-style:italic;line-height:1.1}
+.args .quote small{display:block;margin-top:.8vh;font-size:2.2vh;font-style:normal;font-weight:700;color:var(--muted)}
+.ctx{width:100%;max-width:1600px;text-align:left;background:var(--card);border:1px solid var(--line);border-top:.7vh solid var(--muted);border-radius:2.4vh;padding:2.6vh 3vw}
+.ctx b{display:block;font-size:2vh;letter-spacing:.14em;color:var(--soft);margin-bottom:1vh}
+.ctx ul{margin:0;padding-left:2.4vw;display:flex;flex-direction:column;gap:1vh}
+.ctx li{font-size:3.6vh;line-height:1.3;color:var(--soft)}
+.two{width:100%;max-width:1600px;display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
+.side{border-radius:2.4vh;padding:2.6vh 2.4vw;background:var(--card);border:1px solid var(--line);border-top:.9vh solid}
+.side b{display:block;font-size:2.2vh;letter-spacing:.14em;margin-bottom:1vh}
+.side p{margin:0;font-size:4.8vh;font-weight:800;line-height:1.2}
+.side.d{border-top-color:var(--red)} .side.d b{color:var(--redtext)}
+.side.a{border-top-color:var(--green)} .side.a b{color:var(--green)}
+.args .close{font-size:6vh;font-weight:900;color:var(--green);line-height:1.15;max-width:80vw}
+
+/* Most divisive / words */
+.board{gap:3vh}
+.board h2{margin:0;font-size:8.6vh;font-weight:900;text-transform:uppercase;line-height:1}
+.board h2 em{font-style:normal;color:var(--green)}
+.rows{width:min(88vw,1700px);display:flex;flex-direction:column;gap:2.6vh}
+.r{display:grid;grid-template-columns:1fr 44vw;gap:2vw;align-items:center;text-align:left}
+.r .t{font-size:3.9vh;font-weight:900;text-transform:uppercase;line-height:1.1}
+.r .split{width:100%;height:8.4vh;font-size:3.4vh;box-shadow:none}
+.r .split .a{background:var(--green);color:#0B0B0C}
+.r .split .d{background:var(--red);color:#fff}
+.cloud{width:min(88vw,1700px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.6vh 2.6vw}
+.cloud span{font-weight:900;line-height:1}
+.empty{font-size:3.4vh;font-weight:800;color:var(--muted)}
+
+.spot{gap:4vh;padding:6vh 8vw 10vh}
+.spot h2{margin:0;font-size:9vh;font-weight:900;text-transform:uppercase;line-height:1}
+.spot h2 em{font-style:normal;color:var(--green)}
+.spotrow{width:min(84vw,1600px);display:flex;flex-direction:column;gap:2vh}
+.spot .st{font-size:5.4vh;font-weight:900;text-transform:uppercase;line-height:1.05}
+.spot .big2{font-size:9vh;max-width:86vw}
+.spot .split{width:min(84vw,1600px)}
+.spot .split .a{background:var(--green);color:#0B0B0C} .spot .split .d{background:var(--red);color:#fff}
+.spot .sub2{font-size:5vh;font-weight:900}
+.spot.agreeall{background:var(--green);color:#0B0B0C} .spot.agreeall .split .a{background:#0B0B0C;color:var(--green)}
+.spot.disagreeall{background:var(--red);color:#fff} .spot.disagreeall .split .d{background:#0B0B0C;color:var(--redtext)}
+.spot.agreeall h2,.spot.disagreeall h2{font-size:5vh;letter-spacing:.12em;opacity:.75}
+.followup{padding:3vh 4vw}
+.followup img{max-width:100%;max-height:100%;object-fit:contain}
+/* Corner QR */
+.corner{position:fixed;right:2vw;bottom:2.4vh;z-index:50;display:flex;align-items:center;gap:1.2vw;padding:1vh 1vw 1vh 1.4vw;border-radius:1.8vh;background:rgba(11,11,12,.9);border:1px solid var(--line)}
+.corner span{font-size:3vh;font-weight:900;text-align:right;line-height:1.15;color:#fff}
+.corner span em{display:block;font-style:normal;color:var(--green)}
+.qrmini{width:17vh;height:17vh;background:#fff;border-radius:1vh;padding:.7vh}
+.corner.hide{opacity:0}
+.help{position:fixed;left:1vw;bottom:1vh;font-size:12px;color:#55555c;z-index:60}
+.paused .help::after{content:" · PAUSED";color:var(--redtext)}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+
+/* ---- Main deck ---- */
+.kick{font-size:3vh;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.h{margin:0;font-size:10vh;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.deck{gap:4vh}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:min(90vw,1700px)}
+.host{background:var(--card);border:1px solid var(--line);border-top:1vh solid var(--green);border-radius:3vh;padding:3vh 2.4vw;display:flex;flex-direction:column;align-items:center;gap:1.6vh}
+.slot{width:100%;height:30vh;border:.4vh dashed var(--line);border-radius:2vh;display:grid;place-items:center;color:#55555c;font-size:2.4vh;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:2vh;text-align:center}
+.host h3{margin:0;font-size:6vh;font-weight:900}
+.host .role{font-size:2.8vh;font-weight:800;color:var(--soft)}
+.host .handle{font-size:3vh;font-weight:900;color:var(--green)}
+.host .line{font-size:3vh;font-weight:800;font-style:italic}
+.list{width:min(84vw,1500px);display:flex;flex-direction:column;gap:2vh;text-align:left}
+.li{display:flex;align-items:center;gap:2.4vw;background:var(--card);border:1px solid var(--line);border-radius:2.4vh;padding:2vh 2.4vw}
+.li b{flex:none;width:7vh;height:7vh;border-radius:50%;background:var(--green);color:#0B0B0C;display:grid;place-items:center;font-size:3.6vh;font-weight:900}
+.li span{font-size:4vh;font-weight:800;line-height:1.2}
+.li small{display:block;font-size:2.6vh;font-weight:700;color:var(--muted);margin-top:.4vh}
+.grid2{width:min(92vw,1760px);display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 3vw}
+.mini{display:flex;flex-direction:column;gap:.8vh;text-align:left}
+.mini .t{font-size:2.6vh;font-weight:900;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .t em{font-style:normal;color:var(--green);margin-right:.6vw}
+.mini .split{width:100%;height:5.4vh;font-size:2.6vh;box-shadow:none}
+.mini .split .a{background:var(--green);color:#0B0B0C} .mini .split .d{background:var(--red);color:#fff}
+.focus{gap:3.4vh}
+.focus .take2{font-size:6.4vh;font-weight:900;text-transform:uppercase;line-height:1.02;max-width:86vw}
+.focus .take2 em{font-style:normal;color:var(--green)}
+.focus .split .a{background:var(--green);color:#0B0B0C} .focus .split .d{background:var(--red);color:#fff}
+.facts{width:min(86vw,1600px);text-align:left;display:flex;flex-direction:column;gap:1.4vh;margin:0;padding-left:2.4vw}
+.facts li{font-size:3.6vh;line-height:1.3;color:var(--soft)}
+.ask{font-size:5.6vh;font-weight:900;color:var(--green);line-height:1.1;max-width:84vw}
+.quote2{font-size:9vh;font-weight:900;font-style:italic;line-height:1.05}
+.quote2 small{display:block;margin-top:1.4vh;font-size:3vh;font-style:normal;font-weight:700;color:var(--muted)}
+.mem{gap:3.4vh}
+.mem .h{font-size:11vh;text-transform:none}
+.bignum{font-size:30vh;font-weight:900;line-height:.85;color:var(--green)}
+.thanks .h{font-size:14vh;color:var(--green)}
+.qrbig2{width:34vh;height:34vh;background:#fff;border-radius:2vh;padding:1.6vh}
+.qrbig2 img,.qrbig2 canvas{width:100%!important;height:100%!important;display:block}
+.slide{padding:5vh 6vw 15vh}
+.qrmini{width:10vh!important;height:10vh!important}
+.corner span{font-size:2vh!important}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:1.2vh 3vw!important}
+.board{gap:2vh!important}
+.board h2{font-size:7vh!important}
+.mini .split{height:4.6vh!important;font-size:2.3vh!important}
+.mini .t{font-size:2.4vh!important}
+.split{flex:none}
+.list{gap:1.4vh!important}
+.li{padding:1.3vh 2vw!important}
+.li b{width:5.6vh!important;height:5.6vh!important;font-size:3vh!important}
+.li span{font-size:3.4vh!important}
+.li small{font-size:2.3vh!important}
+.deck .h{font-size:8.4vh}
+.focus{gap:2.4vh!important}
+.focus .h{font-size:8vh}
+.focus .quote2{font-size:6.4vh!important}
+.focus .take2{font-size:5vh!important}
+.focus .split{height:9vh}
+.focus .ask{font-size:4.6vh}
+.count{position:fixed;left:1vw;top:1vh;font-size:12px;color:#55555c;z-index:60}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="corner" id="corner"><span>Scan to give<em>your take</em></span><div class="qrmini" id="qrMini"></div></div>
+<div class="help">→ / space / click: next · ←: back · F full screen</div>
+<div class="count" id="count"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../takes.js"></script>
+<script>
+"use strict";
+const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
+const JOIN = "https://play.whatintheworldgames.com/wrapped/";
+const DEMO = /[?&]demo\b/.test(location.search);
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const plain = s => s.replace(/[“”]/g, "");
+const byId = id => TAKES.find(t => t.id === id);
+const num = t => TAKES.indexOf(t) + 1;
+function qr(node, size){ try { new QRCode(node, {text: JOIN, width: size, height: size, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = "QR"; } }
+qr($("qrMini"), 240);
+
+let results = {};
+async function load(){
+  if (DEMO){ TAKES.forEach((t, i) => { const a = [15, 10, 14, 24, 12, 9, 13, 11, 7, 15, 12, 10][i % 12]; results[t.id] = {agree: a, disagree: 25 - a, changed: i % 4}; }); return; }
+  try { const r = await fetch(SB.url + "/rest/v1/wrapped_results?select=take,agree,disagree,changed", {headers: {apikey: SB.key}}); if (r.ok){ results = {}; (await r.json()).forEach(x => results[x.take] = x); } } catch (e) {}
+}
+const split = t => { const r = results[t.id] || {}, a = +r.agree || 0, d = +r.disagree || 0, n = a + d; return {a, d, n, pa: n ? Math.round(a / n * 100) : 50}; };
+function bar(s){
+  const b = el("div", "split");
+  const a = el("span", "a", s.n ? s.pa + "% agree" : "agree"), d = el("span", "d", s.n ? (100 - s.pa) + "% disagree" : "disagree");
+  a.style.width = (s.pa || 0) + "%"; d.style.width = (100 - s.pa) + "%";
+  if (s.n && s.pa < 12) a.textContent = ""; if (s.n && s.pa > 88) d.textContent = "";
+  b.append(a, d); return b;
+}
+const sec = (cls, live) => { const s = el("section", "slide " + cls); if (live) s.dataset.live = 1; return s; };
+const numbered = (t, cls) => { const d = el("div", cls); const e = el("em", "", "#" + num(t)); d.append(e, " " + plain(t.text)); return d; };
+
+/* ---------- The deck, in order. Edit the words here. ---------- */
+const SLIDES = [
+  () => { const s = sec("welcome"); s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcome you to"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)")); return s; },
+
+  () => { const s = sec("deck"), g = el("div", "hosts");
+    const aj = el("div", "host"); aj.append(el("div", "slot", "“Information Daddy” screenshot / video clip"), el("h3", "", "AJ"), el("div", "role", "Founder, WhatInTheWorld"), el("div", "handle", "@whatintheworldweekly"), el("div", "line", "Building an information universe"));
+    const co = el("div", "host"); co.append(el("div", "slot", "Co-host photo"), el("h3", "", "[Co-host name]"), el("div", "role", "Sòrò Social"), el("div", "handle", "@[handle]"), el("div", "line", "[One line about her]"));
+    g.append(aj, co); s.append(el("div", "kick", "Your hosts"), g); return s; },
+
+  () => { const s = sec("deck"), l = el("div", "list");
+    [["Vote honestly.", "No names, ever. Nobody can see how you voted."], ["Attack the take, not the person.", ""], ["Find someone who disagrees.", "That’s the whole point of tonight."], ["Changing your mind is allowed.", "We’re counting, and it’s a flex, not a loss."], ["Phones out, but only to vote 😉", ""]]
+      .forEach(([a, b], i) => { const r = el("div", "li"), sp = el("span", "", a); if (b) sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); l.append(r); });
+    s.append(el("h2", "h", "House rules"), l); return s; },
+
+  () => { const s = sec("deck"), l = el("div", "list");
+    [["Vote on all 12 takes", "Scan the QR. Agree or disagree."], ["The room’s verdict", "Where we stand, live"], ["Focus 1: AI and work", ""], ["Focus 2: The woke era", ""], ["Focus 3: Mo Gilligan and the internet mob", ""], ["Who changed their mind?", "The final verdict"]]
+      .forEach(([a, b], i) => { const r = el("div", "li"), sp = el("span", "", a); if (b) sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); l.append(r); });
+    s.append(el("h2", "h", "Tonight"), l); return s; },
+
+  () => { const s = sec("board", true), g = el("div", "grid2");
+    TAKES.map(t => ({t, v: split(t)})).sort((x, y) => (y.v.n > 0) - (x.v.n > 0) || Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50))
+      .forEach(({t, v}) => { const m = el("div", "mini"); m.append(numbered(t, "t"), bar(v)); g.append(m); });
+    const h = el("h2"); h.innerHTML = "The room’s <em>verdict</em>"; s.append(h, el("div", "kick", "Most divisive first"), g); return s; },
+
+  focus(1, "AI and work", 102),
+  focus(2, "The woke era", 103, s => { const q = el("div", "quote2", "“All y’all look alike!”"); q.append(el("small", "", "Chris Tucker, Rush Hour 2 (2001)")); return q; }),
+  () => { const s = sec("mem"); const f = el("ul", "facts");
+    ["In 2023, he became Cambridge’s youngest ever Black professor.", "In summer 2026, an anti-DEI blogger accused him of plagiarism. The story went global.", "He resigned in August, and died days later, aged 41."].forEach(x => f.append(el("li", "", x)));
+    s.append(el("div", "kick", "Focus 2 · The woke era"), el("h2", "h", "Professor Jason Arday"), f, el("div", "ask", "We celebrated his identity, then attacked it. Did anyone actually look at the work?")); return s; },
+  focus(3, "Mo Gilligan and the internet mob", 113, s => { const q = el("div", "quote2", "“I’m the first Black man in history to have pavlova.”"); q.style.fontSize = "7vh"; q.append(el("small", "", "Mo Gilligan, Table Manners podcast")); return q; }),
+
+  () => { const s = sec("deck", true); const total = Object.values(results).reduce((a, r) => a + (+r.changed || 0), 0);
+    s.append(el("div", "kick", "The final verdict"), el("div", "bignum", total), el("h2", "h", total === 1 ? "mind changed tonight" : "minds changed tonight"));
+    const top = TAKES.map(t => ({t, v: split(t)})).filter(x => x.v.n).sort((x, y) => Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50))[0];
+    if (top){ const m = el("div", "mini"); m.style.width = "min(80vw,1500px)"; m.append(el("div", "kick", "Still splitting the room"), numbered(top.t, "t"), bar(top.v)); s.append(m); }
+    return s; },
+
+  () => { const s = sec("thanks"); const q = el("div", "qrbig2"); qr(q, 600);
+    s.append(el("h2", "h", "Thank you!"), el("div", "sub", "Keep arguing. Kindly."), q, el("div", "handle", "@whatintheworldweekly · Sòrò Social")); s.querySelector(".sub").style.cssText = "font-size:5vh;font-weight:800"; s.querySelector(".handle").style.cssText = "font-size:3.6vh;font-weight:900;color:var(--green)"; s.dataset.nocorner = 1; return s; },
+];
+
+function focus(n, title, id, extra){
+  return () => { const t = byId(id), s = sec("focus", true);
+    s.append(el("div", "kick", "Focus " + n), el("h2", "h", title));
+    if (extra) s.append(extra(s));
+    s.append(numbered(t, "take2"), bar(split(t)));
+    if (t.ctx && t.ctx.close) s.append(el("div", "ask", t.ctx.close));
+    return s; };
+}
+
+let pos = 0, cur = null;
+function show(i, fade = true){
+  pos = Math.max(0, Math.min(SLIDES.length - 1, i));
+  const s = SLIDES[pos]();
+  if (!fade) s.classList.add("on");
+  $("stage").append(s); if (fade) requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
+  $("corner").classList.toggle("hide", !!s.dataset.nocorner);
+  $("count").textContent = (pos + 1) + " / " + SLIDES.length;
+  const old = cur; cur = s; if (old){ if (fade){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); } else old.remove(); }
+  try { history.replaceState(null, "", "#" + (pos + 1)); } catch (e) {}
+}
+document.addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)){ e.preventDefault(); show(pos + 1); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) show(pos - 1);
+  else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+});
+document.addEventListener("click", () => show(pos + 1));
+load().then(() => show((+location.hash.slice(1) || 1) - 1, false));
+// Live slides refresh their numbers quietly every 10 seconds
+setInterval(() => load().then(() => { if (cur && cur.dataset.live) show(pos, false); }), 10000);
+</script>
+</body>
+</html>
