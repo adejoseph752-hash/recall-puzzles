@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>2026 Wrapped · Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,500;0,700;0,800;0,900;1,900&display=swap">
+<style>
+:root{--bg:#0B0B0C;--card:#16161A;--line:#2A2A31;--ink:#fff;--soft:#D6D6DA;--muted:#A4A4AC;--green:#1DB954;--red:#E5383B;--redtext:#FF6B6E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;cursor:none}
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 7vw 8vh;opacity:0;transition:opacity .8s ease;background:var(--bg)}
+.slide.on{opacity:1}
+.brand{font-weight:900;font-size:2.4vh;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.big{margin:0;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
+
+/* Welcome */
+.welcome .big{font-size:23vh;color:var(--green)}
+.welcome .sub{margin-top:4vh;font-size:4.4vh;font-weight:800}
+.welcome .when{margin-top:1.4vh;font-size:3vh;font-weight:700;color:var(--soft)}
+
+/* QR with takes scattered round it */
+.qrslide .center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.4vh;background:var(--bg);padding:3vh 3vw;border-radius:3vh}
+.qrslide h2{margin:0;font-size:6.4vh;font-weight:900;line-height:1}
+.qrslide h2 em{font-style:normal;color:var(--green)}
+.qrbig{width:38vh;height:38vh;background:#fff;border-radius:2.4vh;padding:2vh}
+.qrbig img,.qrbig canvas,.qrmini img,.qrmini canvas{width:100%!important;height:100%!important;display:block}
+.qrslide .url{font-size:2.8vh;font-weight:800;color:var(--soft)}
+.float{position:absolute;width:22vw;font-weight:900;text-transform:uppercase;line-height:1.05;font-size:2.6vh;color:var(--muted);opacity:.85}
+.float:nth-child(odd){color:var(--green)}
+.float:nth-child(3n){color:var(--redtext)}
+
+/* Take: full-bleed colour of the majority */
+.take{gap:5vh}
+.take.agree{background:var(--green);color:#0B0B0C}
+.take.disagree{background:var(--red);color:#fff}
+.take .kicker{font-size:3vh;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.take .big{font-size:12vh;max-width:88vw}
+.split{width:min(82vw,1500px);display:flex;height:11vh;border-radius:999px;overflow:hidden;font-weight:900;font-size:4.4vh;box-shadow:0 0 0 .5vh rgba(11,11,12,.25)}
+.split span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
+.split .a{background:#0B0B0C;color:var(--green)}
+.split .d{background:#fff;color:var(--red)}
+.take.disagree .split .a{background:var(--green);color:#0B0B0C}
+.take.disagree .split .d{background:#0B0B0C;color:var(--redtext)}
+.take.none .split .a{background:var(--green);color:#0B0B0C}
+.take.none .split .d{background:var(--red);color:#fff}
+.take .verdict{font-size:4.4vh;font-weight:900}
+
+/* The arguments */
+.args{gap:3.4vh;padding-bottom:12vh}
+.args .label{font-size:3.6vh;font-weight:900;text-transform:uppercase;color:var(--green);max-width:80vw;line-height:1.15}
+.args .quote{font-size:5vh;font-weight:900;font-style:italic;line-height:1.1}
+.args .quote small{display:block;margin-top:.8vh;font-size:2.2vh;font-style:normal;font-weight:700;color:var(--muted)}
+.ctx{width:100%;max-width:1600px;text-align:left;background:var(--card);border:1px solid var(--line);border-top:.7vh solid var(--muted);border-radius:2.4vh;padding:2.6vh 3vw}
+.ctx b{display:block;font-size:2vh;letter-spacing:.14em;color:var(--soft);margin-bottom:1vh}
+.ctx ul{margin:0;padding-left:2.4vw;display:flex;flex-direction:column;gap:1vh}
+.ctx li{font-size:3.6vh;line-height:1.3;color:var(--soft)}
+.two{width:100%;max-width:1600px;display:grid;grid-template-columns:1fr 1fr;gap:2.4vw}
+.side{border-radius:2.4vh;padding:2.6vh 2.4vw;background:var(--card);border:1px solid var(--line);border-top:.9vh solid}
+.side b{display:block;font-size:2.2vh;letter-spacing:.14em;margin-bottom:1vh}
+.side p{margin:0;font-size:4.8vh;font-weight:800;line-height:1.2}
+.side.d{border-top-color:var(--red)} .side.d b{color:var(--redtext)}
+.side.a{border-top-color:var(--green)} .side.a b{color:var(--green)}
+.args .close{font-size:6vh;font-weight:900;color:var(--green);line-height:1.15;max-width:80vw}
+
+/* Most divisive / words */
+.board{gap:3vh}
+.board h2{margin:0;font-size:8.6vh;font-weight:900;text-transform:uppercase;line-height:1}
+.board h2 em{font-style:normal;color:var(--green)}
+.rows{width:min(88vw,1700px);display:flex;flex-direction:column;gap:2.6vh}
+.r{display:grid;grid-template-columns:1fr 44vw;gap:2vw;align-items:center;text-align:left}
+.r .t{font-size:3.9vh;font-weight:900;text-transform:uppercase;line-height:1.1}
+.r .split{width:100%;height:8.4vh;font-size:3.4vh;box-shadow:none}
+.r .split .a{background:var(--green);color:#0B0B0C}
+.r .split .d{background:var(--red);color:#fff}
+.cloud{width:min(88vw,1700px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.6vh 2.6vw}
+.cloud span{font-weight:900;line-height:1}
+.empty{font-size:3.4vh;font-weight:800;color:var(--muted)}
+
+/* Corner QR on every slide */
+.corner{position:fixed;right:2vw;bottom:2.4vh;z-index:50;display:flex;align-items:center;gap:1.2vw;padding:1vh 1vw 1vh 1.4vw;border-radius:1.8vh;background:rgba(11,11,12,.9);border:1px solid var(--line)}
+.corner span{font-size:2vh;font-weight:900;text-align:right;line-height:1.15;color:#fff}
+.corner span em{display:block;font-style:normal;color:var(--green)}
+.qrmini{width:11vh;height:11vh;background:#fff;border-radius:1vh;padding:.7vh}
+.corner.hide{opacity:0}
+.help{position:fixed;left:1vw;bottom:1vh;font-size:12px;color:#55555c;z-index:60}
+.paused .help::after{content:" · PAUSED";color:var(--redtext)}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="corner" id="corner"><span>Scan to give<em>your take</em></span><div class="qrmini" id="qrMini"></div></div>
+<div class="help">← → skip · space pause · F full screen</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../takes.js"></script>
+<script>
+"use strict";
+const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
+const JOIN = "https://play.whatintheworldgames.com/wrapped/";
+const DEMO = /[?&]demo\b/.test(location.search);       // ?demo shows made-up numbers for checking the look
+const TIME = {welcome: 8, qr: 12, take: 7, args: 16, board: 12, words: 12};
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const plain = s => s.replace(/[“”]/g, "");
+
+function qr(node, size){
+  try { new QRCode(node, {text: JOIN, width: size, height: size, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); }
+  catch (e) { node.textContent = "QR"; }
+}
+qr($("qrMini"), 240);
+
+/* ---------- Live data ---------- */
+let results = {}, words = [];
+async function load(){
+  if (DEMO){
+    TAKES.forEach((t, i) => { const a = [62, 41, 55, 73, 48, 35, 51, 44, 29, 58, 47, 39][i % 12]; results[t.id] = {agree: a, disagree: 100 - a, changed: i % 4}; });
+    words = [["unhinged", 9], ["chaotic", 7], ["doomed", 5], ["exhausting", 4], ["polarised", 4], ["mad", 3], ["hopeful", 2], ["burning", 2], ["clownery", 2], ["divided", 2], ["bleak", 1], ["wild", 1]].map(([word, n]) => ({word, n}));
+    return;
+  }
+  try {
+    const h = {headers: {apikey: SB.key}};
+    const [r, w] = await Promise.all([
+      fetch(SB.url + "/rest/v1/wrapped_results?select=take,agree,disagree,changed", h),
+      fetch(SB.url + "/rest/v1/wrapped_word_counts?select=word,n&order=n.desc&limit=40", h)]);
+    if (r.ok){ results = {}; (await r.json()).forEach(x => results[x.take] = x); }
+    if (w.ok) words = await w.json();
+  } catch (e) {}
+}
+const split = t => { const r = results[t.id] || {}, a = +r.agree || 0, d = +r.disagree || 0, n = a + d; return {a, d, n, pa: n ? Math.round(a / n * 100) : 50}; };
+
+function bar(s){
+  const b = el("div", "split");
+  const a = el("span", "a", s.n ? s.pa + "% agree" : "agree"), d = el("span", "d", s.n ? (100 - s.pa) + "% disagree" : "disagree");
+  a.style.width = (s.pa || 0) + "%"; d.style.width = (100 - s.pa) + "%";
+  if (s.n && s.pa < 12) a.textContent = ""; if (s.n && s.pa > 88) d.textContent = "";
+  b.append(a, d); return b;
+}
+
+/* ---------- Slides ---------- */
+const MAKE = {
+  welcome(){
+    const s = el("section", "slide welcome");
+    s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("h1", "big", "2026\nWrapped"), el("div", "sub", "The year’s hottest takes. You decide."), el("div", "when", "Amersham Arms · Tuesday 8 December"));
+    s.querySelector(".big").style.whiteSpace = "pre-line";
+    return s;
+  },
+  qr(){
+    const s = el("section", "slide qrslide");
+    // Takes dotted around the QR code
+    const spots = [[3,7],[75,7],[3,23],[75,23],[3,39],[75,39],[3,55],[75,55],[3,71],[75,71],[3,87],[75,87]];
+    TAKES.slice(0, spots.length).forEach((t, i) => { const f = el("div", "float", plain(t.text)); f.style.left = spots[i][0] + "vw"; f.style.top = spots[i][1] + "vh"; s.append(f); });
+    const c = el("div", "center"), h = el("h2"); h.innerHTML = "Scan to give <em>your take</em>";
+    const q = el("div", "qrbig"); qr(q, 600);
+    c.append(h, q, el("div", "url", "play.whatintheworldgames.com/wrapped")); s.append(c);
+    s.dataset.nocorner = 1; return s;
+  },
+  take(t, i){
+    const v = split(t), side = !v.n ? "none" : v.pa >= 50 ? "agree" : "disagree";
+    const s = el("section", "slide take " + side);
+    const verdict = !v.n ? "No votes yet. Scan and be the first." : v.pa === 50 ? "Dead heat. The room is split." : side === "agree" ? "The room agrees" : "The room disagrees";
+    s.append(el("div", "kicker", "Take " + (i + 1) + " of " + TAKES.length), el("h1", "big", t.text), bar(v), el("div", "verdict", verdict));
+    return s;
+  },
+  args(t){
+    const c = t.ctx || {}, s = el("section", "slide args");
+    s.append(el("div", "label", t.text));
+    if (c.quote){ const q = el("div", "quote", c.quote); q.append(el("small", "", c.quoteBy)); s.append(q); }
+    if (c.info){ const x = el("div", "ctx"), ul = el("ul"); x.append(el("b", "", "CONTEXT")); [].concat(c.info).forEach(i => ul.append(el("li", "", i))); x.append(ul); s.append(x); }
+    const two = el("div", "two"), d = el("div", "side d"), a = el("div", "side a");
+    d.append(el("b", "", "DISAGREE"), el("p", "", c.dis || "")); a.append(el("b", "", "AGREE"), el("p", "", c.agr || ""));
+    two.append(d, a); s.append(two, el("div", "close", c.close || ""));
+    return s;
+  },
+  divisive(){
+    const s = el("section", "slide board"), h = el("h2"); h.innerHTML = "Most <em>divisive</em> right now";
+    const rows = el("div", "rows");
+    const ranked = TAKES.map(t => ({t, v: split(t)})).filter(x => x.v.n).sort((x, y) => Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50)).slice(0, 5);
+    if (!ranked.length) rows.append(el("p", "empty", "Waiting for the first votes…"));
+    ranked.forEach(({t, v}) => { const r = el("div", "r"); r.append(el("div", "t", plain(t.text)), bar(v)); rows.append(r); });
+    s.append(h, rows); return s;
+  },
+  words(){
+    const s = el("section", "slide board"), h = el("h2"); h.innerHTML = "The state of the world <em>in one word</em>";
+    const cloud = el("div", "cloud"), top = words.slice(0, 30), max = Math.max(1, ...top.map(w => +w.n));
+    if (!top.length) cloud.append(el("p", "empty", "No words yet. Scan and add yours."));
+    const cols = ["#1DB954", "#FFFFFF", "#FF6B6E", "#D6D6DA"];
+    top.forEach((w, i) => { const sp = el("span", "", w.word); sp.style.fontSize = (3 + 9 * Math.sqrt(w.n / max)).toFixed(1) + "vh"; sp.style.color = cols[i % 4]; cloud.append(sp); });
+    s.append(h, cloud); return s;
+  }
+};
+
+/* Running order: welcome, QR, then each take (verdict + arguments), with a QR, the divisive board and the word cloud every few takes. */
+function playlist(){
+  const list = [["welcome"], ["qr"]];
+  TAKES.forEach((t, i) => {
+    list.push(["take", t, i], ["args", t, i]);
+    if (i % 4 === 3) list.push(i % 8 === 3 ? ["divisive"] : ["words"], ["qr"]);
+  });
+  return list;
+}
+
+let list = playlist(), pos = -1, timer = null, paused = false, cur = null;
+function show(step){
+  pos = (pos + step + list.length) % list.length;
+  const [kind, ...args] = list[pos], s = MAKE[kind](...args);
+  $("stage").append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
+  $("corner").classList.toggle("hide", !!s.dataset.nocorner);
+  const old = cur; cur = s; if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); }
+  clearTimeout(timer); if (!paused) timer = setTimeout(() => show(1), (TIME[kind] || 10) * 1000);
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") show(1);
+  else if (e.key === "ArrowLeft") show(-1);
+  else if (e.key === " "){ e.preventDefault(); paused = !paused; document.body.classList.toggle("paused", paused); clearTimeout(timer); if (!paused) show(0); }
+  else if (e.key.toLowerCase() === "f"){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+});
+/* For checking a single slide: ?demo&slide=N */
+const jump = (location.search.match(/[?&]slide=(\d+)/) || [])[1];
+load().then(() => { if (jump){ paused = true; pos = +jump - 2; } show(1); });
+setInterval(load, 20000);
+</script>
+</body>
+</html>
