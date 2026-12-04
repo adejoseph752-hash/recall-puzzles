@@ -1,25 +1,31 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}
 body{margin:0;width:1920px;height:1080px;background:radial-gradient(900px 600px at 105% 105%,rgba(29,185,84,.18),transparent 60%),#0B0B0C;color:#fff;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden}
-.title{position:absolute;left:40px;top:26px;font-size:58px;font-weight:900;text-transform:uppercase;color:#1DB954;letter-spacing:.01em}
-.title span{color:#fff;font-size:30px;margin-left:24px;letter-spacing:.02em;text-transform:none;font-weight:800}
+.title{position:absolute;left:40px;top:26px;font-size:58px;font-weight:900;text-transform:uppercase;color:#1DB954}
+.title span{color:#fff;font-size:30px;margin-left:24px;text-transform:none;font-weight:800}
 .rule{position:absolute;left:40px;right:40px;top:112px;height:3px;background:linear-gradient(90deg,#1DB954,rgba(29,185,84,0))}
-.ph{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6);background:#fff}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 14px;background:linear-gradient(transparent,rgba(11,11,12,.92) 45%);font-size:22px;font-weight:800;line-height:1.25;color:#fff}
-.cap b,.rn .yr{display:inline-block;background:#1DB954;color:#0B0B0C;border-radius:6px;padding:1px 9px;margin-right:8px;font-size:16px;letter-spacing:.06em;vertical-align:2px;font-weight:900}
-.rn{position:absolute;top:630px;width:440px;height:415px;background:#16161A;border:2px solid #2A2A31;border-top:8px solid #1DB954;border-radius:18px;padding:26px 26px;display:flex;flex-direction:column;justify-content:center;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.rn .old{font-size:52px;font-weight:900;line-height:1.05;color:#A4A4AC;text-decoration:line-through;text-decoration-color:#E5383B;text-decoration-thickness:4px}
-.rn .arrow{font-size:46px;color:#1DB954;font-weight:900;line-height:1}
-.rn .new{font-size:60px;font-weight:900;line-height:1.05}
-.rn .yr{align-self:flex-start}
+.ph{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.7);background:#fff;border:4px solid #fff}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 12px;background:linear-gradient(transparent,rgba(11,11,12,.92) 45%);font-size:20px;font-weight:800;line-height:1.25;color:#fff}
+.cap b,.yr{display:inline-block;background:#1DB954;color:#0B0B0C;border-radius:6px;padding:1px 8px;margin-right:8px;font-size:15px;letter-spacing:.06em;vertical-align:2px;font-weight:900}
+.stack{position:absolute;display:flex;flex-direction:column;gap:0;box-shadow:0 20px 44px rgba(0,0,0,.7);border-radius:14px;overflow:hidden;border:4px solid #000}
+.stack img{width:100%;display:block}
+.rn{position:absolute;background:#16161A;border:2px solid #2A2A31;border-top:7px solid #1DB954;border-radius:16px;padding:16px 22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 44px rgba(0,0,0,.7)}
+.rn .old{font-size:36px;font-weight:900;line-height:1.05;color:#A4A4AC;text-decoration:line-through;text-decoration-color:#E5383B;text-decoration-thickness:4px}
+.rn .new{font-size:42px;font-weight:900;line-height:1.05}
+.rn .new::before{content:"↓ ";color:#1DB954}
+.yr{align-self:flex-start}
 </style></head><body>
-<div class="title">Remember 2020?<span>What do you remember? Shout it out 👀</span></div><div class="rule"></div>
-<div class="ph" style="left:40px;top:140px;width:820px;height:465px"><img src="2020-kneel.webp"><div class="cap"><b>JUNE 2020</b>US Democrats kneel in kente cloth for 8 minutes 46 seconds</div></div>
-<div class="ph" style="left:880px;top:140px;width:520px;height:465px"><img src="2020-blackout.webp" style="object-position:top"><div class="cap"><b>2 JUNE 2020</b>#BlackoutTuesday: millions post a black square</div></div>
-<div class="ph" style="left:1420px;top:140px;width:460px;height:465px"><img src="2020-github.jpg" style="object-position:top"></div>
-<div class="rn" style="left:40px"><span class="yr">2020</span><div class="old">Uncle Ben’s</div><div class="arrow">↓</div><div class="new">Ben’s Original</div></div>
-<div class="rn" style="left:500px"><span class="yr">2021</span><div class="old">Aunt Jemima</div><div class="arrow">↓</div><div class="new">Pearl Milling Company</div></div>
-<div class="rn" style="left:960px"><span class="yr">2021</span><div class="old">Mr Potato Head</div><div class="arrow">↓</div><div class="new">Potato Head</div></div>
-<div class="rn" style="left:1420px;width:460px"><span class="yr">2021 · AUSTRALIA</span><div class="old">Coon cheese</div><div class="arrow">↓</div><div class="new">Cheer</div></div>
+<div class="title">Remember when…?<span>What do you remember? Shout it out 👀</span></div><div class="rule"></div>
+
+<div class="ph" style="left:40px;top:150px;width:660px;height:440px;transform:rotate(-2deg)"><img src="2020-kneel.webp" style="object-position:center"><div class="cap"><b>JUNE 2020</b>US Democrats kneel in kente cloth for 8 minutes 46 seconds</div></div>
+<div class="stack" style="left:735px;top:140px;width:340px;transform:rotate(1.5deg)"><img src="robinson-head.jpg"><img src="robinson-text.jpg"></div>
+<div class="ph" style="left:1105px;top:150px;width:405px;height:290px;transform:rotate(2deg)"><img src="adele.jpg"><div class="cap"><b>2020</b>Adele’s Notting Hill Carnival post</div></div>
+<div class="ph" style="left:1525px;top:140px;width:360px;height:504px;transform:rotate(-1.5deg)"><img src="2020-github.jpg"></div>
+<div class="ph" style="left:1120px;top:480px;width:380px;height:450px;transform:rotate(-1.5deg)"><img src="matt-taylor.jpg" style="object-position:bottom"></div>
+
+<div class="rn" style="left:50px;top:630px;width:660px;transform:rotate(1deg)"><span class="yr">2020</span><div class="old">Uncle Ben’s</div><div class="new">Ben’s Original</div></div>
+<div class="rn" style="left:55px;top:855px;width:430px;transform:rotate(-1.5deg)"><span class="yr">2021</span><div class="old">Aunt Jemima</div><div class="new">Pearl Milling Co.</div></div>
+<div class="rn" style="left:520px;top:870px;width:540px;transform:rotate(1.5deg)"><span class="yr">2021</span><div class="old">Mr Potato Head</div><div class="new">Potato Head</div></div>
+<div class="rn" style="left:1540px;top:770px;width:345px;transform:rotate(2deg)"><span class="yr">2021 · AUSTRALIA</span><div class="old">Coon cheese</div><div class="new">Cheer</div></div>
 </body></html>
