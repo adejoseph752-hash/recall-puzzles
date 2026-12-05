@@ -192,10 +192,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .rules{width:100%;flex:1;display:flex;flex-direction:column;gap:1.6vh}
 .rule2{flex:1;position:relative;display:flex;align-items:center;gap:2vw;background:var(--card);border-radius:2.4vh;padding:1.4vh 2.4vw}
 .rule2 b{flex:none;width:7.4vh;height:7.4vh;border-radius:50%;background:var(--green);color:#0B0B0C;display:grid;place-items:center;font-size:4vh;font-weight:900}
-.rule2 span{font-size:4.4vh;font-weight:900;line-height:1.1}
+.rule2 span{font-size:3.6vh;font-weight:900;line-height:1.1;white-space:nowrap}
+.rule2 span em{font-style:normal;font-size:.72em;color:var(--soft)}
+.rule2 small{white-space:normal}
 .rule2 small{display:block;font-size:2.8vh;font-weight:700;color:var(--soft);margin-top:.6vh;font-style:italic}
 .rule2 .tag{position:absolute;right:2vw;top:50%;transform:translateY(-50%);font-size:1.8vh;font-weight:800;color:#3a3a42;letter-spacing:.1em;text-transform:uppercase}
-.rule2 .note{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%);max-width:24vw;text-align:right;line-height:1.2;font-size:2.4vh;font-weight:800;color:var(--green);font-style:italic}
+.rule2 .note{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%);max-width:16vw;text-align:right;line-height:1.2;font-size:2.4vh;font-weight:800;color:var(--green);font-style:italic}
 .ag{width:100%;flex:1;display:flex;flex-direction:column;gap:1.4vh}
 .ag .it{flex:1;display:flex;align-items:center;gap:2vw;background:var(--card);border-radius:2.4vh;padding:1vh 2.4vw}
 .ag .it em{flex:none;font-style:normal;background:var(--green);color:#0B0B0C;font-weight:900;font-size:3.4vh;border-radius:1vh;padding:.6vh 1.2vw}
@@ -284,12 +286,12 @@ const SLIDES = [
 
   // House rules
   () => { const s = sec("lefthead"), l = el("div", "rules");
-    [["Answer first.", "Start with your position, then tell us why after.", "run demo", ""],
+    [["Answer first, then tell us why after.", "60 seconds or less, concision is key for conversation flow.", "run demo", ""],
      ["Challenge the take, not the person.", "(You can challenge them if you want, but keep it cute x)", "", ""],
      ["We welcome all opinions and takes.", "(No “qualifications” are needed to share your opinion.)", "", ""],
      ["Try to speak to someone new.", "(Having substantive conversation can be fun!)", "", ""],
-     ["Please take lots of pictures and videos.", "(Really, it would help us a lot. We don’t have a big content team.)", "", "Remember to tell everyone how amazing they look!"]]
-      .forEach(([a, b, tag, note], i) => { const r = el("div", "rule2"), sp = el("span", "", a); sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); if (tag) r.append(el("div", "tag", tag)); if (note) r.append(el("div", "note", note)); l.append(r); });
+     ["Please take lots of pictures and videos <em>(and don’t forget to tag us!)</em>", "(We want to post during the event to make those who aren’t here jealous.)", "", "Remember to tell everyone how amazing they look!"]]
+      .forEach(([a, b, tag, note], i) => { const r = el("div", "rule2"), sp = el("span"); sp.innerHTML = a; sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); if (tag) r.append(el("div", "tag", tag)); if (note) r.append(el("div", "note", note)); l.append(r); });
     s.append(el("h2", "h", "House rules"), l); return s; },
 
   // Agenda
