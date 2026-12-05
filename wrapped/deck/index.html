@@ -197,6 +197,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .rule2 small{white-space:normal}
 .rule2 small{display:block;font-size:2.8vh;font-weight:700;color:var(--soft);margin-top:.6vh;font-style:italic}
 .rule2 .tag{position:absolute;right:2vw;top:50%;transform:translateY(-50%);font-size:1.8vh;font-weight:800;color:#3a3a42;letter-spacing:.1em;text-transform:uppercase}
+.rule2 .tag.low{text-transform:none;letter-spacing:.02em;font-size:1.7vh;top:auto;bottom:1.2vh;transform:none}
 .rule2 .note{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%);max-width:16vw;text-align:right;line-height:1.2;font-size:2.4vh;font-weight:800;color:var(--green);font-style:italic}
 .ag{width:100%;flex:1;display:flex;flex-direction:column;gap:1.4vh}
 .ag .it{flex:1;display:flex;align-items:center;gap:2vw;background:var(--card);border-radius:2.4vh;padding:1vh 2.4vw}
@@ -208,7 +209,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .collage{padding:0!important;display:block}
 .frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
 .frame iframe{width:1920px;height:1080px;border:0;display:block}
-.frame .livebar{position:absolute;left:40px;right:40px;top:975px;height:76px;display:flex;align-items:center;gap:24px}
+.frame .livebar{position:absolute;left:40px;right:40px;top:978px;height:76px;display:flex;align-items:center;gap:24px}
 .frame .livebar b{flex:none;font-size:26px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .frame .livebar .split{flex:1;width:auto;height:64px;font-size:28px;box-shadow:none}
 .frame .livebar .split .a{background:var(--green);color:#0B0B0C} .frame .livebar .split .d{background:var(--red);color:#fff}
@@ -286,12 +287,12 @@ const SLIDES = [
 
   // House rules
   () => { const s = sec("lefthead"), l = el("div", "rules");
-    [["Answer first, then tell us why after.", "60 seconds or less, concision is key for conversation flow.", "run demo", ""],
+    [["Answer first, then tell us why.", "60 seconds or less. Concision is key.", "run demo", ""],
      ["Challenge the take, not the person.", "(You can challenge them if you want, but keep it cute x)", "", ""],
      ["We welcome all opinions and takes.", "(No “qualifications” are needed to share your opinion.)", "", ""],
      ["Try to speak to someone new.", "(Having substantive conversation can be fun!)", "", ""],
-     ["Please take lots of pictures and videos <em>(and don’t forget to tag us!)</em>", "(We want to post during the event to make those who aren’t here jealous.)", "", "Remember to tell everyone how amazing they look!"]]
-      .forEach(([a, b, tag, note], i) => { const r = el("div", "rule2"), sp = el("span"); sp.innerHTML = a; sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); if (tag) r.append(el("div", "tag", tag)); if (note) r.append(el("div", "note", note)); l.append(r); });
+     ["Please take lots of pictures and videos <em>(and don’t forget to tag us!)</em>", "(We want to post during the event to make those who aren’t here jealous.)", "tell everyone they look amazing", ""]]
+      .forEach(([a, b, tag, note], i) => { const r = el("div", "rule2"), sp = el("span"); sp.innerHTML = a; sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); if (tag) r.append(el("div", i === 4 ? "tag low" : "tag", tag)); if (note) r.append(el("div", "note", note)); l.append(r); });
     s.append(el("h2", "h", "House rules"), l); return s; },
 
   // Agenda
@@ -355,7 +356,7 @@ function collage(file, id, withBar = true){
   return () => { const t = byId(id), s = sec("collage"), f = el("div", "frame"), fr = el("iframe");
     fr.src = "assets/" + file; fr.setAttribute("scrolling", "no"); fr.title = "";
     f.append(fr);
-    if (withBar){ const lb = el("div", "livebar"); lb.append(el("b", "", "The room right now"), bar(split(t))); f.append(lb);
+    if (withBar){ const lb = el("div", "livebar"); lb.append(bar(split(t))); f.append(lb);
       s.refresh = () => lb.replaceChild(bar(split(t)), lb.querySelector(".split")); }
     const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); f.style.transform = "translate(-50%,-50%) scale(" + k + ")"; };
     fit(); addEventListener("resize", fit);
