@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Wrapped · welcome effect preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap">
+<style>
+:root{--bg:#0B0B0C;--green:#1DB954;--soft:#D6D6DA}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hosts{font-size:4.6vh;font-weight:900;line-height:1;margin-bottom:2.4vh;opacity:0}
+.hosts span{color:var(--soft);font-weight:800}
+.big{margin:0;font-size:min(13.6vw,30vh);font-weight:900;color:var(--green);text-transform:uppercase;line-height:.86;letter-spacing:-.03em}
+.line{display:block;opacity:0}
+.l2{position:relative;display:inline-block}
+.party{position:absolute;left:100%;top:50%;transform:translate(.1em,-50%);font-size:.42em;line-height:1;letter-spacing:0;opacity:0}
+.tag{margin-top:2.6vh;font-size:5vh;font-weight:700;color:var(--soft);opacity:0}
+canvas{position:fixed;inset:0;pointer-events:none}
+.go .hosts{animation:fade .6s ease-out .1s forwards}
+.go .line.a{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .45s forwards}
+.go .line.b{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .75s forwards}
+.go .party{animation:popE .5s cubic-bezier(.2,1.8,.4,1) 1.25s forwards}
+.go .tag{animation:fade .7s ease-out 1.6s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes popE{0%{opacity:0;transform:translate(.1em,-50%) scale(.2) rotate(-30deg)}100%{opacity:1;transform:translate(.1em,-50%) scale(1) rotate(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
+.note{position:fixed;left:1vw;bottom:1vh;font-size:12px;color:#55555c}
+</style></head><body>
+<div class="slide" id="s">
+  <div class="hosts">AJ × Ifetola <span>welcome you to…</span></div>
+  <h1 class="big"><span class="line a">2026</span><span class="line b"><span class="l2">Wrapped<span class="party" id="pp">🎉</span></span></span></h1>
+  <div class="tag">(a conversation party about the year’s hottest takes!)</div>
+</div>
+<canvas id="c"></canvas>
+<div class="note">Preview · replays every 6 seconds</div>
+<script>
+const cv=document.getElementById("c"),cx=cv.getContext("2d");let P=[],raf=null;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+size();addEventListener("resize",size);
+const COLS=["#1DB954","#FFFFFF","#E5383B","#FFC93C","#3DA9FC","#FF6FB5"];
+function burst(){
+  const r=document.getElementById("pp").getBoundingClientRect(),x=r.left+r.width*.35,y=r.top+r.height*.6;
+  for(let i=0;i<220;i++){const a=-Math.PI*(.15+Math.random()*1.05),v=6+Math.random()*16;
+    P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*9,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[i%COLS.length],life:1});}
+  if(!raf) tick();
+}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);
+  P.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.006;
+    cx.save();cx.globalAlpha=Math.max(0,p.life);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
+  P=P.filter(p=>p.life>0&&p.y<innerHeight+40);
+  raf=P.length?requestAnimationFrame(tick):null; if(!raf) cx.clearRect(0,0,innerWidth,innerHeight);}
+function play(){const s=document.getElementById("s");s.classList.remove("go");void s.offsetWidth;s.classList.add("go");setTimeout(burst,1450);}
+play();setInterval(play,6000);
+</script>
+</body></html>
