@@ -295,7 +295,7 @@ const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) 
 const plain = s => s.replace(/[“”]/g, "");
 const byId = id => TAKES.find(t => t.id === id);
 const num = t => TAKES.indexOf(t) + 1;
-function qr(node, size){ try { new QRCode(node, {text: JOIN, width: size, height: size, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = "QR"; } }
+function qr(node, size, url){ try { new QRCode(node, {text: url || JOIN, width: size, height: size, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = "QR"; } }
 
 let results = {}, words = [];
 async function load(){
@@ -360,7 +360,7 @@ const SLIDES = [
 
   // How will YOU remember 2026? Scan, add a word, watch the cloud grow
   () => { const s = sec("remember2", true), h = el("h2", "h"); h.innerHTML = 'How will <span class="you">YOU</span> remember 2026?';
-    const row = el("div", "rrow"), left = el("div", "rl"), q = el("div", "qrbox"); qr(q, 700);
+    const row = el("div", "rrow"), left = el("div", "rl"), q = el("div", "qrbox"); qr(q, 700, JOIN + "word/");
     left.append(q, el("div", "rcap", "Scan & add your word"));
     const cloud = el("div", "cloud2"), top = words.slice(0, 30), max = Math.max(1, ...top.map(w => +w.n));
     if (!top.length) cloud.append(el("p", "empty", "Your words will appear here…"));
