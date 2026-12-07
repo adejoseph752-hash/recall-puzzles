@@ -75,6 +75,17 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .side.a{border-top-color:var(--green)} .side.a b{color:var(--green)}
 .args .close{font-size:6vh;font-weight:900;color:var(--green);line-height:1.15;max-width:80vw}
 
+/* How will YOU remember 2026? */
+.remember2{gap:4vh;padding:5vh 4vw 6vh}
+.remember2 .h{margin:0;text-transform:none;font-size:11vh;font-weight:900;line-height:1;white-space:nowrap}
+.remember2 .h .you{color:var(--green)}
+.rrow{flex:1;width:100%;display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:center}
+.rl{display:flex;flex-direction:column;align-items:center;gap:2vh}
+.qrbox{width:52vh;height:52vh;background:#fff;border-radius:2.4vh;padding:2.2vh}
+.qrbox img,.qrbox canvas{width:100%!important;height:100%!important;display:block}
+.rcap{font-size:4vh;font-weight:900;color:var(--green)}
+.cloud2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:1.4vh 2.4vw;height:100%}
+.cloud2 span{font-weight:900;line-height:1}
 /* Most divisive / words */
 .board{gap:3vh}
 .board h2{margin:0;font-size:8.6vh;font-weight:900;text-transform:uppercase;line-height:1}
@@ -228,6 +239,21 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .brkslide .huge2{font-size:7vh}
 .brkslide .g{color:var(--green)}
 .brkwhen{font-size:4.4vh;font-weight:800;color:var(--soft)}
+.ife2{gap:4vh;padding:5vh 5vw 6vh}
+.ife2 .huge{font-size:14vh;white-space:nowrap}
+.iferow{width:100%;flex:1;min-height:0;display:grid;grid-template-columns:.8fr 1.2fr;gap:3vw;align-items:center}
+.ifepics{height:62vh;display:grid;grid-template-columns:1fr;gap:1vw}
+.ifepics img{width:100%;height:62vh;max-height:62vh;object-fit:cover;object-position:center 25%;border-radius:2vh;display:block}
+.ifeside{display:flex;flex-direction:column;gap:2vh;text-align:left}
+.gk{font-size:3vh;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.goal{position:relative;background:#B3C4E3;color:#0B0B0C;border-radius:3vh;padding:4vh 3vw;font-weight:800}
+.goal .gt{font-size:5.8vh;white-space:nowrap;font-weight:900;line-height:1.05}
+.goal .gn,.goal .gp{font-size:4.6vh;line-height:1.25}
+.goal .gbar{margin-top:2vh;height:2.2vh;border-radius:99px;background:rgba(11,11,12,.15);overflow:hidden}
+.goal .gbar i{display:block;height:100%;width:0;background:var(--green);transition:width 1s ease}
+.goal.done .gbar i{width:100%}
+.goal .tick{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%) scale(0);width:11vh;height:11vh;border-radius:50%;background:var(--green);color:#fff;font-size:7.5vh;font-weight:900;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,1.8,.4,1) .9s}
+.goal.done .tick{transform:translateY(-50%) scale(1)}
 .ife{gap:3vh}
 .ife .pics{max-height:52vh;width:min(90vw,1700px)}
 .remember{justify-content:flex-start;align-items:stretch;text-align:left}
@@ -271,10 +297,11 @@ const byId = id => TAKES.find(t => t.id === id);
 const num = t => TAKES.indexOf(t) + 1;
 function qr(node, size){ try { new QRCode(node, {text: JOIN, width: size, height: size, colorDark: "#0B0B0C", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = "QR"; } }
 
-let results = {};
+let results = {}, words = [];
 async function load(){
-  if (DEMO){ TAKES.forEach((t, i) => { const a = [15, 10, 14, 24, 12, 9, 13, 11, 7, 15, 12, 10][i % 12]; results[t.id] = {agree: a, disagree: 25 - a, changed: i % 4}; }); return; }
+  if (DEMO){ words = [["chaotic",9],["unhinged",7],["expensive",6],["growth",5],["loud",4],["eye-opening",4],["exhausting",3],["hopeful",3],["online",2],["survived",2],["divided",2],["blessed",2],["wild",1],["humbling",1],["new",1]].map(([word, n]) => ({word, n})); TAKES.forEach((t, i) => { const a = [15, 10, 14, 24, 12, 9, 13, 11, 7, 15, 12, 10][i % 12]; results[t.id] = {agree: a, disagree: 25 - a, changed: i % 4}; }); return; }
   try { const r = await fetch(SB.url + "/rest/v1/wrapped_results?select=take,agree,disagree,changed", {headers: {apikey: SB.key}}); if (r.ok){ results = {}; (await r.json()).forEach(x => results[x.take] = x); } } catch (e) {}
+  try { const w = await fetch(SB.url + "/rest/v1/wrapped_word_counts?select=word,n&order=n.desc&limit=40", {headers: {apikey: SB.key}}); if (w.ok) words = await w.json(); } catch (e) {}
 }
 const split = t => { const r = results[t.id] || {}, a = +r.agree || 0, d = +r.disagree || 0, n = a + d; return {a, d, n, pa: n ? Math.round(a / n * 100) : 50}; };
 function bar(s){
@@ -292,7 +319,7 @@ const SLIDES = [
   // Welcome (same as the loop)
   () => { const s = sec("welcome"), h = el("div", "hosts"); h.innerHTML = 'AJ × Ifetola <span>welcome you to…</span>';
     const w = el("div", "bigwrap"), b = el("h1", "big"); b.innerHTML = '2026<br><span class="l1">Wrapped<span class="party">🎉</span></span>'; w.append(b);
-    s.append(h, w, el("div", "tag", "(a conversation party about the year’s hottest takes!)")); return s; },
+    s.append(h, w, el("div", "tag", "(a ‘conversation party’ about the year’s hottest takes!)")); return s; },
 
   // Hosts: one page each (Ifetola first, then AJ)
   host("Ifetola", "Founder, Sòrò Social", "@sorosocial", "[One line to come]", ["ife-2.jpg", "ife-1.jpg"]),
@@ -331,28 +358,31 @@ const SLIDES = [
   collage("slide-woke.html", 103),
   collage("slide-ai.html", 102),
 
-  // Minds changed
-  () => { const s = sec("deck", true); const total = Object.values(results).reduce((a, r) => a + (+r.changed || 0), 0);
-    s.append(el("div", "kick", "The final verdict"), el("div", "bignum", total), el("h2", "h", total === 1 ? "mind changed tonight" : "minds changed tonight"));
-    const top = TAKES.map(t => ({t, v: split(t)})).filter(x => x.v.n).sort((x, y) => Math.abs(x.v.pa - 50) - Math.abs(y.v.pa - 50))[0];
-    if (top){ const m = el("div", "mini"); m.style.width = "min(80vw,1500px)"; m.append(el("div", "kick", "Still splitting the room"), numbered(top.t, "t"), bar(top.v)); s.append(m); }
-    return s; },
+  // How will YOU remember 2026? Scan, add a word, watch the cloud grow
+  () => { const s = sec("remember2", true), h = el("h2", "h"); h.innerHTML = 'How will <span class="you">YOU</span> remember 2026?';
+    const row = el("div", "rrow"), left = el("div", "rl"), q = el("div", "qrbox"); qr(q, 700);
+    left.append(q, el("div", "rcap", "Scan & add your word"));
+    const cloud = el("div", "cloud2"), top = words.slice(0, 30), max = Math.max(1, ...top.map(w => +w.n));
+    if (!top.length) cloud.append(el("p", "empty", "Your words will appear here…"));
+    const cols = ["#1DB954", "#FFFFFF", "#FF6B6E", "#D6D6DA", "#FFC93C"];
+    top.forEach((w, i) => { const sp = el("span", "", w.word); sp.style.fontSize = (3 + 9 * Math.sqrt(w.n / max)).toFixed(1) + "vh"; sp.style.color = cols[i % cols.length]; cloud.append(sp); });
+    row.append(left, cloud); s.append(h, row); return s; },
 
-  // How should you remember 2026? (feel-good stories to come)
-  () => { const s = sec("lefthead remember"), g = el("div", "slots");
-    for (let i = 0; i < 3; i++) g.append(el("div", "ph2", "Feel-good story"));
-    s.append(el("h2", "h", "How should you remember 2026?"), g); return s; },
+  // Thank you, Ifetola: a surprise, only shown when the link ends in ?surprise
+  ...(SURPRISE ? [() => { const s = sec("ife2"), im = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
+    const row = el("div", "iferow"), pics = el("div", "ifepics"); pics.append(im("ife-2.jpg"));
+    const side = el("div", "ifeside"), g = el("div", "goal");
+    g.innerHTML = '<div class="gt">Host an in-person event</div><div class="gn"><span class="c">0</span> / 1</div><div class="gp"><span class="p">0</span>%</div><div class="gbar"><i></i></div><div class="tick">✓</div>';
+    side.append(el("div", "gk", "My 2026 goals"), g);
+    row.append(pics, side); s.append(el("h2", "huge", "Thank you, Ifetola!"), row);
+    s.reveal = () => { g.classList.add("done"); g.querySelector(".c").textContent = "1"; let k = 0; const t = setInterval(() => { k = Math.min(100, k + 4); g.querySelector(".p").textContent = k; if (k >= 100) clearInterval(t); }, 25); if (window.deckConfetti) deckConfetti(g); };
+    return s; }] : []),
 
   // Thank you, audience
   () => { const s = sec("thanks"); s.append(el("h2", "huge", "Thank you!"), el("div", "huge2", "For coming, for voting, and for being so engaging tonight 💚")); return s; },
 
-  // Thank you, Ifetola: a surprise, only shown when the link ends in ?surprise
-  ...(SURPRISE ? [() => { const s = sec("ife"), p = el("div", "pics two"), im = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
-    p.append(im("ife-1.jpg"), im("ife-2.jpg"));
-    s.append(p, el("h2", "huge", "Thank you, Ifetola!")); return s; }] : []),
-
   // Mingle
-  () => { const s = sec("thanks"); s.append(el("h2", "huge", "Now go mingle 🍸"), el("div", "huge2", "Enjoy the rest of your evening!")); return s; },
+  () => { const s = sec("thanks"); s.append(el("h2", "huge", "Now go mingle 🍸"), el("div", "huge2", "Enjoy the rest of your evening!"), el("div", "brkwhen", "(Don’t forget to pick up your Recall deck before you leave!)")); return s; },
 ];
 
 function host(name, role, handle, line, pics){
