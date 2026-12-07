@@ -6,31 +6,42 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
 .slide{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.hosts{font-size:4.6vh;font-weight:900;line-height:1;margin-bottom:2.4vh;opacity:0}
+.hosts{font-size:4.6vh;font-weight:900;line-height:1;margin-bottom:2.4vh}
 .hosts span{color:var(--soft);font-weight:800}
 .big{margin:0;font-size:min(13.6vw,30vh);font-weight:900;color:var(--green);text-transform:uppercase;line-height:.86;letter-spacing:-.03em}
-.line{display:block;opacity:0}
+.line{display:block}
 .l2{position:relative;display:inline-block}
-.party{position:absolute;left:100%;top:50%;transform:translate(.1em,-50%);font-size:.42em;line-height:1;letter-spacing:0;opacity:0}
-.tag{margin-top:2.6vh;font-size:5vh;font-weight:700;color:var(--soft);opacity:0}
+.party{position:absolute;left:100%;top:50%;transform:translate(.1em,-50%);font-size:.42em;line-height:1;letter-spacing:0}
+.tag{margin-top:2.6vh;font-size:5vh;font-weight:700;color:var(--soft)}
 canvas{position:fixed;inset:0;pointer-events:none}
-.go .hosts{animation:fade .6s ease-out .1s forwards}
-.go .line.a{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .45s forwards}
-.go .line.b{animation:pop .7s cubic-bezier(.2,1.6,.4,1) .75s forwards}
-.go .party{animation:popE .5s cubic-bezier(.2,1.8,.4,1) 1.25s forwards}
-.go .tag{animation:fade .7s ease-out 1.6s forwards}
+.slide{z-index:2}
+/* Spotify-style shapes */
+.blobs{position:fixed;inset:-10vh;z-index:0;filter:blur(60px);opacity:.55;display:none}
+.shapes .blobs{display:block}
+.blob{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.b1{width:60vh;height:60vh;background:#1DB954;left:5vw;top:10vh;animation:m1 14s ease-in-out infinite alternate}
+.b2{width:55vh;height:55vh;background:#FF6FB5;right:6vw;top:5vh;animation:m2 17s ease-in-out infinite alternate}
+.b3{width:50vh;height:50vh;background:#3DA9FC;left:35vw;bottom:0;animation:m3 15s ease-in-out infinite alternate}
+.b4{width:40vh;height:40vh;background:#FFC93C;right:20vw;bottom:8vh;animation:m1 19s ease-in-out infinite alternate-reverse}
+@keyframes m1{to{transform:translate(25vw,20vh) scale(1.3)}}
+@keyframes m2{to{transform:translate(-30vw,25vh) scale(.8)}}
+@keyframes m3{to{transform:translate(-15vw,-35vh) scale(1.25)}}
+/* Glow pulse */
+.glow .big{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(29,185,84,0)}50%{text-shadow:0 0 40px rgba(29,185,84,.85),0 0 90px rgba(29,185,84,.45)}}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
 @keyframes popE{0%{opacity:0;transform:translate(.1em,-50%) scale(.2) rotate(-30deg)}100%{opacity:1;transform:translate(.1em,-50%) scale(1) rotate(0)}}
 @keyframes fade{from{opacity:0;transform:translateY(1.5vh)}to{opacity:1;transform:none}}
 .note{position:fixed;left:1vw;bottom:1vh;font-size:12px;color:#55555c}
 </style></head><body>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
 <div class="slide" id="s">
   <div class="hosts">AJ × Ifetola <span>welcome you to…</span></div>
   <h1 class="big"><span class="line a">2026</span><span class="line b"><span class="l2">Wrapped<span class="party" id="pp">🎉</span></span></span></h1>
   <div class="tag">(a conversation party about the year’s hottest takes!)</div>
 </div>
 <canvas id="c"></canvas>
-<div class="note">Preview · replays every 6 seconds</div>
+<div class="note">Preview</div>
 <script>
 const cv=document.getElementById("c"),cx=cv.getContext("2d");let P=[],raf=null;
 function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
@@ -47,7 +58,8 @@ function tick(){cx.clearRect(0,0,innerWidth,innerHeight);
     cx.save();cx.globalAlpha=Math.max(0,p.life);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
   P=P.filter(p=>p.life>0&&p.y<innerHeight+40);
   raf=P.length?requestAnimationFrame(tick):null; if(!raf) cx.clearRect(0,0,innerWidth,innerHeight);}
-function play(){const s=document.getElementById("s");s.classList.remove("go");void s.offsetWidth;s.classList.add("go");setTimeout(burst,1450);}
-play();setInterval(play,6000);
+const FX=(location.search.match(/fx=([a-z,]+)/)||[,"confetti"])[1].split(",");
+FX.forEach(f=>document.body.classList.add(f));
+if(FX.includes("confetti")){burst();setInterval(burst,6000);}
 </script>
 </body></html>
