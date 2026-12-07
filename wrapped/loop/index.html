@@ -96,6 +96,19 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .spot.agreeall h2,.spot.disagreeall h2{font-size:5vh;letter-spacing:.12em;opacity:.75}
 .followup{padding:3vh 4vw}
 .followup img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* How tonight works */
+.howto{gap:4vh;padding:6vh 5vw 7vh}
+.howto h2{margin:0;font-size:13vh;font-weight:900;line-height:1;white-space:nowrap}
+.howto h2 em{font-style:normal;color:var(--green)}
+.howto .row{display:flex;align-items:center;justify-content:center;gap:3.5vw;width:100%}
+.howto .qrbig{width:54vh;height:54vh;flex:none;padding:2.4vh}
+.howto ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4vh;text-align:left}
+.howto li{display:flex;align-items:center;gap:1.8vw}
+.howto .n{flex:none;width:10vh;height:10vh;border-radius:2vh;background:var(--green);color:var(--bg);font-size:6.8vh;font-weight:900;display:flex;align-items:center;justify-content:center}
+.howto .t{font-size:5.6vh;font-weight:900;line-height:1.05;white-space:nowrap}
+.howto .help2{text-align:left;margin-left:calc(10vh + 1.8vw);font-size:3.4vh;font-weight:700;color:var(--soft);white-space:nowrap}
+.howto .t small{display:block;margin-top:1vh;font-size:3.4vh;font-weight:700;color:var(--soft)}
 /* Corner QR */
 .corner{position:fixed;right:2vw;bottom:2.4vh;z-index:50;display:flex;align-items:center;gap:1.2vw;padding:1vh 1vw 1vh 1.4vw;border-radius:1.8vh;background:rgba(11,11,12,.9);border:1px solid var(--line)}
 .corner span{font-size:3vh;font-weight:900;text-align:right;line-height:1.15;color:#fff}
@@ -119,7 +132,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
 const JOIN = "https://play.whatintheworldgames.com/wrapped/";
 const DEMO = /[?&]demo\b/.test(location.search);       // ?demo shows made-up numbers for checking the look
-const TIME = {welcome: 10, qr: 12, take: 12, follow: 15, divisive: 12, consensus: 12, words: 12};
+const TIME = {welcome: 10, howto: 20, qr: 12, take: 12, follow: 15, divisive: 12, consensus: 12, words: 12};
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const plain = s => s.replace(/[“”]/g, "");
@@ -163,6 +176,14 @@ const MAKE = {
     const s = el("section", "slide welcome");
     s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcome you to…"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)"));
     return s;
+  },
+  howto(){
+    const s = el("section", "slide howto"), h = el("h2"); h.innerHTML = "Just <em>arrived?</em> 👋";
+    const row = el("div", "row"), q = el("div", "qrbig"); qr(q, 800);
+    const ol = el("ol");
+    [["Grab a drink 🍸", "(or not!)"], ["Scan the QR code to have your say", "(if you haven’t already)"], ["Discuss your opinion with someone", "(preferably not someone you came with)"], ["Still unsure / technical difficulties / questions?", "(Grab AJ or Ifetola 🙂)"]].forEach(([t, sm], i) => {
+      const li = el("li"), n = el("div", "n", String(i + 1)), x = el("div", "t", t); x.append(el("small", "", sm)); li.append(n, x); ol.append(li); });
+    row.append(q, ol); s.append(h, row); s.dataset.nocorner = 1; return s;
   },
   qr(){
     const s = el("section", "slide qrslide");
@@ -226,7 +247,7 @@ const MAKE = {
 /* Running order: welcome, QR, then each take (verdict + arguments), with a QR, the divisive board and the word cloud every few takes. */
 function playlist(){
   // Welcome, then one slide per take with its live split. (Spotlight, QR and follow-up slides are parked for now.)
-  const list = [["welcome"]];
+  const list = [["welcome"], ["howto"]];
   TAKES.forEach((t, i) => list.push(["take", t, i]));
   return list;
 }
@@ -240,6 +261,7 @@ function show(step){
   if (!s){ if (Math.abs(step) > list.length * 2) return; return show(step >= 0 ? 1 : -1); }
   $("stage").append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
   $("corner").classList.toggle("hide", !!s.dataset.nocorner);
+  if (kind === "howto") requestAnimationFrame(() => { const r = s.querySelector(".row"); let f = parseFloat(getComputedStyle(s.querySelector(".t")).fontSize); while (r.scrollWidth > r.clientWidth + 1 && f > 20){ f -= 1; s.querySelectorAll(".t").forEach(t => t.style.fontSize = f + "px"); } });
   const old = cur; cur = s; if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); }
   clearTimeout(timer); if (!paused) timer = setTimeout(() => show(1), (TIME[kind] || 10) * 1000);
 }
