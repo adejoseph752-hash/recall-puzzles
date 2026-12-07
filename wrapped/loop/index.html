@@ -18,12 +18,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .big{margin:0;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em}
 
 /* Welcome */
-.welcome{gap:2.6vh}
-.welcome .brand{font-size:6.4vh;letter-spacing:.06em;color:#fff}
-.welcome .big{font-size:min(9.4vw,21vh);color:var(--green);white-space:nowrap;margin:1vh 0}
-.welcome .hello{font-size:12vh;font-weight:900;color:var(--soft);line-height:1}
-.welcome .sub{margin-top:1vh;font-size:5.4vh;font-weight:700;color:var(--soft)}
-.welcome .when{margin-top:1.4vh;font-size:3vh;font-weight:700;color:var(--soft)}
+.welcome{gap:0}
+.welcome .hosts{font-size:4.6vh;font-weight:900;color:#fff;line-height:1;margin-bottom:2.4vh}
+.welcome .hosts span{color:var(--soft);font-weight:800}
+.welcome .big{font-size:min(13.6vw,30vh);color:var(--green);white-space:nowrap;margin:0;line-height:.86;letter-spacing:-.03em;animation:glow 3s ease-in-out infinite}
+.welcome .l2{position:relative;display:inline-block}
+.welcome .party{position:absolute;left:100%;top:50%;transform:translate(.1em,-50%);font-size:.42em;line-height:1;letter-spacing:0}
+.welcome .tag{margin-top:2.6vh;font-size:5vh;font-weight:700;color:var(--soft)}
+@keyframes glow{0%,100%{text-shadow:0 0 0 rgba(29,185,84,0)}50%{text-shadow:0 0 40px rgba(29,185,84,.85),0 0 90px rgba(29,185,84,.45)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
 
 /* QR with takes scattered round it */
 .qrslide .center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.4vh;background:var(--bg);padding:3vh 3vw;border-radius:3vh}
@@ -122,6 +125,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 </head>
 <body>
 <div id="stage"></div>
+<canvas id="confetti"></canvas>
 <div class="corner" id="corner"><span>Scan to give<em>your take</em></span><div class="qrmini" id="qrMini"></div></div>
 <div class="help">← → skip · space pause · F full screen</div>
 
@@ -170,12 +174,33 @@ function bar(s){
   b.append(a, d); return b;
 }
 
+
+/* ---------- Confetti from the 🎉 on the welcome slide ---------- */
+const cv = $("confetti"), cx = cv.getContext("2d"); let bits = [], craf = null, ctimer = null;
+function csize(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+csize(); addEventListener("resize", csize);
+const CCOLS = ["#1DB954", "#FFFFFF", "#E5383B", "#FFC93C", "#3DA9FC", "#FF6FB5"];
+function burst(){
+  const p = document.querySelector(".slide.welcome .party"); if (!p) return;
+  const r = p.getBoundingClientRect(), x = r.left + r.width * .35, y = r.top + r.height * .6;
+  for (let i = 0; i < 220; i++){ const a = -Math.PI * (.15 + Math.random() * 1.05), v = 6 + Math.random() * 16;
+    bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 9, h: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: CCOLS[i % CCOLS.length], life: 1}); }
+  if (!craf) ctick();
+}
+function ctick(){ cx.clearRect(0, 0, innerWidth, innerHeight);
+  bits.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .006;
+    cx.save(); cx.globalAlpha = Math.max(0, p.life); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); });
+  bits = bits.filter(p => p.life > 0 && p.y < innerHeight + 40);
+  craf = bits.length ? requestAnimationFrame(ctick) : null; if (!craf) cx.clearRect(0, 0, innerWidth, innerHeight); }
+
 /* ---------- Slides ---------- */
 const MAKE = {
   welcome(){
     const s = el("section", "slide welcome");
-    s.append(el("div", "brand", "WhatInTheWorld × Sòrò Social"), el("div", "hello", "welcome you to…"), el("h1", "big", "2026 Wrapped 🎉"), el("div", "sub", "(a conversation party about the year’s hottest takes!)"));
-    return s;
+    const h = el("div", "hosts"); h.innerHTML = 'AJ × Ifetola <span>welcome you to…</span>';
+    const b = el("h1", "big"); b.innerHTML = '2026<br><span class="l2">Wrapped<span class="party">🎉</span></span>';
+    s.append(h, b, el("div", "tag", "(a conversation party about the year’s hottest takes!)"));
+    s.dataset.confetti = 1; return s;
   },
   howto(){
     const s = el("section", "slide howto"), h = el("h2"); h.innerHTML = "Just <em>arrived?</em> 👋";
@@ -261,6 +286,7 @@ function show(step){
   if (!s){ if (Math.abs(step) > list.length * 2) return; return show(step >= 0 ? 1 : -1); }
   $("stage").append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
   $("corner").classList.toggle("hide", !!s.dataset.nocorner);
+  clearInterval(ctimer); if (s.dataset.confetti){ setTimeout(burst, 300); ctimer = setInterval(burst, 6000); }
   if (kind === "howto") requestAnimationFrame(() => { const r = s.querySelector(".row"); let f = parseFloat(getComputedStyle(s.querySelector(".t")).fontSize); while (r.scrollWidth > r.clientWidth + 1 && f > 20){ f -= 1; s.querySelectorAll(".t").forEach(t => t.style.fontSize = f + "px"); } });
   const old = cur; cur = s; if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); }
   clearTimeout(timer); if (!paused) timer = setTimeout(() => show(1), (TIME[kind] || 10) * 1000);
