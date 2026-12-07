@@ -298,7 +298,7 @@ const SLIDES = [
   // Agenda
   () => { const s = sec("lefthead"), l = el("div", "ag");
     const item = id => { const t = byId(id), r = el("div", "it"); r.append(el("em", "", "Take #" + num(t)), el("span", "", plain(t.text))); return r; };
-    const brk = el("div", "it brk"); brk.append(el("span", "", "☕ Break: speak to your fellow fine boys and girls"));
+    const brk = el("div", "it brk"); brk.append(el("span", "", "🍷 Break: speak to your fellow fine boys and girls"));
     l.append(item(105), item(111), brk, item(101), item(103), item(102));
     s.append(el("h2", "h", "Agenda"), l); return s; },
 
