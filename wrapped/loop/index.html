@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .take.disagree{background:var(--red);color:#fff}
 .take .kicker{font-size:3vh;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .take .big{font-size:12vh;max-width:88vw}
-.split{width:min(82vw,1500px);display:flex;height:11vh;border-radius:999px;overflow:hidden;font-weight:900;font-size:4.4vh;box-shadow:0 0 0 .5vh rgba(11,11,12,.25)}
+.split{flex:none;width:min(82vw,1500px);display:flex;height:11vh;border-radius:999px;overflow:hidden;font-weight:900;font-size:4.4vh;box-shadow:0 0 0 .5vh rgba(11,11,12,.25)}
 .split span{display:grid;place-items:center;white-space:nowrap;overflow:hidden}
 .split .a{background:#0B0B0C;color:var(--green)}
 .split .d{background:#fff;color:var(--red)}
@@ -224,7 +224,8 @@ const MAKE = {
     const v = split(t), side = !v.n ? "none" : v.pa >= 50 ? "agree" : "disagree";
     const s = el("section", "slide take " + side);
     const verdict = !v.n ? "No votes yet. Scan and be the first." : v.pa === 50 ? "Dead heat. The room is split." : side === "agree" ? "The room agrees" : "The room disagrees";
-    s.append(el("div", "kicker", "Take #" + (i + 1) + " of " + TAKES.length), el("h1", "big", t.text), bar(v), el("div", "verdict", verdict));
+    const h = el("h1", "big", t.text), L = t.text.length; if (L > 70) h.style.fontSize = "8vh"; else if (L > 50) h.style.fontSize = "10vh";
+    s.append(el("div", "kicker", "Take #" + (i + 1) + " of " + TAKES.length), h, bar(v), el("div", "verdict", verdict));
     return s;
   },
   args(t){
