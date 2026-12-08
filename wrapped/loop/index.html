@@ -104,14 +104,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .howto{gap:4vh;padding:6vh 5vw 7vh}
 .howto h2{margin:0;font-size:13vh;font-weight:900;line-height:1;white-space:nowrap}
 .howto h2 em{font-style:normal;color:var(--green)}
-.howto .row{display:flex;align-items:center;justify-content:center;gap:3.5vw;width:100%}
+.howto .row{display:flex;align-items:center;justify-content:center;gap:3vw;width:max-content;max-width:none;flex:none;align-self:center;transform-origin:center center}
 .howto .qrbig{width:44vh;height:44vh;flex:none;padding:2vh}
 .howto ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4vh;text-align:left}
 .howto li{display:flex;align-items:center;gap:1.8vw}
 .howto .n{flex:none;width:10vh;height:10vh;border-radius:2vh;background:var(--green);color:var(--bg);font-size:6.8vh;font-weight:900;display:flex;align-items:center;justify-content:center}
-.howto .t{font-size:5.6vh;font-weight:900;line-height:1.05;white-space:nowrap}
+.howto .t{font-size:5vh;font-weight:900;line-height:1.05;white-space:nowrap}
 .howto .help2{text-align:left;margin-left:calc(10vh + 1.8vw);font-size:3.4vh;font-weight:700;color:var(--soft);white-space:nowrap}
-.howto .t small{display:block;margin-top:1vh;font-size:3.4vh;font-weight:700;color:var(--soft)}
+.howto .t small{display:block;margin-top:1vh;font-size:3.1vh;font-weight:700;color:var(--soft)}
 /* Corner QR */
 .rules{align-items:stretch;justify-content:flex-start;text-align:left;gap:3vh}
 .rules .h{margin:0;font-size:10vh;font-weight:900;text-transform:uppercase;color:var(--green);line-height:1}
@@ -305,6 +305,14 @@ let list = playlist(), pos = -1, timer = null, paused = false, cur = null;
 function fitTake(s){ const h = s.querySelector(".big"); if (!h) return; let f = innerHeight * 0.12; h.style.fontSize = f + "px";
   while (h.offsetHeight > f * 0.92 * 3 + 4 && f > innerHeight * 0.04){ f -= 2; h.style.fontSize = f + "px"; } }
 addEventListener("resize", () => cur && cur.classList.contains("take") && fitTake(cur));
+// Just arrived: scale the QR + steps group down until it fits the screen, centred (re-run once fonts load)
+function fitHowto(s){ const r = s.querySelector(".row"), h = s.querySelector("h2"); if (!r) return;
+  const go = () => { if (!r.isConnected) return; r.style.transform = "none";
+    const W = innerWidth * 0.92, H = innerHeight * 0.94 - h.offsetHeight - innerHeight * 0.1;
+    const k = Math.min(1, W / r.offsetWidth, H / r.offsetHeight); r.style.transform = k < 1 ? "scale(" + k + ")" : "none";
+    const m = k < 1 ? (-(1 - k) * r.offsetHeight / 2) + "px" : "0"; r.style.marginTop = r.style.marginBottom = m; };
+  go(); requestAnimationFrame(go); if (document.fonts) document.fonts.ready.then(go); setTimeout(go, 600); setTimeout(go, 2000); }
+addEventListener("resize", () => cur && cur.classList.contains("howto") && fitHowto(cur));
 function show(step){
   pos = (pos + step + list.length) % list.length;
   const [kind, ...args] = list[pos], s = MAKE[kind](...args);
@@ -313,7 +321,7 @@ function show(step){
   $("corner").classList.toggle("hide", !!s.dataset.nocorner);
   if (kind === "take") fitTake(s);
   clearInterval(ctimer); if (s.dataset.confetti){ setTimeout(burst, 300); ctimer = setInterval(burst, 6000); }
-  if (kind === "howto") requestAnimationFrame(() => { const r = s.querySelector(".row"); let f = parseFloat(getComputedStyle(s.querySelector(".t")).fontSize); while (r.scrollWidth > r.clientWidth + 1 && f > 20){ f -= 1; s.querySelectorAll(".t").forEach(t => t.style.fontSize = f + "px"); } });
+  if (kind === "howto") fitHowto(s);
   const old = cur; cur = s; if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); }
   clearTimeout(timer); if (!paused) timer = setTimeout(() => show(1), (TIME[kind] || 10) * 1000);
 }
