@@ -328,6 +328,13 @@ const SLIDES = [
   host("Ifetola", "Founder, Sòrò Social", "@sorosocial", "[One line to come]", ["ife-2.jpg", "ife-1.jpg"]),
   host("AJ", "Founder, WhatInTheWorldWeekly", "@whatintheworldweekly", "…building an information universe", ["aj-legs-crop.jpg", "aj-serious.jpg", "info-daddy-chat-crop.jpg"]),
 
+  // Agenda
+  () => { const s = sec("lefthead"), l = el("div", "ag");
+    const item = id => { const t = byId(id), r = el("div", "it"); r.append(el("em", "", "Take #" + num(t)), el("span", "", plain(t.text))); return r; };
+    const brk = el("div", "it brk"); brk.append(el("span", "", "🍷 Break: speak to your fellow fine boys and girls"));
+    l.append(item(105), item(111), brk, item(101), item(103));
+    s.append(el("h2", "h", "Agenda"), l); return s; },
+
   // House rules
   () => { const s = sec("lefthead"), l = el("div", "rules");
     [["Answer first, then tell us why.", "60 seconds or less! Personal experiences highly welcome.", "run demo", ""],
@@ -337,13 +344,6 @@ const SLIDES = [
      ["Please take lots of pictures and videos <em>(and don’t forget to tag us!)</em>", "(We want to post during the event to make those who aren’t here jealous.)", "tell everyone they look amazing", ""]]
       .forEach(([a, b, tag, note], i) => { const r = el("div", "rule2"), sp = el("span"); sp.innerHTML = a; sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); if (tag) r.append(el("div", i === 4 ? "tag low" : "tag", tag)); if (note) r.append(el("div", "note", note)); l.append(r); });
     s.append(el("h2", "h", "House rules"), l); return s; },
-
-  // Agenda
-  () => { const s = sec("lefthead"), l = el("div", "ag");
-    const item = id => { const t = byId(id), r = el("div", "it"); r.append(el("em", "", "Take #" + num(t)), el("span", "", plain(t.text))); return r; };
-    const brk = el("div", "it brk"); brk.append(el("span", "", "🍷 Break: speak to your fellow fine boys and girls"));
-    l.append(item(105), item(111), brk, item(101), item(103));
-    s.append(el("h2", "h", "Agenda"), l); return s; },
 
   // The room's verdict, in take order
   () => { const s = sec("lefthead", true), g = el("div", "grid2");

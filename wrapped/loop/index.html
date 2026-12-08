@@ -113,6 +113,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .howto .help2{text-align:left;margin-left:calc(10vh + 1.8vw);font-size:3.4vh;font-weight:700;color:var(--soft);white-space:nowrap}
 .howto .t small{display:block;margin-top:1vh;font-size:3.4vh;font-weight:700;color:var(--soft)}
 /* Corner QR */
+.rules{align-items:stretch;justify-content:flex-start;text-align:left;gap:3vh}
+.rules .h{margin:0;font-size:10vh;font-weight:900;text-transform:uppercase;color:var(--green);line-height:1}
+.rl{flex:1;display:flex;flex-direction:column;gap:1.6vh}
+.rl .r{flex:1;display:flex;align-items:center;gap:2vw;background:var(--card);border-radius:2.4vh;padding:1.2vh 2.4vw}
+.rl b{flex:none;width:7.4vh;height:7.4vh;border-radius:50%;background:var(--green);color:#0B0B0C;display:grid;place-items:center;font-size:4vh;font-weight:900}
+.rl span{font-size:3.6vh;font-weight:900;line-height:1.1}
+.rl span em{font-style:normal;font-size:.72em;color:var(--soft)}
+.rl small{display:block;font-size:2.8vh;font-weight:700;color:var(--soft);margin-top:.6vh;font-style:italic}
 .corner{position:fixed;right:1.5vw;bottom:2vh;z-index:50;display:flex;align-items:center;gap:.9vw;padding:.7vh .7vw .7vh 1vw;border-radius:1.4vh;background:rgba(11,11,12,.9);border:1px solid var(--line)}
 .corner span{font-size:2.1vh;font-weight:900;text-align:right;line-height:1.15;color:#fff}
 .corner span em{display:block;font-style:normal;color:var(--green)}
@@ -136,7 +144,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 const SB = {url: "https://oimxvojtenywbbaypehj.supabase.co", key: "sb_publishable_iV6TJoTYIR52kgDq55jWmg_Z2PJrl_F"};
 const JOIN = "https://play.whatintheworldgames.com/wrapped/";
 const DEMO = /[?&]demo\b/.test(location.search);       // ?demo shows made-up numbers for checking the look
-const TIME = {welcome: 10, howto: 20, qr: 12, take: 6, follow: 15, divisive: 12, consensus: 12, words: 12};
+const TIME = {welcome: 10, rules: 15, howto: 20, qr: 12, take: 6, follow: 15, divisive: 12, consensus: 12, words: 12};
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const plain = s => s.replace(/[“”]/g, "");
@@ -204,6 +212,16 @@ const MAKE = {
     s.append(h, b, el("div", "tag", "(a ‘conversation party’ about the year’s hottest takes!)"));
     s.dataset.confetti = 1; return s;
   },
+  rules(){
+    const s = el("section", "slide rules"), l = el("div", "rl");
+    [["Answer first, then tell us why.", "60 seconds or less! Personal experiences highly welcome."],
+     ["Challenge the take, not the person.", "(You can challenge them if you want, but keep it cute x)"],
+     ["We welcome all opinions and takes.", "(No “qualifications” are needed to share your opinion.)"],
+     ["Try to speak to someone new.", "(Having substantive conversation can be fun!)"],
+     ["Please take lots of pictures and videos <em>(and don’t forget to tag us!)</em>", "(We want to post during the event to make those who aren’t here jealous.)"]]
+      .forEach(([a, b], i) => { const r = el("div", "r"), sp = el("span"); sp.innerHTML = a; sp.append(el("small", "", b)); r.append(el("b", "", i + 1), sp); l.append(r); });
+    s.append(el("h2", "h", "House rules"), l); s.dataset.nocorner = 1; return s;
+  },
   howto(){
     const s = el("section", "slide howto"), h = el("h2"); h.innerHTML = "Just <em>arrived?</em> 👋";
     const row = el("div", "row"), q = el("div", "qrbig"); qr(q, 800);
@@ -226,7 +244,7 @@ const MAKE = {
     const v = split(t), side = !v.n ? "none" : v.pa >= 50 ? "agree" : "disagree";
     const s = el("section", "slide take " + side);
     const verdict = !v.n ? "No votes yet. Scan and be the first." : v.pa === 50 ? "Dead heat. The room is split." : side === "agree" ? "The room agrees" : "The room disagrees";
-    const h = el("h1", "big", t.text), L = t.text.length; if (L > 70) h.style.fontSize = "8vh"; else if (L > 50) h.style.fontSize = "10vh";
+    const h = el("h1", "big", t.text);
     s.append(el("div", "kicker", "Take #" + (i + 1) + " of " + TAKES.length), h, bar(v), el("div", "verdict", verdict));
     return s;
   },
@@ -275,7 +293,7 @@ const MAKE = {
 /* Running order: welcome, QR, then each take (verdict + arguments), with a QR, the divisive board and the word cloud every few takes. */
 function playlist(){
   // Welcome, then one slide per take with its live split. (Spotlight, QR and follow-up slides are parked for now.)
-  const list = [["welcome"], ["howto"]];
+  const list = [["welcome"], ["rules"], ["howto"]];
   TAKES.forEach((t, i) => list.push(["take", t, i]));
   return list;
 }
@@ -283,12 +301,17 @@ function playlist(){
 const FOLLOW = {};
 TAKES.forEach(t => { const i = new Image(); i.onload = () => FOLLOW[t.id] = i; i.src = "follow/" + t.id + ".png"; });
 let list = playlist(), pos = -1, timer = null, paused = false, cur = null;
+// Take titles: shrink until they fit on 3 lines max
+function fitTake(s){ const h = s.querySelector(".big"); if (!h) return; let f = innerHeight * 0.12; h.style.fontSize = f + "px";
+  while (h.offsetHeight > f * 0.92 * 3 + 4 && f > innerHeight * 0.04){ f -= 2; h.style.fontSize = f + "px"; } }
+addEventListener("resize", () => cur && cur.classList.contains("take") && fitTake(cur));
 function show(step){
   pos = (pos + step + list.length) % list.length;
   const [kind, ...args] = list[pos], s = MAKE[kind](...args);
   if (!s){ if (Math.abs(step) > list.length * 2) return; return show(step >= 0 ? 1 : -1); }
   $("stage").append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));
   $("corner").classList.toggle("hide", !!s.dataset.nocorner);
+  if (kind === "take") fitTake(s);
   clearInterval(ctimer); if (s.dataset.confetti){ setTimeout(burst, 300); ctimer = setInterval(burst, 6000); }
   if (kind === "howto") requestAnimationFrame(() => { const r = s.querySelector(".row"); let f = parseFloat(getComputedStyle(s.querySelector(".t")).fontSize); while (r.scrollWidth > r.clientWidth + 1 && f > 20){ f -= 1; s.querySelectorAll(".t").forEach(t => t.style.fontSize = f + "px"); } });
   const old = cur; cur = s; if (old){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); }
