@@ -368,15 +368,6 @@ const SLIDES = [
     row.append(left, cloud); s.append(h, row); return s; },
 
   // Thank you, Ifetola: a surprise, only shown when the link ends in ?surprise
-  ...(SURPRISE ? [() => { const s = sec("ife2"), im = src => { const i = el("img"); i.src = "assets/" + src; i.alt = ""; return i; };
-    const row = el("div", "iferow"), pics = el("div", "ifepics"); pics.append(im("ife-2.jpg"));
-    const side = el("div", "ifeside"), g = el("div", "goal");
-    g.innerHTML = '<div class="gt">Host an in-person event</div><div class="gn"><span class="c">0</span> / 1</div><div class="gp"><span class="p">0</span>%</div><div class="gbar"><i></i></div><div class="tick">✓</div>';
-    side.append(el("div", "gk", "My 2026 goals"), g);
-    row.append(pics, side); s.append(el("h2", "huge", "Thank you, Ifetola!"), row);
-    s.reveal = () => { g.classList.add("done"); g.querySelector(".c").textContent = "1"; let k = 0; const t = setInterval(() => { k = Math.min(100, k + 4); g.querySelector(".p").textContent = k; if (k >= 100) clearInterval(t); }, 25); if (window.deckConfetti) deckConfetti(g); };
-    return s; }] : []),
-
   // Thank you, audience
   () => { const s = sec("thanks"); s.append(el("h2", "huge", "Thank you!"), el("div", "huge2", "For coming, for voting, and for being so engaging tonight 💚")); return s; },
 
