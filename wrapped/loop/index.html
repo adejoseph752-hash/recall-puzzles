@@ -170,7 +170,9 @@ function bar(s){
   const b = el("div", "split");
   const a = el("span", "a", s.n ? s.pa + "% agree" : "agree"), d = el("span", "d", s.n ? (100 - s.pa) + "% disagree" : "disagree");
   a.style.width = (s.pa || 0) + "%"; d.style.width = (100 - s.pa) + "%";
-  if (s.n && s.pa < 12) a.textContent = ""; if (s.n && s.pa > 88) d.textContent = "";
+  // Narrow side: just the number; very narrow: nothing (so no label is ever cut off)
+  const fit = (span, pct) => { if (!s.n) return; if (pct < 9) span.textContent = ""; else if (pct < 34) span.textContent = pct + "%"; };
+  fit(a, s.pa || 0); fit(d, 100 - (s.pa || 0));
   b.append(a, d); return b;
 }
 
