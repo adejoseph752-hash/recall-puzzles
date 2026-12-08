@@ -339,7 +339,7 @@ const SLIDES = [
   () => { const s = sec("lefthead"), l = el("div", "ag");
     const item = id => { const t = byId(id), r = el("div", "it"); r.append(el("em", "", "Take #" + num(t)), el("span", "", plain(t.text))); return r; };
     const brk = el("div", "it brk"); brk.append(el("span", "", "🍷 Break: speak to your fellow fine boys and girls"));
-    l.append(item(105), item(111), brk, item(101), item(103), item(102));
+    l.append(item(105), item(111), brk, item(101), item(103));
     s.append(el("h2", "h", "Agenda"), l); return s; },
 
   // The room's verdict, in take order
@@ -356,7 +356,6 @@ const SLIDES = [
 
   collage("slide-social.html", 101, true, true),
   collage("slide-woke.html", 103),
-  collage("slide-ai.html", 102),
 
   // How will YOU remember 2026? Scan, add a word, watch the cloud grow
   () => { const s = sec("remember2", true), h = el("h2", "h"); h.innerHTML = 'How will <span class="you">YOU</span> remember 2026?';
