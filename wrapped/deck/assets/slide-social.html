@@ -38,4 +38,5 @@ const q=document.querySelector(".subq");let g=48;while(q.scrollWidth>1840&&g>28)
 <div style="position:absolute;left:1280px;top:630px;width:600px;height:300px;display:flex;flex-direction:column;justify-content:center;background:#16161A;border-left:10px solid #1DB954;border-radius:14px;padding:18px 26px;font-size:25px;font-weight:700;font-style:italic;line-height:1.38;color:#fff"><div>“<mark>No one shall be subjected to arbitrary interference with</mark> his privacy, family, home or <mark>correspondence</mark>, nor to attacks upon his honour and reputation. <mark>Everyone has the right to the protection of the law against such interference</mark> or attacks.”</div><div style="margin-top:8px;font-style:normal;font-weight:900;color:#1DB954;font-size:21px"><span id="who">— Some very smart, very thoughtful people (1948)</span></div></div>
 </div>
 <script>addEventListener("message",e=>{if(e.data==="reveal")document.getElementById("who").textContent="— Article 12, Universal Declaration of Human Rights";});</script>
+<script>addEventListener("keydown",e=>{try{parent.postMessage({wrKey:e.key,code:e.code},"*")}catch(x){}e.preventDefault()},true);</script>
 </body></html>

@@ -227,7 +227,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .lefthead .grid2{width:100%;flex:1;align-content:space-between}
 .collage{padding:0!important;display:block}
 .frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
-.frame iframe{width:1920px;height:1080px;border:0;display:block}
+.frame iframe{width:1920px;height:1080px;border:0;display:block;pointer-events:none}
+body.blank::after{content:"";position:fixed;inset:0;background:#000;z-index:9999}
+#keyseen{position:fixed;right:1vw;bottom:1vh;font-size:12px;color:#55555c;z-index:60;display:none}
+.showhelp #keyseen{display:block}
 .frame .livebar{position:absolute;left:40px;right:40px;top:942px;height:116px;display:flex;align-items:center;gap:24px}
 .frame .livebar b{flex:none;font-size:26px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .frame .livebar .split{flex:1;width:auto;height:110px;font-size:44px;box-shadow:none}
@@ -388,7 +391,7 @@ function host(name, role, handle, line, pics){
 function collage(file, id, withBar = true, reveal = false){
   return () => { const t = byId(id), s = sec("collage"), f = el("div", "frame"), fr = el("iframe");
     if (reveal) s.reveal = () => { try { fr.contentWindow.postMessage("reveal", "*"); } catch (e) {} };
-    fr.src = "assets/" + file; fr.setAttribute("scrolling", "no"); fr.title = "";
+    fr.src = "assets/" + file; fr.setAttribute("scrolling", "no"); fr.setAttribute("tabindex", "-1"); fr.title = "";
     f.append(fr);
     if (withBar){ const lb = el("div", "livebar"); lb.append(bar(split(t))); f.append(lb);
       s.refresh = () => lb.replaceChild(bar(split(t)), lb.querySelector(".split")); }
@@ -416,12 +419,23 @@ function show(i, fade = true){
   const old = cur; cur = s; if (old){ if (fade){ old.classList.remove("on"); setTimeout(() => old.remove(), 900); } else old.remove(); }
   try { history.replaceState(null, "", "#" + (pos + 1)); } catch (e) {}
 }
-document.addEventListener("keydown", e => {
-  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)){ e.preventDefault(); next(); }
-  else if (["ArrowLeft", "PageUp"].includes(e.key)) show(pos - 1);
-  else if (e.key.toLowerCase() === "h") document.body.classList.toggle("showhelp");
-  else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
-});
+const NEXT_KEYS = ["ArrowRight", "ArrowDown", "PageDown", " ", "Spacebar", "Enter", "n", "N", "MediaTrackNext"];
+const BACK_KEYS = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace", "p", "P", "MediaTrackPrevious"];
+let lastKey = "";
+function onKey(k, code, ev){
+  lastKey = k + " (" + code + ")"; const kc = document.getElementById("keyseen"); if (kc) kc.textContent = "Last key: " + lastKey;
+  if (NEXT_KEYS.includes(k) || code === "PageDown"){ ev && ev.preventDefault(); next(); }
+  else if (BACK_KEYS.includes(k) || code === "PageUp"){ ev && ev.preventDefault(); show(pos - 1); }
+  else if (k === "F5" || (k === "Escape" && !document.fullscreenElement)){ ev && ev.preventDefault(); }
+  else if (k === "." || k === "b" || k === "B"){ document.body.classList.toggle("blank"); }
+  else if (k.toLowerCase && k.toLowerCase() === "h") document.body.classList.toggle("showhelp");
+  else if (k.toLowerCase && k.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+}
+document.addEventListener("keydown", e => onKey(e.key, e.code, e), true);
+// Keys pressed while a slide's frame has focus are passed up to here
+addEventListener("message", e => { if (e.data && e.data.wrKey) onKey(e.data.wrKey, e.data.code, null); });
+// Keep keyboard focus on the deck, never inside a slide's frame
+addEventListener("blur", () => setTimeout(() => { try { window.focus(); } catch (e) {} }, 0));
 document.addEventListener("click", () => next());
 // A slide with a hidden answer reveals it on the first "next", then moves on
 function next(){ if (cur && cur.reveal){ const r = cur.reveal; cur.reveal = null; r(); return; } show(pos + 1); }
@@ -429,5 +443,6 @@ load().then(() => show((+location.hash.slice(1) || 1) - 1, false));
 // Live slides refresh their numbers quietly every 10 seconds
 setInterval(() => load().then(() => { if (cur && cur.refresh) cur.refresh(); else if (cur && cur.dataset.live) show(pos, false); }), 10000);
 </script>
+<div id="keyseen">Last key: none yet</div>
 </body>
 </html>
