@@ -4,7 +4,8 @@
 // pic: picture question. img: images to try in order (the first that loads is used).
 // off: retired (kept so old games still load, never picked).
 // If none of a picture question's images load on the host's screen, the game swaps it for another question.
-const WM = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=1600";
+// Wikimedia refuses a resized copy wider than the original, so each picture also falls back to the original file.
+const WM = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=1280";
 const QUESTIONS = [
   // ---------- History and traditions ----------
   {id: "h01", q: "Which country started the tradition of bringing a Christmas tree indoors?",
@@ -441,6 +442,7 @@ const QUESTIONS = [
 
 const TIME_LIMIT = 20;                 // seconds per question
 const SHAPES = ["▲", "◆", "●", "■"];   // ▲ ◆ ● ■
+QUESTIONS.forEach(Q => { if (Q.img) Q.img = Q.img.flatMap(u => [u, u.split("?")[0]]); });
 const QBYID = {}; QUESTIONS.forEach(Q => QBYID[Q.id] = Q);
 
 // WhatInTheWorld Games shout-out (phone screens only)
