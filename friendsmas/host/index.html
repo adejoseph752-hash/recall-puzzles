@@ -5,14 +5,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0D1A3A;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B;--blue:#1F3A6E}
+:root{--navy:#0B1830;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B;--blue:#1F3A6E}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);font-family:Inter,system-ui,sans-serif;cursor:default}
 #stage{position:fixed;inset:0;display:flex;flex-direction:column;padding:3.5vh 4vw}
 .cc{font-size:2.2vh;letter-spacing:.3em;color:var(--gold);font-weight:700}
 .tcc{font-family:Cinzel,serif;font-weight:900;color:var(--gold);line-height:1}
 .gv{font-family:'Great Vibes',cursive;color:var(--gold);line-height:.95}
-.bar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:3vh;color:var(--gold);flex:none}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:3vh;color:var(--gold);flex:none}
 .pill{background:var(--navy2);padding:.8vh 1.6vw;border-radius:99px;color:var(--cream)}
 .timer{width:11vh;height:11vh;border-radius:50%;display:grid;place-items:center;font-size:5vh;font-weight:900;background:var(--gold);color:var(--navy)}
 .timer.low{background:var(--red);color:var(--cream)}
@@ -41,7 +41,7 @@ html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);
 .qr{background:#fff;padding:1.6vh;border-radius:2vh;display:inline-block}
 .hint{position:fixed;left:1vw;bottom:.8vh;font-size:1.4vh;opacity:.35}
 .pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;flex:1}
-.pod .p{width:22vw;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.pod .p{width:18vw;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
 .pod .blk{width:100%;border-radius:2vh 2vh 0 0;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:900;font-size:9vh;color:var(--navy)}
 .pod .nm{font-size:4.4vh;font-weight:900;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pod .sc{font-size:3vh;font-weight:800;color:var(--gold)}
@@ -50,11 +50,25 @@ html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);
 .snow i{position:absolute;top:-20px;color:#fff;opacity:.35;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 #stage{z-index:1}
+.deco img{position:fixed;pointer-events:none;z-index:0}
+.deco .tl{top:0;left:0;width:20vw;-webkit-mask-image:radial-gradient(circle at 0 0,#000 35%,transparent 72%);mask-image:radial-gradient(circle at 0 0,#000 35%,transparent 72%)}
+.deco .tr{top:0;right:0;width:20vw;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 35%,transparent 72%);mask-image:radial-gradient(circle at 100% 0,#000 35%,transparent 72%)}
+.deco .ft{bottom:0;left:0;width:100vw;height:17vh;object-fit:cover;object-position:center 70%;-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent);transition:opacity .5s}
+body.q .deco .ft{opacity:0}
+body.q .deco .tl,body.q .deco .tr{opacity:.55}
+.logo{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+.box{position:relative;background:#0F1C40;border-radius:0 0 1.6vh 1.6vh;padding:2.4vh 5vw 2.6vh;text-align:center;box-shadow:inset 0 1.2vh 2vh rgba(0,0,0,.35)}
+.box:before,.box:after{content:"";position:absolute;top:0;bottom:0;width:3vh;background:linear-gradient(90deg,#B98A35,#F0CF7A 45%,#C99A42)}
+.box:before{left:5%}.box:after{right:5%}
+.box>*{position:relative;z-index:1}
+.hero{display:block;width:100%;border-radius:1.6vh 1.6vh 0 0}
+
 .conf{position:fixed;top:-3vh;width:1.2vh;height:2vh;z-index:5;animation:drop linear forwards}
 @keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
 </style></head>
 <body>
 <div class="snow" id="snow"></div>
+<div class="deco"><img class="tl" src="../img/tl.jpg" alt=""><img class="tr" src="../img/tr.jpg" alt=""><img class="ft" src="../img/bottom.jpg" alt=""></div>
 <div id="stage"></div>
 <div class="hint" id="hint">→ / clicker: next · F: full screen</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -82,13 +96,14 @@ async function setPhase(phase, q){
 
 // ---------- screens ----------
 async function lobby(){
-  const sz = Math.round(innerHeight * 0.36);
-  stage.innerHTML = `<div class="body" style="margin:0;align-items:center">
-    <div class="col" style="align-items:center;text-align:center;gap:1vh">
-      <div class="cc">COMMUNITY COLOSSEUM</div><div class="tcc" style="font-size:11vh">TCC's</div><div class="gv" style="font-size:17vh">Friendsmas</div>
-      <div class="tcc" style="font-size:6vh;letter-spacing:.08em">2026 QUIZ</div></div>
+  const sz = Math.round(innerHeight * 0.34);
+  stage.innerHTML = `<div class="body" style="margin:0 0 12vh;align-items:center">
+    <div class="col" style="align-items:center;gap:0;flex:0 0 46%">
+      <div style="width:min(100%,70vh)"><img class="hero" src="../img/hero.jpg" alt="Community Colosseum">
+      <div class="box"><div class="gv" style="font-size:10vh">Friendsmas</div>
+        <div class="tcc" style="font-size:3.6vh;letter-spacing:.12em;margin-top:.6vh">2026 QUIZ</div></div></div></div>
     <div class="col" style="align-items:center;text-align:center;gap:2vh">
-      <div style="font-size:4.4vh;font-weight:900">Scan to join 🎄</div><div class="qr" id="qr"></div>
+      <div style="font-size:4.6vh;font-weight:900">Scan to join \uD83C\uDF84</div><div class="qr" id="qr"></div>
       <div style="font-size:2.6vh;font-weight:700;opacity:.8">${esc(JOIN_SHOW)}</div>
       <div style="font-size:4vh;font-weight:900;color:var(--gold)"><span id="pc">0</span> players</div><div class="chips" id="chips"></div>
       ${PIN ? "" : `<div style="color:#FF9AA5;font-weight:800">Host PIN missing: open the host link with ?pin=</div>`}
@@ -103,10 +118,24 @@ function qLayout(q, reveal){
   const Q = QUESTIONS[q], L = Q.q.length, fs = Q.pic ? (L > 60 ? 5 : 6) : (L > 90 ? 6.4 : L > 60 ? 7.4 : 8.6);
   const opts = `<div class="opts">${Q.o.map((t, i) => `<div class="opt o${i}" id="op${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span><span class="cnt" id="cn${i}"></span><span class="fill" id="fl${i}" style="width:0"></span></div>`).join("")}</div>`;
   stage.innerHTML = `<div class="bar"><span class="pill">Question ${q + 1} of ${QUESTIONS.length}${Q.pic ? " · 📸 Picture round" : ""}</span>
-      <span class="pill" id="answered">0 answered</span><div class="timer" id="tm">${TIME_LIMIT}</div></div>
+      <span style="display:flex;gap:1.4vw;align-items:center"><span class="pill" id="answered">0 answered</span><div class="timer" id="tm">${TIME_LIMIT}</div></span></div>
     <div class="body">${Q.pic ? `<div class="pic"><img id="pimg" alt=""></div>` : ""}
       <div class="col"><div class="qtxt" style="font-size:${fs}vh">${esc(Q.q)}</div>${opts}<div class="x" id="x" style="display:none"></div></div></div>`;
   if (Q.pic){ const im = $("pimg"); if (picUrl[q]) im.src = picUrl[q]; else loadImg(im, Q.img); }
+}
+function plugQR(id, size){ const n = $(id); if (!n) return; n.innerHTML = ""; try { new QRCode(n, {text: PLUG.url, width: size, height: size, colorDark: "#0B1830", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) {} }
+async function intro(){
+  stage.innerHTML = `<div class="body" style="margin:4vh 0 12vh;align-items:center;gap:5vw;padding-left:3vw">
+    <div class="col" style="flex:0 0 52%;gap:2.6vh">
+      <div class="cc" style="font-size:2.6vh">THE QUIZ IS BROUGHT TO YOU BY</div>
+      <div class="tcc" style="font-size:8.4vh;line-height:1.02">WhatInTheWorld<br>Games</div>
+      <div style="font-size:3.6vh;font-weight:700;line-height:1.35">Every question tonight is the kind of thing we make: games for people who love a fun fact.</div>
+      <div class="x" style="text-align:left;font-size:3.4vh"><b>\uD83C\uDF84 ${esc(PLUG.game)} is live now.</b> Daily puzzles, fact or fiction and more. Scan to play after the quiz.</div>
+    </div>
+    <div class="col" style="align-items:center;text-align:center;gap:2vh;flex:0 0 32%">
+      <div class="qr" id="pq"></div><div style="font-size:3vh;font-weight:800;color:var(--gold)">${esc(PLUG.show)}</div>
+      <div style="font-size:2.6vh;opacity:.8">Next: question 1 \u2192</div></div></div>`;
+  plugQR("pq", Math.round(innerHeight * 0.36));
 }
 async function question(){
   const q = S.q; qLayout(q);
@@ -130,26 +159,30 @@ async function reveal(){
 async function board(final){
   let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
   const r = rankList(pl, an, S.q), top = r.slice(0, 6);
-  stage.innerHTML = `<div class="bar" style="justify-content:center"><div class="tcc" style="font-size:7vh">Leaderboard</div></div>
-    <div class="body" style="align-items:center"><div class="board">${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
+  stage.innerHTML = `<div class="bar" style="justify-content:center;gap:2vw"><div class="tcc" style="font-size:7vh">Leaderboard</div></div>
+    <div class="body" style="align-items:center;margin-bottom:10vh"><div class="board">${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
       return `<div class="row${i === 0 ? " first" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="mv ${mv > 0 ? "up" : ""}">${mv > 0 ? "▲" + mv : ""}</span><span>${p.score.toLocaleString()}</span></div>`; }).join("") || `<div class="x">No players yet</div>`}</div></div>
-    <div style="text-align:center;font-size:2.6vh;font-weight:700;opacity:.75;flex:none">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}${QUESTIONS[S.q + 1].pic ? " · 📸 Picture round" : ""}` : "Next: the final results 🏆"}</div>`;
+    <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none;position:relative;z-index:2;margin-bottom:1vh">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}${QUESTIONS[S.q + 1].pic ? " · 📸 Picture round" : ""}` : "Next: the final results 🏆"}</div>`;
   lastBoard = {}; r.forEach((p, i) => lastBoard[p.id] = i + 1);
 }
 async function end(){
   let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
   const r = rankList(pl, an), slot = (p, place, h, col) => `<div class="p hide" id="pd${place}"><div class="nm">${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
-  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column"><div class="gv" style="font-size:11vh">Merry Friendsmas!</div><div class="tcc" style="font-size:4vh">TCC's 2026 Quiz champions</div></div>
-    <div class="pod">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column"><img class="logo" src="../img/logo.jpg" alt="" style="height:17vh"><div class="gv" style="font-size:10vh;margin-top:-1vh">Merry Friendsmas!</div><div class="tcc" style="font-size:4vh">2026 Quiz champions</div></div>
+    <div class="pod" style="margin-bottom:12vh">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
+  const pc = document.createElement("div"); pc.style.cssText = "position:fixed;right:2vw;bottom:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
+  pc.innerHTML = `<div style="text-align:right;font-weight:900;font-size:2.6vh;line-height:1.25">Play more:<br><span style="color:var(--gold)">${esc(PLUG.game)}</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
+  stage.append(pc); plugQR("pq2", Math.round(innerHeight * 0.14));
   [3, 2, 1].forEach((p, k) => setTimeout(() => { const el = $("pd" + p); if (el) el.classList.remove("hide"); if (p === 1) confetti(); }, 1200 + k * 1600));
 }
 function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
 
-async function show(){ clear(); const f = {lobby, question, reveal, board, end}[S.phase] || lobby; await f(); }
+async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, question, reveal, board, end}[S.phase] || lobby; await f(); }
 async function next(){
   if (working) return; working = true;
   try {
-    if (S.phase === "lobby") await setPhase("question", 0);
+    if (S.phase === "lobby") await setPhase("intro", -1);
+    else if (S.phase === "intro") await setPhase("question", 0);
     else if (S.phase === "question") await setPhase("reveal", S.q);
     else if (S.phase === "reveal") await setPhase("board", S.q);
     else if (S.phase === "board") await setPhase(S.q + 1 < QUESTIONS.length ? "question" : "end", S.q + 1 < QUESTIONS.length ? S.q + 1 : S.q);

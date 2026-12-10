@@ -76,3 +76,6 @@ function points(qi, choice, ms){ if (choice !== QUESTIONS[qi].c || ms == null ||
 function totals(answers, upto){ const t = {};
   for (const a of answers){ if (upto != null && a.q > upto) continue; t[a.player_id] = (t[a.player_id] || 0) + points(a.q, a.choice, a.ms); }
   return t; }
+
+// WhatInTheWorld Games shout-out (intro screen + end screen)
+const PLUG = {url: "https://whatintheworldgames.com", show: "whatintheworldgames.com", game: "Recall: Christmas edition"};

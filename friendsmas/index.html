@@ -2,14 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>TCC's Friendsmas 2026 Quiz</title>
-<meta name="theme-color" content="#0D1A3A">
+<meta name="theme-color" content="#0B1830">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0D1A3A;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B;--blue:#1F3A6E}
+:root{--navy:#0B1830;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B;--blue:#1F3A6E}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--navy);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));min-height:100dvh}
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));min-height:100dvh}
 .top{position:fixed;top:0;left:0;right:0;padding:10px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--gold);background:var(--navy)}
 .cc{font-size:12px;letter-spacing:.25em;color:var(--gold);font-weight:700}
 .tcc{font-family:Cinzel,serif;font-weight:900;color:var(--gold);font-size:40px;line-height:1.05}
@@ -35,6 +35,13 @@ p.soft{font-size:16px;opacity:.85;line-height:1.4}
 .rank{font-size:56px;font-weight:900;color:var(--gold);line-height:1}
 .spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--navy2);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:6px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
+.hero{display:block;width:100%;border-radius:16px 16px 0 0}
+.box{position:relative;background:#0F1C40;border-radius:0 0 16px 16px;padding:14px 12px 16px;text-align:center;width:100%;box-shadow:inset 0 10px 16px rgba(0,0,0,.35)}
+.box:before,.box:after{content:"";position:absolute;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#B98A35,#F0CF7A 45%,#C99A42)}
+.box:before{left:4%}.box:after{right:4%}.box>*{position:relative}
+.logo{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+#mini{width:170px;margin:28px auto 0;display:none}
+.ft{position:fixed;left:0;bottom:0;width:100%;height:90px;object-fit:cover;z-index:-1;-webkit-mask-image:linear-gradient(to top,#000 50%,transparent);mask-image:linear-gradient(to top,#000 50%,transparent)}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
 .snow i{position:absolute;top:-10px;color:#fff;opacity:.5;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
@@ -42,7 +49,9 @@ p.soft{font-size:16px;opacity:.85;line-height:1.4}
 <body>
 <div class="snow" id="snow"></div>
 <div class="top" id="top" style="display:none"><span id="me"></span><span id="score"></span></div>
-<main id="app" class="wrap"><div class="spin"></div></main>
+<img class="ft" src="img/bottom.jpg" alt="">
+<img id="mini" class="logo" src="img/logo.jpg" alt="">
+<main id="app" class="wrap" style="margin:auto 0;padding-bottom:70px"><div class="spin"></div></main>
 <script src="questions.js"></script>
 <script src="common.js"></script>
 <script>
@@ -55,7 +64,8 @@ for (let i = 0; i < 18; i++){ const s = document.createElement("i"); s.textConte
 
 function header(){ if (!me) return; $("top").style.display = "flex"; $("me").textContent = "🎄 " + me.name; }
 function joinScreen(){
-  app.innerHTML = `<div class="cc">COMMUNITY COLOSSEUM</div><div class="tcc">TCC's</div><div class="gv">Friendsmas</div><div class="yr">2026 QUIZ</div>
+  $("mini").style.display = "none";
+  app.innerHTML = `<div style="width:100%;max-width:360px;margin-bottom:14px"><img class="hero" src="img/hero.jpg" alt="Community Colosseum"><div class="box"><div class="gv" style="font-size:54px">Friendsmas</div><div class="tcc" style="font-size:17px;letter-spacing:.12em">2026 QUIZ</div></div></div>
     <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off"><button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
   const go = async () => { const n = $("nm").value.trim().replace(/\s+/g, " "); if (!n){ $("err").textContent = "Type your name first"; return; }
     $("go").disabled = true; $("go").textContent = "Joining…";
@@ -75,11 +85,13 @@ const ord = n => n + (["th","st","nd","rd"][(n % 100 - 20) % 10] || ["th","st","
 function optRow(i, txt){ return `<span class="ans o${i}"><b>${SHAPES[i]}</b>${esc(txt)}</span>`; }
 
 async function render(s){
+  $("mini").style.display = "block";
   const Q = QUESTIONS[s.q];
   if (s.phase === "lobby"){
     const still = await db(`friendsmas_players?select=id&id=eq.${me.id}`);
     if (!still || !still.length){ me = null; try { localStorage.removeItem("friendsmas_me"); } catch (e) {} $("top").style.display = "none"; key = "join"; return joinScreen(); }
     app.innerHTML = `<h2>You're in!</h2><p class="big">${esc(me.name)}, look at the big screen.</p><p class="soft">The quiz starts soon. Keep this page open.</p><div class="spin"></div>`; return; }
+  if (s.phase === "intro"){ app.innerHTML = `<div class="cc">BROUGHT TO YOU BY</div><h2>WhatInTheWorld Games</h2><p class="big">\uD83C\uDF84 ${esc(PLUG.game)} is live now.</p><p class="soft">Play it after the quiz. The first question is coming up\u2026</p><div class="spin"></div>`; return; }
   if (s.phase === "question"){
     const mine = await db(`friendsmas_answers?select=choice&player_id=eq.${me.id}&q=eq.${s.q}`);
     if (mine && mine.length) return locked(mine[0].choice);
@@ -112,7 +124,7 @@ async function render(s){
   }
   if (s.phase === "end"){
     const st = await myStanding(); $("score").textContent = st.score.toLocaleString() + " pts";
-    app.innerHTML = `<div class="gv" style="font-size:54px">Merry Friendsmas!</div><p class="soft">You finished</p><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p><p class="soft">Thanks for playing TCC's Friendsmas 2026 Quiz 🎁</p>`;
+    app.innerHTML = `<div class="gv" style="font-size:54px">Merry Friendsmas!</div><p class="soft">You finished</p><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p><p class="soft">Thanks for playing! 🎁</p><a class="btn" style="display:block;text-decoration:none" href="${PLUG.url}" target="_blank" rel="noopener">Play ${esc(PLUG.game)} \u2192</a>`;
   }
 }
 function locked(i){ const Q = QUESTIONS[state.q];
