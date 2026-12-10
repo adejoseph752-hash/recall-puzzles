@@ -82,7 +82,7 @@ function joinScreen(){
   $("mini").style.display = "none";
   app.innerHTML = `<div style="width:100%;max-width:360px;margin-bottom:14px"><img class="hero" src="img/hero.jpg" alt="Community Colosseum"><div class="box"><div class="gv" style="font-size:54px">Friendsmas</div><div class="tcc" style="font-size:17px;letter-spacing:.12em">2026 QUIZ</div></div></div>
     <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
-    <label class="selfie" id="sl"><input type="file" id="sf" accept="image/*" capture="user" hidden><span id="sp">\uD83D\uDCF8</span><span id="st">Take a selfie <small>(for the podium!)</small></span></label>
+    <label class="selfie" id="sl"><input type="file" id="sf" accept="image/*" capture="user" hidden><span id="sp">\uD83D\uDCF8</span><span id="st">Take a selfie</span></label>
     <button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
   let photo = null;
   $("sf").onchange = async () => { const f = $("sf").files[0]; if (!f) return; $("st").textContent = "Loading\u2026";
