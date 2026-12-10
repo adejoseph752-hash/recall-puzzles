@@ -46,3 +46,12 @@ async function step(pin, S, to){
   try { return await rpc("friendsmas_step", {p_pin: pin, p_from_phase: S.phase, p_from_q: S.q, p_phase: to[0], p_q: to[1]}); }
   catch (e) { if (/friendsmas_step|function|schema cache/i.test(e.message)) { await rpc("friendsmas_set", {p_pin: pin, p_phase: to[0], p_q: to[1]}); return true; } throw e; }
 }
+
+// Selfies: fetched separately (only for the players we need), cached
+const PHOTOS = {};
+async function getPhotos(ids){
+  const need = ids.filter(id => !(id in PHOTOS)); if (!need.length) return PHOTOS;
+  try { const r = await db("friendsmas_players?select=id,photo&id=in.(" + need.join(",") + ")"); r.forEach(x => PHOTOS[x.id] = (typeof x.photo === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.photo)) ? x.photo : null); }
+  catch (e) { need.forEach(id => PHOTOS[id] = null); }
+  return PHOTOS;
+}

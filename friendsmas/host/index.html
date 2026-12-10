@@ -150,7 +150,8 @@ async function roster(){
     pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const n = document.createElement("span"); n.className = "nm"; n.textContent = p.name;
       const C = PILLS[seen.size % PILLS.length];
       n.style.cssText = "font-size:" + (pl.length > 30 ? 3.8 : 4.8) + "vh;font-weight:900;padding:1vh 2.2vw;border-radius:99px;background:" + C[0] + ";color:" + C[1] + ";animation:pop .5s;order:" + Math.floor(Math.random() * 1000);
-      box.append(n); });
+      box.append(n); n.dataset.id = p.id; });
+    getPhotos(pl.map(p => p.id)).then(ph => box.querySelectorAll(".nm").forEach(n => { const u = ph[n.dataset.id]; if (u && !n.querySelector("img")){ const i = document.createElement("img"); i.src = u; i.alt = ""; i.style.cssText = "width:1.6em;height:1.6em;border-radius:50%;object-fit:cover;margin:-.3em .5em -.3em -.9vw;vertical-align:middle"; n.prepend(i); } }));
     box.querySelectorAll(".nm").forEach(n => n.style.fontSize = (pl.length > 30 ? 3.8 : 4.8) + "vh"); } catch (e) {} };
   up(); poll = setInterval(up, 1500);
 }
@@ -184,7 +185,9 @@ async function board(final){
 }
 async function podium(step){ // step 3: third place, 2: second, 1: champion
   let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
-  const r = rankList(pl, an), slot = (p, place, h, col) => `<div class="p${place < step ? " hide" : ""}" id="pd${place}"><div class="nm">${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
+  const r = rankList(pl, an), ph = await getPhotos(r.slice(0, 3).map(p => p.id));
+  const face = p => p && ph[p.id] ? `<img src="${ph[p.id]}" alt="" style="width:15vh;height:15vh;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1vh">` : "";
+  const slot = (p, place, h, col) => `<div class="p${place < step ? " hide" : ""}" id="pd${place}"><div class="nm">${face(p)}${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
   const head = step === 3 ? `<div class="tcc" style="font-size:4vh;letter-spacing:.1em">THE RESULTS</div><div class="gv" style="font-size:12vh">In third place\u2026</div>`
     : step === 2 ? `<div class="tcc" style="font-size:4vh;letter-spacing:.1em">THE RESULTS</div><div class="gv" style="font-size:12vh">In second place\u2026</div>`
     : `<div class="tcc" style="font-size:5.4vh;letter-spacing:.04em;max-width:70vw;text-align:center" id="h1">And your Friendsmas 2026 Quiz champion is\u2026</div><div class="gv" style="font-size:12vh" id="h2">\uD83E\uDD41</div>`;

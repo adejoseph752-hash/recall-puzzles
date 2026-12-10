@@ -42,6 +42,10 @@ p.soft{font-size:16px;opacity:.85;line-height:1.4}
 .logo{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
 #mini{width:170px;margin:28px auto 0;display:none}
 .ft{position:fixed;left:0;bottom:0;width:100%;height:90px;object-fit:cover;z-index:-1;-webkit-mask-image:linear-gradient(to top,#000 50%,transparent);mask-image:linear-gradient(to top,#000 50%,transparent)}
+.selfie{display:flex;align-items:center;gap:12px;width:100%;max-width:360px;margin-top:12px;padding:10px 14px;border-radius:14px;border:2px dashed rgba(226,183,90,.6);cursor:pointer;text-align:left;font-weight:800;font-size:17px}
+.selfie small{display:block;font-weight:600;font-size:13px;opacity:.8}
+#sp{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy2);display:grid;place-items:center;font-size:24px;overflow:hidden}
+#sp img{width:100%;height:100%;object-fit:cover}
 .plug{width:100%;margin-top:14px;padding-top:14px;border-top:1px solid rgba(226,183,90,.35);display:flex;flex-direction:column;gap:8px;align-items:center}
 .plug .pt{font-family:Cinzel,serif;font-weight:900;color:var(--gold);font-size:20px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.shots img{width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:8px;display:block}
@@ -66,14 +70,29 @@ let key = "", state = null, busy = false;
 for (let i = 0; i < 18; i++){ const s = document.createElement("i"); s.textContent = "❄"; s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = 8 + Math.random() * 12 + "px"; s.style.animationDuration = 8 + Math.random() * 10 + "s"; s.style.animationDelay = -Math.random() * 18 + "s"; $("snow").append(s); }
 
 function header(){ if (!me) return; $("top").style.display = "flex"; $("me").textContent = "🎄 " + me.name; }
+// Square, small JPEG for the selfie (keeps the database light)
+async function shrink(file){
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  const S = 240, c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d");
+  const m = Math.min(img.naturalWidth, img.naturalHeight); x.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, S, S);
+  URL.revokeObjectURL(url); return c.toDataURL("image/jpeg", 0.72);
+}
 function joinScreen(){
   $("mini").style.display = "none";
   app.innerHTML = `<div style="width:100%;max-width:360px;margin-bottom:14px"><img class="hero" src="img/hero.jpg" alt="Community Colosseum"><div class="box"><div class="gv" style="font-size:54px">Friendsmas</div><div class="tcc" style="font-size:17px;letter-spacing:.12em">2026 QUIZ</div></div></div>
-    <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off"><button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
+    <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
+    <label class="selfie" id="sl"><input type="file" id="sf" accept="image/*" capture="user" hidden><span id="sp">\uD83D\uDCF8</span><span id="st">Add a selfie <small>(optional, for the podium!)</small></span></label>
+    <button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
+  let photo = null;
+  $("sf").onchange = async () => { const f = $("sf").files[0]; if (!f) return; $("st").textContent = "Loading\u2026";
+    try { photo = await shrink(f); $("sp").innerHTML = `<img src="${photo}" alt="">`; $("st").innerHTML = "Looking good! <small>(tap to retake)</small>"; }
+    catch (e) { photo = null; $("st").textContent = "Couldn't use that photo. Try again or skip."; } };
   const go = async () => { const n = $("nm").value.trim().replace(/\s+/g, " "); if (!n){ $("err").textContent = "Type your name first"; return; }
     $("go").disabled = true; $("go").textContent = "Joining…";
     const id = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c == "x" ? r : (r & 3 | 8)).toString(16); }));
-    try { await db("friendsmas_players", {method: "POST", body: JSON.stringify({id, name: n})});
+    try { try { await db("friendsmas_players", {method: "POST", body: JSON.stringify(photo ? {id, name: n, photo} : {id, name: n})}); }
+      catch (e) { if (!photo || /duplicate/i.test(e.message)) throw e; await db("friendsmas_players", {method: "POST", body: JSON.stringify({id, name: n})}); }
       me = {id, name: n}; try { localStorage.setItem("friendsmas_me", JSON.stringify(me)); } catch (e) {}
       header(); key = ""; tick(); }
     catch (e) { $("err").textContent = "Couldn't join. Check your signal and try again."; $("go").disabled = false; $("go").textContent = "Join the quiz"; } };
