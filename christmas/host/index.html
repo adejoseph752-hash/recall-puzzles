@@ -104,12 +104,24 @@ function preload(){ QS.forEach((Q, i) => { if (!Q.img || picUrl[i]) return; let 
 // Picture questions only make the cut if one of their images actually loads here
 function imgWorks(Q){ return new Promise(ok => { let k = 0, done = false; const im = new Image(); const fin = v => { if (!done){ done = true; ok(v); } };
   im.onload = () => fin(true); im.onerror = () => { if (++k < Q.img.length) im.src = Q.img[k]; else fin(false); }; im.src = Q.img[0]; setTimeout(() => fin(false), 6000); }); }
-async function chooseQuestions(n){
-  const ids = pickQuestions(n), used = new Set(ids);
-  for (let i = 0; i < ids.length; i++){ const Q = QBYID[ids[i]]; if (!Q.pic || await imgWorks(Q)) continue;
-    const spare = QUESTIONS.find(x => !x.pic && !used.has(x.id) && x.id[0] !== "i"); if (spare){ ids[i] = spare.id; used.add(spare.id); } }
+// A picture that won't load is swapped for another unused picture, or a normal question if none work
+const PICOK = {};   // one check per picture question, all run at once
+const picOk = Q => PICOK[Q.id] || (PICOK[Q.id] = imgWorks(Q));
+async function fixPics(ids, avoid){
+  const used = new Set([...ids, ...(avoid || [])]);
+  const mine = ids.map(id => QBYID[id]).filter(Q => Q.pic);
+  if (!mine.length) return ids;
+  const ok = await Promise.all(mine.map(picOk));
+  if (ok.every(Boolean)) return ids;
+  const others = QUESTIONS.filter(x => x.pic && !x.off && !used.has(x.id)).sort(() => Math.random() - .5);
+  const othersOk = await Promise.all(others.map(picOk));
+  const spares = others.filter((_, k) => othersOk[k]);
+  mine.forEach((Q, k) => { if (ok[k]) return; const i = ids.indexOf(Q.id);
+    const spare = spares.shift() || QUESTIONS.find(x => !x.pic && !x.off && !used.has(x.id));
+    if (spare){ ids[i] = spare.id; used.add(spare.id); } });
   return ids;
 }
+async function chooseQuestions(n){ return fixPics(pickQuestions(n)); }
 
 // ---------- setup: choose options and create a game ----------
 function setup(){
@@ -236,7 +248,7 @@ function againButtons(){ if (S.phase !== "end") return;
   $("ag").onclick = async () => { $("ag").disabled = true; $("ag").textContent = "Picking new questions…";
     try { const used = new Set(QS.map(Q => Q.id)); const n = QS.length;
       let ids = pickQuestions(n, used); if (ids.length < n) ids = pickQuestions(n);
-      for (let i = 0; i < ids.length; i++){ const Q = QBYID[ids[i]]; if (Q.pic && !(await imgWorks(Q))){ const sp = QUESTIONS.find(x => !x.pic && !ids.includes(x.id)); if (sp) ids[i] = sp.id; } }
+      ids = await fixPics(ids, used);
       await rpc("xq_host_new_round", {p_code: CODE, p_key: KEY, p_questions: ids}); lastBoard = {}; S = await getRoom(CODE); QS = roomQs(S); preload(); await show(); }
     catch (e) { flash("Couldn't start a new round: " + e.message); $("ag").disabled = false; } };
   $("nw").onclick = () => { location.href = location.pathname; };
@@ -275,7 +287,7 @@ async function boot(){
   // Follow changes made from the phone remote (or another screen)
   setInterval(async () => { if (working) return; try { const s = await getRoom(CODE); if (s && (s.phase !== S.phase || s.q !== S.q || s.ids.join() !== S.ids.join())) { if (s.ids.join() !== S.ids.join()){ QS = roomQs(s); lastBoard = {}; preload(); } S = s; await show(); } } catch (e) {} }, 1000);
 }
-if (PREVIEW){ QS = QUESTIONS.slice(); const n = Math.max(1, Math.min(QS.length, +P.get("preview") || 1)); S = {phase: "question", q: n - 1, started_at: new Date().toISOString()};
+if (PREVIEW){ QS = QUESTIONS.filter(Q => !Q.off); const n = Math.max(1, Math.min(QS.length, +P.get("preview") || 1)); S = {phase: "question", q: n - 1, started_at: new Date().toISOString()};
   preload(); $("hint").textContent = "PREVIEW of all " + QS.length + " questions (no database) · → next · ← back"; show(); }
 else if (CODE) boot(); else setup();
 </script>

@@ -64,11 +64,15 @@ function step(code, key, S, to){
 }
 
 // Pick a fresh random set of question ids, mixing the topics
+// Every game gets a set number of picture questions: 4 in a 20-question game, 2 in a 10.
+const picQuota = n => Math.max(1, Math.round(n / 5));
 function pickQuestions(n, avoid){
-  const pool = QUESTIONS.filter(Q => !(avoid && avoid.has(Q.id)));
-  const by = {}; pool.forEach(Q => (by[Q.id[0]] = by[Q.id[0]] || []).push(Q));
-  Object.values(by).forEach(a => a.sort(() => Math.random() - .5));
-  const groups = Object.keys(by).sort(() => Math.random() - .5), out = [];
+  const pool = QUESTIONS.filter(Q => !Q.off && !(avoid && avoid.has(Q.id)));
+  const shuf = a => a.sort(() => Math.random() - .5);
+  const out = shuf(pool.filter(Q => Q.pic)).slice(0, picQuota(n));
+  const by = {}; pool.filter(Q => !Q.pic).forEach(Q => (by[Q.id[0]] = by[Q.id[0]] || []).push(Q));
+  Object.values(by).forEach(shuf);
+  const groups = shuf(Object.keys(by));
   while (out.length < n && groups.some(g => by[g].length)) for (const g of groups){ if (out.length < n && by[g].length) out.push(by[g].pop()); }
   return out.sort(() => Math.random() - .5).map(Q => Q.id);
 }
