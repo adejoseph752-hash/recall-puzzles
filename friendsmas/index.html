@@ -82,14 +82,14 @@ function joinScreen(){
   $("mini").style.display = "none";
   app.innerHTML = `<div style="width:100%;max-width:360px;margin-bottom:14px"><img class="hero" src="img/hero.jpg" alt="Community Colosseum"><div class="box"><div class="gv" style="font-size:54px">Friendsmas</div><div class="tcc" style="font-size:17px;letter-spacing:.12em">2026 QUIZ</div></div></div>
     <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
-    <label class="selfie" id="sl"><input type="file" id="sf" accept="image/*" capture="user" hidden><span id="sp">\uD83D\uDCF8</span><span id="st">Take a selfie</span></label>
+    <label class="selfie" id="sl"><input type="file" id="sf" accept="image/*" capture="user" hidden><span id="sp">\uD83D\uDCF8</span><span id="st">Add a selfie</span></label>
     <button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
   let photo = null;
   $("sf").onchange = async () => { const f = $("sf").files[0]; if (!f) return; $("st").textContent = "Loading\u2026";
     try { photo = await shrink(f); $("sp").innerHTML = `<img src="${photo}" alt="">`; $("st").innerHTML = "Looking good! <small>(tap to retake)</small>"; $("sl").style.borderColor = ""; $("err").textContent = ""; }
     catch (e) { photo = null; $("st").textContent = "Couldn't use that photo. Try again or skip."; } };
   const go = async () => { const n = $("nm").value.trim().replace(/\s+/g, " "); if (!n){ $("err").textContent = "Type your name first"; return; }
-    if (!photo){ $("err").textContent = "Take a selfie first \uD83D\uDCF8"; $("sl").style.borderColor = "#FF9AA5"; return; }
+    if (!photo){ $("err").textContent = "Add a selfie first \uD83D\uDCF8"; $("sl").style.borderColor = "#FF9AA5"; return; }
     $("go").disabled = true; $("go").textContent = "Joining…";
     const id = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c == "x" ? r : (r & 3 | 8)).toString(16); }));
     try { try { await db("friendsmas_players", {method: "POST", body: JSON.stringify(photo ? {id, name: n, photo} : {id, name: n})}); }
