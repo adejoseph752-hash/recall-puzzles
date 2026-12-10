@@ -41,7 +41,7 @@ html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);
 .qr{background:#fff;padding:1.6vh;border-radius:2vh;display:inline-block}
 .hint{position:fixed;left:1vw;bottom:.8vh;font-size:1.4vh;opacity:.35}
 .pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;flex:1}
-.pod .p{width:18vw;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.pod .p{width:16vw;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
 .pod .blk{width:100%;border-radius:2vh 2vh 0 0;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:900;font-size:9vh;color:var(--navy)}
 .pod .nm{font-size:4.4vh;font-weight:900;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pod .sc{font-size:3vh;font-weight:800;color:var(--gold)}
@@ -182,19 +182,27 @@ async function board(final){
     <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none;position:relative;z-index:2;margin-bottom:1vh">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}` : "Next: the final results 🏆"}</div>`;
   lastBoard = {}; r.forEach((p, i) => lastBoard[p.id] = i + 1);
 }
-async function end(){
+async function podium(step){ // step 3: third place, 2: second, 1: champion
   let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
-  const r = rankList(pl, an), slot = (p, place, h, col) => `<div class="p hide" id="pd${place}"><div class="nm">${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
-  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column"><img class="logo" src="../img/logo.jpg" alt="" style="height:17vh"><div class="gv" style="font-size:10vh;margin-top:-1vh">Merry Friendsmas!</div><div class="tcc" style="font-size:4vh">2026 Quiz champions</div></div>
+  const r = rankList(pl, an), slot = (p, place, h, col) => `<div class="p${place < step ? " hide" : ""}" id="pd${place}"><div class="nm">${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
+  const head = step === 3 ? `<div class="tcc" style="font-size:4vh;letter-spacing:.1em">THE RESULTS</div><div class="gv" style="font-size:12vh">In third place\u2026</div>`
+    : step === 2 ? `<div class="tcc" style="font-size:4vh;letter-spacing:.1em">THE RESULTS</div><div class="gv" style="font-size:12vh">In second place\u2026</div>`
+    : `<div class="tcc" style="font-size:5.4vh;letter-spacing:.04em;max-width:70vw;text-align:center" id="h1">And your Friendsmas 2026 Quiz champion is\u2026</div><div class="gv" style="font-size:12vh" id="h2">\uD83E\uDD41</div>`;
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;min-height:24vh">${head}</div>
     <div class="pod" style="margin-bottom:12vh">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
-  const pc = document.createElement("div"); pc.style.cssText = "position:fixed;right:2vw;top:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
-  pc.innerHTML = `<div style="text-align:right;font-weight:900;font-size:2.6vh;line-height:1.25">More free games from<br><span style="color:var(--gold)">WhatInTheWorldGames</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
-  stage.append(pc); plugQR("pq2", Math.round(innerHeight * 0.14));
-  [3, 2, 1].forEach((p, k) => setTimeout(() => { const el = $("pd" + p); if (el) el.classList.remove("hide"); if (p === 1) confetti(); }, 1200 + k * 1600));
+  const el = $("pd" + step); if (el){ el.classList.add("hide"); el.querySelector(".blk").style.visibility = "visible"; }
+  // the block for this step shows straight away; the name pops up a moment later
+  if (el){ el.classList.remove("hide"); const nm = el.querySelector(".nm"), sc = el.querySelector(".sc"); nm.classList.add("hide"); sc.classList.add("hide");
+    setTimeout(() => { nm.classList.remove("hide"); sc.classList.remove("hide"); nm.style.animation = "pop .6s"; if (step === 1){ $("h2").textContent = "Merry Friendsmas!"; confetti(); } }, step === 1 ? 2600 : 1200); }
+  if (step === 1){
+    const pc = document.createElement("div"); pc.style.cssText = "position:fixed;left:2vw;bottom:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
+    pc.innerHTML = `<div style="text-align:left;font-weight:900;font-size:2.1vh;line-height:1.25;order:2">More free games from<br><span style="color:var(--gold)">WhatInTheWorldGames</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
+    stage.append(pc); plugQR("pq2", Math.round(innerHeight * 0.1)); }
 }
+const end3 = () => podium(3), end2 = () => podium(2), end = () => podium(1);
 function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
 
-async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, roster, question, reveal, board, end}[S.phase] || lobby; await f(); }
+async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, roster, question, reveal, board, end3, end2, end}[S.phase] || lobby; await f(); }
 async function move(to){
   if (working || !to) return; working = true;
   try { if (PREVIEW) S = {phase: to[0], q: to[1], started_at: new Date().toISOString()};

@@ -30,7 +30,7 @@ button:active{transform:scale(.97)}
 const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
 let PIN = P.get("pin"); try { if (PIN) localStorage.setItem("friendsmas_pin", PIN); else PIN = localStorage.getItem("friendsmas_pin"); } catch (e) {}
 let S = null, busy = false, cnt = 0;
-const label = s => s.phase === "lobby" ? "Lobby (players joining)" : s.phase === "roster" ? "Who's in (names on screen)" : s.phase === "question" ? `Question ${s.q + 1} of ${QUESTIONS.length}` : s.phase === "reveal" ? `Answer ${s.q + 1}` : s.phase === "board" ? `Leaderboard after Q${s.q + 1}` : s.phase === "end" ? "Final podium" : s.phase;
+const label = s => s.phase === "lobby" ? "Lobby (players joining)" : s.phase === "roster" ? "Who's in (names on screen)" : s.phase === "question" ? `Question ${s.q + 1} of ${QUESTIONS.length}` : s.phase === "reveal" ? `Answer ${s.q + 1}` : s.phase === "board" ? `Leaderboard after Q${s.q + 1}` : s.phase === "end3" ? "Podium: 3rd place" : s.phase === "end2" ? "Podium: 2nd place" : s.phase === "end" ? "Podium: champion" : s.phase;
 function paint(){
   if (!S) return; $("where").textContent = label(S);
   const Q = QUESTIONS[S.q], nx = nextOf(S);
