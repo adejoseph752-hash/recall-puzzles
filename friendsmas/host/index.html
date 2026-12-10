@@ -197,10 +197,7 @@ async function podium(step){ // step 3: third place, 2: second, 1: champion
   // the block for this step shows straight away; the name pops up a moment later
   if (el){ el.classList.remove("hide"); const nm = el.querySelector(".nm"), sc = el.querySelector(".sc"); nm.classList.add("hide"); sc.classList.add("hide");
     setTimeout(() => { nm.classList.remove("hide"); sc.classList.remove("hide"); nm.style.animation = "pop .6s"; if (step === 1){ $("h2").textContent = "Merry Friendsmas!"; confetti(); } }, step === 1 ? 2600 : 1200); }
-  if (step === 1){
-    const pc = document.createElement("div"); pc.style.cssText = "position:fixed;left:2vw;bottom:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
-    pc.innerHTML = `<div style="text-align:left;font-weight:900;font-size:2.1vh;line-height:1.25;order:2">More free games from<br><span style="color:var(--gold)">WhatInTheWorldGames</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
-    stage.append(pc); plugQR("pq2", Math.round(innerHeight * 0.1)); }
+
 }
 const end3 = () => podium(3), end2 = () => podium(2), end = () => podium(1);
 function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }

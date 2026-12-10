@@ -152,7 +152,7 @@ async function render(s){
   if (s.phase === "end3" || s.phase === "end2"){ app.innerHTML = `<h2>The results\u2026 \uD83E\uDD41</h2><p class="big">Eyes on the big screen!</p><div class="spin"></div>`; return; }
   if (s.phase === "end"){
     const st = await myStanding(); $("score").textContent = st.score.toLocaleString() + " pts";
-    app.innerHTML = `<div class="gv" style="font-size:54px">Merry Friendsmas!</div><p class="soft">You finished</p><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p><p class="soft">Thanks for playing! 🎁</p><a class="btn" style="display:block;text-decoration:none" href="${PLUG.url}" target="_blank" rel="noopener">Play ${esc(PLUG.game)} \u2192</a>`;
+    app.innerHTML = `<div class="gv" style="font-size:54px">Merry Friendsmas!</div><p class="soft">You finished</p><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p><p class="soft">Thanks for playing! 🎁</p><p class="soft" style="margin-top:8px">Find more fun, informative games from <b style="color:var(--gold)">WhatInTheWorldGames</b></p><a class="btn" style="display:block;text-decoration:none" href="${PLUG.url}" target="_blank" rel="noopener">Play ${esc(PLUG.game)} \u2192</a>`;
   }
 }
 function locked(i){ const Q = QUESTIONS[state.q];
