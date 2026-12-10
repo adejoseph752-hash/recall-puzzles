@@ -23,13 +23,15 @@ function loadImg(el, urls){ let i = 0; const next = () => { if (i < urls.length)
 
 // Navigation shared by the big screen and the phone remote
 function nextOf(S){ const N = QUESTIONS.length;
-  if (S.phase === "lobby" || S.phase === "intro") return ["question", 0];
+  if (S.phase === "lobby" || S.phase === "intro") return ["roster", -1];
+  if (S.phase === "roster") return ["question", 0];
   if (S.phase === "question") return ["reveal", S.q];
   if (S.phase === "reveal") return ["board", S.q];
   if (S.phase === "board") return S.q + 1 < N ? ["question", S.q + 1] : ["end", S.q];
   return null; }
 function prevOf(S){
-  if (S.phase === "question") return S.q > 0 ? ["board", S.q - 1] : ["lobby", -1];
+  if (S.phase === "question") return S.q > 0 ? ["board", S.q - 1] : ["roster", -1];
+  if (S.phase === "roster") return ["lobby", -1];
   if (S.phase === "reveal") return ["question", S.q];
   if (S.phase === "board") return ["reveal", S.q];
   if (S.phase === "end") return ["board", S.q];

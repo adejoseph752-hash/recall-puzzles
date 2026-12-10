@@ -51,8 +51,8 @@ html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);
 @keyframes fall{to{transform:translateY(110vh)}}
 #stage{z-index:1}
 .deco img{position:fixed;pointer-events:none;z-index:0}
-.deco .tl{top:0;left:0;width:20vw;-webkit-mask-image:radial-gradient(circle at 0 0,#000 35%,transparent 72%);mask-image:radial-gradient(circle at 0 0,#000 35%,transparent 72%)}
-.deco .tr{top:0;right:0;width:20vw;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 35%,transparent 72%);mask-image:radial-gradient(circle at 100% 0,#000 35%,transparent 72%)}
+.deco .tl{top:0;left:0;width:20vw;-webkit-mask-image:radial-gradient(circle at 0 0,#000 30%,transparent 62%);mask-image:radial-gradient(circle at 0 0,#000 30%,transparent 62%)}
+.deco .tr{top:0;right:0;width:20vw;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 30%,transparent 62%);mask-image:radial-gradient(circle at 100% 0,#000 30%,transparent 62%)}
 .deco .ft{bottom:0;left:0;width:100vw;height:17vh;object-fit:cover;object-position:center 70%;-webkit-mask-image:linear-gradient(to top,#000 55%,transparent);mask-image:linear-gradient(to top,#000 55%,transparent);transition:opacity .5s}
 body.q .deco .ft{opacity:0}
 body.q .deco .tl,body.q .deco .tr{opacity:.55}
@@ -138,6 +138,20 @@ async function intro(){
       <div style="font-size:2.6vh;opacity:.8">Next: question 1 \u2192</div></div></div>`;
   plugQR("pq", Math.round(innerHeight * 0.36));
 }
+async function roster(){
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;gap:.4vh"><div style="font-size:3vh;letter-spacing:.3em;color:var(--gold)">WHO'S IN?</div>
+      <div class="tcc" style="font-size:12vh"><span id="rc">0</span> <span id="rw" style="font-size:6vh">players</span></div></div>
+    <div id="names" style="flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3.4vh 3vw;padding:2vh 5vw;overflow:hidden"></div>
+    <div style="flex:none;display:flex;justify-content:center;margin-bottom:1vh"><button id="go" style="border:0;border-radius:99px;background:var(--gold);color:var(--navy);font:900 4.4vh Inter,sans-serif;padding:1.8vh 5vw;cursor:pointer">Ready? Let's go \u25B6</button></div>`;
+  $("go").onclick = () => next();
+  const seen = new Set(), box = $("names");
+  const up = async () => { try { const pl = await getPlayers(); $("rc").textContent = pl.length; $("rw").textContent = pl.length === 1 ? "player" : "players";
+    pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const n = document.createElement("span"); n.className = "nm"; n.textContent = p.name;
+      n.style.cssText = "font-size:" + (pl.length > 30 ? 4.4 : 5.6) + "vh;font-weight:900;color:var(--cream);animation:pop .5s;order:" + Math.floor(Math.random() * 1000);
+      box.append(n); });
+    box.querySelectorAll(".nm").forEach(n => n.style.fontSize = (pl.length > 30 ? 4.4 : 5.6) + "vh"); } catch (e) {} };
+  up(); poll = setInterval(up, 1500);
+}
 async function question(){
   const q = S.q; qLayout(q);
   const start = S.started_at ? new Date(S.started_at).getTime() : Date.now(); let total = 1;
@@ -178,7 +192,7 @@ async function end(){
 }
 function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
 
-async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, question, reveal, board, end}[S.phase] || lobby; await f(); }
+async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, roster, question, reveal, board, end}[S.phase] || lobby; await f(); }
 async function move(to){
   if (working || !to) return; working = true;
   try { if (PREVIEW) S = {phase: to[0], q: to[1], started_at: new Date().toISOString()};

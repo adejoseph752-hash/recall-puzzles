@@ -87,7 +87,7 @@ function optRow(i, txt){ return `<span class="ans o${i}"><b>${SHAPES[i]}</b>${es
 async function render(s){
   $("mini").style.display = "block";
   const Q = QUESTIONS[s.q];
-  if (s.phase === "lobby"){
+  if (s.phase === "lobby" || s.phase === "roster"){
     const still = await db(`friendsmas_players?select=id&id=eq.${me.id}`);
     if (!still || !still.length){ me = null; try { localStorage.removeItem("friendsmas_me"); } catch (e) {} $("top").style.display = "none"; key = "join"; return joinScreen(); }
     app.innerHTML = `<h2>You're in!</h2><p class="big">${esc(me.name)}, look at the big screen.</p><p class="soft">The quiz starts soon. Keep this page open.</p><div class="spin"></div>`; return; }
