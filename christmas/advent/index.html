@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Christmas Advent Puzzle: a new grid every day · Recall</title>
+<meta name="description" content="A free Christmas word puzzle for every day of Advent. Find the four groups of four in each festive grid. New door every day until Christmas Eve.">
+<meta name="theme-color" content="#8E1420">
+<meta property="og:title" content="Recall: The Advent Puzzle">
+<meta property="og:description" content="A new festive grid behind every door. Can you find the four groups?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{min-height:100dvh}
+main{position:relative;z-index:1;width:min(100%,760px);margin:0 auto;padding:58px 16px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.brand .recall{font-size:20px}
+.brand .script{color:#fff;text-shadow:0 .06em 0 #4A0710;font-size:64px;line-height:1}
+.brand .sub{font-family:Anton,Impact,sans-serif;letter-spacing:.2em;font-size:22px}
+.gag{font-size:12.5px;padding:7px 12px 5px;border-radius:8px}
+p.lead{opacity:.9;line-height:1.45;max-width:52ch}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%;margin-top:6px}
+.door{position:relative;aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;font-family:Anton,Impact,sans-serif;font-size:34px;color:#fff;background:var(--pine3);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);display:grid;place-items:center;transition:transform .15s}
+.door:active{transform:scale(.96)}
+.door small{position:absolute;bottom:6px;left:0;right:0;font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.door.locked{background:rgba(0,0,0,.22);color:rgba(255,255,255,.35);cursor:default;box-shadow:none}
+.door.locked::after{content:"\1F512";position:absolute;top:6px;right:8px;font-size:12px;opacity:.6}
+.door.today{background:var(--gold);color:#3A0610;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(232,194,106,0)}0%,100%{box-shadow:0 0 0 0 rgba(232,194,106,.6)}}
+.door.done{background:#fff;color:var(--red)}
+.door.done::after{content:"\2713";position:absolute;top:4px;right:8px;font:900 15px Inter,sans-serif;color:#1F8A3B}
+.btn{display:inline-block;border:0;border-radius:14px;background:var(--gold);color:#3A0610;font:900 18px Inter,sans-serif;padding:14px 22px;cursor:pointer;text-decoration:none}
+.btn.alt{background:rgba(0,0,0,.25);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+/* puzzle */
+.phead{display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:800}
+.phead .back{background:none;border:0;color:#fff;font:800 16px Inter,sans-serif;cursor:pointer;padding:6px 0}
+.phead .stat{font-size:14px;opacity:.9}
+.ptitle{font-family:Anton,Impact,sans-serif;font-size:30px;letter-spacing:.03em}
+.ptitle span{color:var(--gold)}
+.board{display:flex;flex-direction:column;gap:8px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.tile{min-height:74px;border:0;border-radius:12px;background:#FFF8EE;color:#3A0610;font:800 15px/1.15 Inter,sans-serif;padding:6px 4px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;transition:transform .12s,background .12s}
+.tile.sel{background:#4A0710;color:#fff;transform:scale(.97)}
+.tile.sm{font-size:12.5px}.tile.xs{font-size:11px}
+.solved{border-radius:12px;padding:12px 10px;text-align:center;animation:pop .35s}
+.solved b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;letter-spacing:.04em;text-transform:uppercase}
+.solved span{font-size:14px;font-weight:700}
+.g0{background:var(--lime);color:#141019}.g1{background:var(--gold);color:#3A0610}.g2{background:#E0283A;color:#fff;box-shadow:inset 0 0 0 3px #fff}.g3{background:#141019;color:#fff}
+.ctrls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+.ctrls .btn{font-size:16px;padding:12px 18px}
+.msg{min-height:22px;font-weight:800;color:#FFE08A}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.legend{display:flex;gap:6px;justify-content:center;font-size:12px;font-weight:800;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.card{background:rgba(0,0,0,.25);border-radius:16px;padding:16px 18px;width:100%;line-height:1.45}
+.done h2{font-family:"Kaushan Script",cursive;font-weight:400;font-size:46px;color:#fff;line-height:1.1}
+.emo{font-size:22px;line-height:1.25;letter-spacing:2px}
+.foot{opacity:.8;font-size:14px}.foot a{color:var(--gold);font-weight:800}
+@media (max-width:560px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.door{font-size:30px}.tile{min-height:68px;font-size:13.5px}.tile.sm{font-size:11.5px}.tile.xs{font-size:10px}}
+</style></head>
+<body>
+<main id="app"></main>
+<script src="../deco.js"></script>
+<script src="puzzles.js"></script>
+<script>
+const $ = id => document.getElementById(id), app = $("app"), P = new URLSearchParams(location.search);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const COLS = ["🟩", "🟨", "🟥", "⬛"];
+const store = {get: k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+// Which doors are open: based on the date in the UK
+function openUpTo(){
+  if (P.has("preview")) return 24;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/London", year: "numeric", month: "numeric", day: "numeric"}).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const y = +parts.year, m = +parts.month, d = +parts.day;
+  if (y > ADVENT_YEAR || (y === ADVENT_YEAR && m === 12 && d > 24)) return 24;
+  if (y === ADVENT_YEAR && m === 12) return d;
+  return 0;
+}
+const OPEN = openUpTo(), TODAY = OPEN >= 1 && OPEN <= 24 && !P.has("preview") ? OPEN : null;
+const BRAND = `<div class="brand"><div class="recall">Recall</div><div class="script">Christmas</div><div class="sub">THE ADVENT PUZZLE</div></div>`;
+const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+let timer = null;
+
+function calendar(){
+  clearInterval(timer); history.replaceState(null, "", location.pathname + (P.has("preview") ? "?preview=1" : ""));
+  const doors = ADVENT.map(p => { const st = store.get("xadv_" + p.day), done = st && st.end;
+    const cls = p.day > OPEN ? "locked" : done ? "done" : p.day === TODAY ? "today" : "";
+    return `<button class="door ${cls}" data-d="${p.day}" ${p.day > OPEN ? 'aria-disabled="true"' : ""}>${p.day}${p.day === TODAY && !done ? "<small>Today</small>" : done ? `<small>${fmt((st.end - st.start) / 1000)}</small>` : ""}</button>`; }).join("");
+  const left = ADVENT.filter(p => p.day <= OPEN && !(store.get("xadv_" + p.day) || {}).end).length;
+  app.innerHTML = `${BRAND}<div class="gag">Designed for those who love a <s>fun</s> <em>festive</em> fact</div>
+    <p class="lead">${OPEN ? `Behind every door is a festive grid. Find the four groups of four. ${left ? `<b>${left} door${left === 1 ? "" : "s"}</b> ready to open.` : "You've opened every door so far. See you tomorrow!"}` : "The first door opens on 1 December. See you then!"}</p>
+    <div class="doors">${doors}</div>
+    <div class="ctrls" style="margin-top:10px"><a class="btn" href="../host/">🎄 Host the Christmas Quiz</a></div>
+    <p class="foot">Made by <a href="https://whatintheworldgames.com" target="_blank" rel="noopener">WhatInTheWorldGames</a>, free games for people who love a fun fact.</p>`;
+  app.querySelectorAll(".door").forEach(b => b.onclick = () => { const d = +b.dataset.d; if (d <= OPEN) puzzle(d); else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); } });
+  scrollTo(0, 0);
+}
+
+function puzzle(day){
+  const PZ = ADVENT.find(p => p.day === day); if (!PZ || day > OPEN) return calendar();
+  history.replaceState(null, "", "?door=" + day + (P.has("preview") ? "&preview=1" : ""));
+  const all = PZ.groups.flatMap((g, gi) => g.tiles.map(t => ({t, gi})));
+  let st = store.get("xadv_" + day);
+  if (!st || !st.order || st.order.length !== 16){ st = {order: all.map((_, i) => i).sort(() => Math.random() - .5), solved: [], guesses: [], mistakes: 0, start: Date.now(), end: null}; store.set("xadv_" + day, st); }
+  let sel = [];
+  const save = () => store.set("xadv_" + day, st);
+  const fit = t => t.length > 20 ? " xs" : t.length > 11 ? " sm" : "";
+  function draw(msg){
+    const rest = st.order.filter(i => !st.solved.includes(all[i].gi));
+    app.innerHTML = `<div class="phead"><button class="back" id="bk">← All doors</button><span class="stat" id="tm"></span></div>
+      <div class="ptitle">Door <span>${day}</span></div>
+      <div class="legend"><span><i style="background:var(--lime)"></i>Easy</span><span><i style="background:var(--gold)"></i>Medium</span><span><i style="background:#E0283A"></i>Hard</span><span><i style="background:#141019"></i>Wordplay</span></div>
+      <div class="board">${st.solved.map(gi => `<div class="solved g${gi}"><b>${esc(PZ.groups[gi].name)}</b><span>${PZ.groups[gi].tiles.map(esc).join(", ")}</span></div>`).join("")}
+        <div class="grid" id="grid">${rest.map(i => `<button class="tile${fit(all[i].t)}${sel.includes(i) ? " sel" : ""}" data-i="${i}">${esc(all[i].t)}</button>`).join("")}</div></div>
+      <div class="msg" id="msg">${msg || ""}</div>
+      ${st.end ? "" : `<div class="ctrls"><button class="btn alt" id="sh">Shuffle</button><button class="btn alt" id="dc">Deselect</button><button class="btn" id="go" ${sel.length === 4 ? "" : "disabled"}>Submit</button></div>
+      <p style="font-size:13px;opacity:.8">Tap four that belong together, then Submit. No limit on wrong guesses.</p>`}`;
+    $("bk").onclick = calendar;
+    const tick = () => { const el = $("tm"); if (!el) return; const secs = ((st.end || Date.now()) - st.start) / 1000; el.textContent = `⏱ ${fmt(secs)} · ${st.mistakes} mistake${st.mistakes === 1 ? "" : "s"}`; };
+    tick(); clearInterval(timer); if (!st.end) timer = setInterval(tick, 1000);
+    if (st.end) return finished();
+    app.querySelectorAll(".tile").forEach(b => b.onclick = () => { const i = +b.dataset.i;
+      if (sel.includes(i)) sel = sel.filter(x => x !== i); else if (sel.length < 4) sel.push(i);
+      b.classList.toggle("sel", sel.includes(i)); $("go").disabled = sel.length !== 4; $("msg").textContent = ""; });
+    $("sh").onclick = () => { const unsolved = st.order.filter(i => !st.solved.includes(all[i].gi)).sort(() => Math.random() - .5); st.order = st.order.filter(i => st.solved.includes(all[i].gi)).concat(unsolved); save(); draw(); };
+    $("dc").onclick = () => { sel = []; draw(); };
+    $("go").onclick = submit;
+  }
+  function submit(){
+    if (sel.length !== 4) return;
+    const gis = sel.map(i => all[i].gi); st.guesses.push(gis);
+    const counts = {}; gis.forEach(g => counts[g] = (counts[g] || 0) + 1); const best = Math.max(...Object.values(counts));
+    if (best === 4){ st.solved.push(gis[0]); sel = [];
+      if (st.solved.length === 3){ const last = [0, 1, 2, 3].find(g => !st.solved.includes(g)); st.solved.push(last); st.guesses.push([last, last, last, last]); }
+      if (st.solved.length === 4) st.end = Date.now();
+      save(); draw(st.end ? "" : "✨ Nice one!"); }
+    else { st.mistakes++; save(); draw(best === 3 ? "So close: one away!" : "Not quite. Try again."); const g = $("grid"); if (g) g.classList.add("shake"); }
+  }
+  function finished(){
+    const secs = (st.end - st.start) / 1000, emo = st.guesses.map(r => r.map(g => COLS[g]).join("")).join("<br>");
+    const share = `🎄 Recall Advent Puzzle · Door ${day}\n${st.guesses.map(r => r.map(g => COLS[g]).join("")).join("\n")}\nSolved in ${fmt(secs)} with ${st.mistakes} mistake${st.mistakes === 1 ? "" : "s"}\n${location.origin}${location.pathname}`;
+    const next = ADVENT.find(p => p.day <= OPEN && !(store.get("xadv_" + p.day) || {}).end);
+    const box = document.createElement("div"); box.className = "card done";
+    box.innerHTML = `<h2>${st.mistakes === 0 ? "Perfect!" : "Door " + day + " solved!"}</h2>
+      <p style="font-weight:800;margin:6px 0 10px">${fmt(secs)} · ${st.mistakes} mistake${st.mistakes === 1 ? "" : "s"}</p>
+      <div class="emo">${emo}</div>
+      <p style="margin-top:12px"><b style="color:var(--gold)">Did you know?</b> ${esc(PZ.fact)}</p>
+      <div class="ctrls" style="margin-top:14px"><button class="btn" id="shr">Share my result</button>${next ? `<button class="btn alt" id="nx">Open door ${next.day} →</button>` : `<button class="btn alt" id="nx">All doors</button>`}</div>
+      <p class="msg" id="sm"></p>
+      <p style="font-size:14px;margin-top:6px">Got friends round? <a href="../host/" style="color:var(--gold);font-weight:800">Host the free Christmas Quiz →</a></p>`;
+    app.append(box);
+    $("shr").onclick = async () => { try { if (navigator.share) await navigator.share({text: share}); else { await navigator.clipboard.writeText(share); $("sm").textContent = "Copied! Paste it in the group chat."; } } catch (e) {} };
+    $("nx").onclick = () => next ? puzzle(next.day) : calendar();
+  }
+  draw(); scrollTo(0, 0);
+}
+const door = +P.get("door");
+if (door && door <= OPEN) puzzle(door); else calendar();
+</script>
+</body></html>
