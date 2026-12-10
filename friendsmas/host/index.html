@@ -117,8 +117,8 @@ async function lobby(){
 }
 function qLayout(q, reveal){
   const Q = QUESTIONS[q], L = Q.q.length, fs = Q.pic ? (L > 60 ? 5 : 6) : (L > 90 ? 6.4 : L > 60 ? 7.4 : 8.6);
-  const opts = `<div class="opts">${Q.o.map((t, i) => `<div class="opt o${i}" id="op${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span><span class="cnt" id="cn${i}"></span><span class="fill" id="fl${i}" style="width:0"></span></div>`).join("")}</div>`;
-  stage.innerHTML = `<div class="bar"><span class="pill">Question ${q + 1} of ${QUESTIONS.length}${Q.pic ? " · 📸 Picture round" : ""}</span>
+  const opts = `<div class="opts"${Q.o.length === 3 ? ' style="grid-template-columns:1fr 1fr 1fr"' : ""}>${Q.o.map((t, i) => `<div class="opt o${i}" id="op${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span><span class="cnt" id="cn${i}"></span><span class="fill" id="fl${i}" style="width:0"></span></div>`).join("")}</div>`;
+  stage.innerHTML = `<div class="bar"><span class="pill">Question ${q + 1} of ${QUESTIONS.length}</span>
       <span style="display:flex;gap:1.4vw;align-items:center"><span class="pill" id="answered">0 answered</span><div class="timer" id="tm">${TIME_LIMIT}</div></span></div>
     <div class="body">${Q.pic ? `<div class="pic"><img id="pimg" alt=""></div>` : ""}
       <div class="col"><div class="qtxt" style="font-size:${fs}vh">${esc(Q.q)}</div>${opts}<div class="x" id="x" style="display:none"></div></div></div>`;
@@ -179,7 +179,7 @@ async function board(final){
   stage.innerHTML = `<div class="bar" style="justify-content:center;gap:2vw"><div class="tcc" style="font-size:7vh">Leaderboard</div></div>
     <div class="body" style="align-items:center;margin-bottom:10vh"><div class="board">${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
       return `<div class="row${i === 0 ? " first" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="mv ${mv > 0 ? "up" : ""}">${mv > 0 ? "▲" + mv : ""}</span><span>${p.score.toLocaleString()}</span></div>`; }).join("") || `<div class="x">No players yet</div>`}</div></div>
-    <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none;position:relative;z-index:2;margin-bottom:1vh">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}${QUESTIONS[S.q + 1].pic ? " · 📸 Picture round" : ""}` : "Next: the final results 🏆"}</div>`;
+    <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none;position:relative;z-index:2;margin-bottom:1vh">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}` : "Next: the final results 🏆"}</div>`;
   lastBoard = {}; r.forEach((p, i) => lastBoard[p.id] = i + 1);
 }
 async function end(){
@@ -187,7 +187,7 @@ async function end(){
   const r = rankList(pl, an), slot = (p, place, h, col) => `<div class="p hide" id="pd${place}"><div class="nm">${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
   stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column"><img class="logo" src="../img/logo.jpg" alt="" style="height:17vh"><div class="gv" style="font-size:10vh;margin-top:-1vh">Merry Friendsmas!</div><div class="tcc" style="font-size:4vh">2026 Quiz champions</div></div>
     <div class="pod" style="margin-bottom:12vh">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
-  const pc = document.createElement("div"); pc.style.cssText = "position:fixed;right:2vw;bottom:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
+  const pc = document.createElement("div"); pc.style.cssText = "position:fixed;right:2vw;top:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
   pc.innerHTML = `<div style="text-align:right;font-weight:900;font-size:2.6vh;line-height:1.25">More free games from<br><span style="color:var(--gold)">WhatInTheWorldGames</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
   stage.append(pc); plugQR("pq2", Math.round(innerHeight * 0.14));
   [3, 2, 1].forEach((p, k) => setTimeout(() => { const el = $("pd" + p); if (el) el.classList.remove("hide"); if (p === 1) confetti(); }, 1200 + k * 1600));

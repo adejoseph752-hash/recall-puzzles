@@ -102,7 +102,7 @@ async function render(s){
   if (s.phase === "question"){
     const mine = await db(`friendsmas_answers?select=choice&player_id=eq.${me.id}&q=eq.${s.q}`);
     if (mine && mine.length) return locked(mine[0].choice);
-    app.innerHTML = `<div class="cc">QUESTION ${s.q + 1} OF ${QUESTIONS.length}${Q.pic ? " · 📸" : ""}</div><div class="qtxt">${esc(Q.q)}</div>
+    app.innerHTML = `<div class="cc">QUESTION ${s.q + 1} OF ${QUESTIONS.length}</div><div class="qtxt">${esc(Q.q)}</div>
       <div class="opts">${Q.o.map((t, i) => `<button class="opt o${i}" data-i="${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span></button>`).join("")}</div><div class="err" id="err"></div>`;
     app.querySelectorAll(".opt").forEach(b => b.onclick = async () => {
       app.querySelectorAll(".opt").forEach(x => x.disabled = true); const i = +b.dataset.i;
