@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Friendsmas Quiz · Remote</title>
+<meta name="theme-color" content="#0B1830">
+<style>
+:root{--navy:#0B1830;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--navy);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+body{display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom));gap:12px;min-height:100dvh;text-align:center}
+.lbl{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:800}
+#where{font-size:26px;font-weight:900}
+.card{background:var(--navy2);border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.35}
+.card b{color:var(--gold)}
+#info{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.btns{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+button{border:0;border-radius:18px;font-weight:900;font-size:24px;padding:0;height:22vh;min-height:110px;cursor:pointer}
+#back{background:var(--navy2);color:var(--cream)}#next{background:var(--gold);color:var(--navy)}
+button:active{transform:scale(.97)}
+#err{color:#FF9AA5;font-weight:700;min-height:20px}
+</style></head><body>
+<div class="lbl">FRIENDSMAS QUIZ · REMOTE</div>
+<div id="where">Connecting…</div>
+<div id="info"></div>
+<div id="err"></div>
+<div class="btns"><button id="back">◀ Back</button><button id="next">Next ▶</button></div>
+<script src="../questions.js"></script>
+<script src="../common.js"></script>
+<script>
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
+let PIN = P.get("pin"); try { if (PIN) localStorage.setItem("friendsmas_pin", PIN); else PIN = localStorage.getItem("friendsmas_pin"); } catch (e) {}
+let S = null, busy = false, cnt = 0;
+const label = s => s.phase === "lobby" ? "Lobby (players joining)" : s.phase === "question" ? `Question ${s.q + 1} of ${QUESTIONS.length}` : s.phase === "reveal" ? `Answer ${s.q + 1}` : s.phase === "board" ? `Leaderboard after Q${s.q + 1}` : s.phase === "end" ? "Final podium" : s.phase;
+function paint(){
+  if (!S) return; $("where").textContent = label(S);
+  const Q = QUESTIONS[S.q], nx = nextOf(S);
+  let h = "";
+  if (S.phase === "lobby") h = `<div class="card"><b>${cnt}</b> players joined</div><div class="card">Next: question 1</div>`;
+  else if (Q) h = `<div class="card">${esc(Q.q)}</div><div class="card">Answer: <b>${esc(Q.o[Q.c])}</b></div>` + (S.phase === "question" ? `<div class="card"><b>${cnt}</b> answered</div>` : "");
+  if (nx && S.phase !== "lobby") h += `<div class="card" style="opacity:.75">Next: ${esc(label({phase: nx[0], q: nx[1]}))}</div>`;
+  $("info").innerHTML = h;
+  $("next").disabled = !nx; $("next").style.opacity = nx ? 1 : .35;
+}
+async function refresh(){
+  try { const s = await getState();
+    if (s.phase === "lobby") cnt = (await getPlayers()).length; else if (s.phase === "question") cnt = (await getAnswers(s.q)).length;
+    S = s; $("err").textContent = PIN ? "" : "Open this page with ?pin= on the end"; paint(); }
+  catch (e) { $("err").textContent = "Can't reach the quiz: " + e.message; }
+}
+async function go(to){
+  if (busy || !to || !S) return; busy = true; navigator.vibrate && navigator.vibrate(30);
+  try { await step(PIN, S, to); await refresh(); } catch (e) { $("err").textContent = e.message; } finally { busy = false; }
+}
+$("next").onclick = () => go(nextOf(S)); $("back").onclick = () => go(prevOf(S));
+S = {phase: "lobby", q: -1}; refresh(); setInterval(refresh, 1000);
+</script>
+</body></html>

@@ -20,3 +20,23 @@ function rankList(players, answers, upto){
 }
 function loadImg(el, urls){ let i = 0; const next = () => { if (i < urls.length){ el.src = urls[i++]; } else el.style.display = "none"; };
   el.onerror = next; next(); }
+
+// Navigation shared by the big screen and the phone remote
+function nextOf(S){ const N = QUESTIONS.length;
+  if (S.phase === "lobby" || S.phase === "intro") return ["question", 0];
+  if (S.phase === "question") return ["reveal", S.q];
+  if (S.phase === "reveal") return ["board", S.q];
+  if (S.phase === "board") return S.q + 1 < N ? ["question", S.q + 1] : ["end", S.q];
+  return null; }
+function prevOf(S){
+  if (S.phase === "question") return S.q > 0 ? ["board", S.q - 1] : ["lobby", -1];
+  if (S.phase === "reveal") return ["question", S.q];
+  if (S.phase === "board") return ["reveal", S.q];
+  if (S.phase === "end") return ["board", S.q];
+  if (S.phase === "intro") return ["lobby", -1];
+  return null; }
+// Move from the screen we think we're on to a new one (ignored if someone else already moved it)
+async function step(pin, S, to){
+  try { return await rpc("friendsmas_step", {p_pin: pin, p_from_phase: S.phase, p_from_q: S.q, p_phase: to[0], p_q: to[1]}); }
+  catch (e) { if (/friendsmas_step|function|schema cache/i.test(e.message)) { await rpc("friendsmas_set", {p_pin: pin, p_phase: to[0], p_q: to[1]}); return true; } throw e; }
+}

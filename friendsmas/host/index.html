@@ -101,16 +101,17 @@ async function lobby(){
     <div class="col" style="align-items:center;gap:0;flex:0 0 46%">
       <div style="width:min(100%,70vh)"><img class="hero" src="../img/hero.jpg" alt="Community Colosseum">
       <div class="box"><div class="gv" style="font-size:10vh">Friendsmas</div>
-        <div class="tcc" style="font-size:3.6vh;letter-spacing:.12em;margin-top:.6vh">2026 QUIZ</div></div></div></div>
+        <div class="tcc" style="font-size:3.6vh;letter-spacing:.12em;margin-top:.6vh">2026 QUIZ</div></div>
+      <div style="text-align:center;margin-top:1.6vh;font-size:2.3vh;font-weight:700;opacity:.8">(brought to you by <span style="color:var(--gold)">WhatInTheWorldGames</span>)</div></div></div>
     <div class="col" style="align-items:center;text-align:center;gap:2vh">
       <div style="font-size:4.6vh;font-weight:900">Scan to join \uD83C\uDF84</div><div class="qr" id="qr"></div>
       <div style="font-size:2.6vh;font-weight:700;opacity:.8">${esc(JOIN_SHOW)}</div>
-      <div style="font-size:4vh;font-weight:900;color:var(--gold)"><span id="pc">0</span> players</div><div class="chips" id="chips"></div>
+      <div style="font-size:4vh;font-weight:900;color:var(--gold)"><span id="pc">0</span> <span id="pw">players</span></div><div class="chips" id="chips"></div>
       ${PIN ? "" : `<div style="color:#FF9AA5;font-weight:800">Host PIN missing: open the host link with ?pin=</div>`}
     </div></div>`;
   qr($("qr"), sz);
   const seen = new Set();
-  const up = async () => { try { const pl = await getPlayers(); $("pc").textContent = pl.length;
+  const up = async () => { try { const pl = await getPlayers(); $("pc").textContent = pl.length; $("pw").textContent = pl.length === 1 ? "player" : "players";
     pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const c = document.createElement("span"); c.className = "chip"; c.textContent = p.name; $("chips").prepend(c); }); } catch (e) {} };
   up(); poll = setInterval(up, 1500);
 }
@@ -171,31 +172,25 @@ async function end(){
   stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column"><img class="logo" src="../img/logo.jpg" alt="" style="height:17vh"><div class="gv" style="font-size:10vh;margin-top:-1vh">Merry Friendsmas!</div><div class="tcc" style="font-size:4vh">2026 Quiz champions</div></div>
     <div class="pod" style="margin-bottom:12vh">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
   const pc = document.createElement("div"); pc.style.cssText = "position:fixed;right:2vw;bottom:2.4vh;z-index:6;display:flex;align-items:center;gap:1.2vw;background:var(--navy2);padding:1.2vh 1.2vw 1.2vh 1.6vw;border-radius:1.8vh";
-  pc.innerHTML = `<div style="text-align:right;font-weight:900;font-size:2.6vh;line-height:1.25">Play more:<br><span style="color:var(--gold)">${esc(PLUG.game)}</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
+  pc.innerHTML = `<div style="text-align:right;font-weight:900;font-size:2.6vh;line-height:1.25">More free games from<br><span style="color:var(--gold)">WhatInTheWorldGames</span><br><span style="font-size:2vh;font-weight:700;opacity:.8">${esc(PLUG.show)}</span></div><div id="pq2" style="background:#fff;padding:.6vh;border-radius:1vh"></div>`;
   stage.append(pc); plugQR("pq2", Math.round(innerHeight * 0.14));
   [3, 2, 1].forEach((p, k) => setTimeout(() => { const el = $("pd" + p); if (el) el.classList.remove("hide"); if (p === 1) confetti(); }, 1200 + k * 1600));
 }
 function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
 
 async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, question, reveal, board, end}[S.phase] || lobby; await f(); }
-async function next(){
-  if (working) return; working = true;
-  try {
-    if (S.phase === "lobby") await setPhase("intro", -1);
-    else if (S.phase === "intro") await setPhase("question", 0);
-    else if (S.phase === "question") await setPhase("reveal", S.q);
-    else if (S.phase === "reveal") await setPhase("board", S.q);
-    else if (S.phase === "board") await setPhase(S.q + 1 < QUESTIONS.length ? "question" : "end", S.q + 1 < QUESTIONS.length ? S.q + 1 : S.q);
-    else return;
-    await show();
-  } catch (e) { flash("Couldn't reach the database: " + e.message); }
+async function move(to){
+  if (working || !to) return; working = true;
+  try { if (PREVIEW) S = {phase: to[0], q: to[1], started_at: new Date().toISOString()};
+    else { if (!PIN){ flash("Add ?pin=… to the host link"); return; } await step(PIN, S, to); S = await getState(); }
+    await show(); }
+  catch (e) { flash("Couldn't reach the database: " + e.message); }
   finally { working = false; }
 }
-async function back(){ // step back one screen (doesn't undo answers)
-  if (working) return; working = true;
-  try { if (PREVIEW && S.phase === "question"){ if (S.q > 0) await setPhase("question", S.q - 1); else return; } else if (S.phase === "board") await setPhase("reveal", S.q); else if (S.phase === "reveal" || S.phase === "end") await setPhase("board", S.phase === "end" ? S.q : Math.max(0, S.q - 1)); else return; await show(); }
-  catch (e) { flash(e.message); } finally { working = false; }
-}
+const next = () => move(nextOf(S));
+const back = () => move(PREVIEW && S.phase === "question" ? (S.q > 0 ? ["question", S.q - 1] : null) : prevOf(S));
+// Follow changes made from the phone remote
+if (!PREVIEW) setInterval(async () => { if (working) return; try { const s = await getState(); if (s && (s.phase !== S.phase || s.q !== S.q)) { S = s; await show(); } } catch (e) {} }, 1000);
 function flash(m){ const d = document.createElement("div"); d.textContent = m; d.style.cssText = "position:fixed;top:2vh;left:50%;transform:translateX(-50%);background:#9E1B2B;color:#fff;padding:1.2vh 2vw;border-radius:1vh;font-weight:800;z-index:9"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
 
 const NEXT = ["ArrowRight", "ArrowDown", "PageDown", " ", "Spacebar", "Enter", "n", "N", "MediaTrackNext"];

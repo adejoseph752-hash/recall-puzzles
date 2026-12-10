@@ -78,4 +78,4 @@ function totals(answers, upto){ const t = {};
   return t; }
 
 // WhatInTheWorld Games shout-out (intro screen + end screen)
-const PLUG = {url: "https://whatintheworldgames.com", show: "whatintheworldgames.com", game: "Recall: Christmas edition"};
+const PLUG = {url: "https://whatintheworldgames.com", show: "whatintheworldgames.com", game: "more free games"};
