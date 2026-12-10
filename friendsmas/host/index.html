@@ -30,6 +30,17 @@ html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);
 .dim{opacity:.22}.win{transform:scale(1.03);box-shadow:0 0 0 .6vh var(--cream)}
 .x{background:var(--navy2);border-radius:2vh;padding:2.4vh 2vw;font-size:3.6vh;font-weight:700;line-height:1.35;text-align:center}
 .x b{color:var(--gold)}
+.lb{width:min(92vw,1700px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:1.8vh 2.4vw}
+.strip{display:flex;align-items:center;gap:1.4vw;background:var(--navy2);color:var(--cream);border-radius:99px;padding:1vh 2.4vw 1vh 1vh;font-size:4vh;font-weight:900;animation:rise .7s cubic-bezier(.2,.9,.3,1.2) both}
+.strip .rk{flex:none;width:8vh;height:8vh;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-size:3.8vh}
+.strip img,.strip .noimg{flex:none;width:8vh;height:8vh;border-radius:50%;object-fit:cover}
+.strip .noimg{display:grid;place-items:center;background:#1F3A6E;font-size:3.6vh}
+.strip .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .mv{font-size:2.6vh;color:#7BE08A;min-width:5vh;text-align:right}
+.strip .sc{font-size:3.4vh;opacity:.9}
+.strip.g1{background:var(--gold);color:var(--navy)}.strip.g2{background:#C9CED8;color:var(--navy)}.strip.g3{background:#C98B4F;color:var(--navy)}
+.strip.g1 .mv,.strip.g2 .mv,.strip.g3 .mv{color:var(--navy)}
+@keyframes rise{from{opacity:0;transform:translateY(8vh)}}
 .board{width:min(86vw,1500px);margin:0 auto;display:flex;flex-direction:column;gap:1.6vh}
 .row{display:flex;align-items:center;gap:2vw;background:var(--navy2);border-radius:1.8vh;padding:2.2vh 2.4vw;font-size:5vh;font-weight:900;transition:transform .6s}
 .row .n{width:6vh;color:var(--gold)}.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .mv{font-size:2.8vh;width:7vh;text-align:center}
@@ -176,11 +187,12 @@ async function reveal(){
 }
 async function board(final){
   let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
-  const r = rankList(pl, an, S.q), top = r.slice(0, 6);
-  stage.innerHTML = `<div class="bar" style="justify-content:center;gap:2vw"><div class="tcc" style="font-size:7vh">Leaderboard</div></div>
-    <div class="body" style="align-items:center;margin-bottom:10vh"><div class="board">${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
-      return `<div class="row${i === 0 ? " first" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="mv ${mv > 0 ? "up" : ""}">${mv > 0 ? "▲" + mv : ""}</span><span>${p.score.toLocaleString()}</span></div>`; }).join("") || `<div class="x">No players yet</div>`}</div></div>
-    <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none;position:relative;z-index:2;margin-bottom:1vh">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}` : "Next: the final results 🏆"}</div>`;
+  const r = rankList(pl, an, S.q), top = r.slice(0, 10), ph = await getPhotos(top.map(p => p.id));
+  const cls = i => i === 0 ? " g1" : i === 1 ? " g2" : i === 2 ? " g3" : "";
+  stage.innerHTML = `<div class="bar" style="justify-content:center"><div class="tcc" style="font-size:7vh">Leaderboard</div></div>
+    <div class="body" style="align-items:center;margin:2vh 0 8vh"><div class="lb">${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
+      return `<div class="strip${cls(i)}" style="animation-delay:${(top.length - i) * 0.12}s"><span class="rk">${i + 1}</span>${ph[p.id] ? `<img src="${ph[p.id]}" alt="">` : `<span class="noimg">${esc(p.name[0] || "?")}</span>`}<span class="nm">${esc(p.name)}</span><span class="mv">${mv > 0 ? "\u25B2" + mv : ""}</span><span class="sc">${p.score.toLocaleString()}</span></div>`; }).join("") || `<div class="x">No players yet</div>`}</div></div>
+    <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none;position:relative;z-index:2;margin-bottom:1vh">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}` : "Next: the results \uD83C\uDFC6"}</div>`;
   lastBoard = {}; r.forEach((p, i) => lastBoard[p.id] = i + 1);
 }
 async function podium(step){ // step 3: third place, 2: second, 1: champion
