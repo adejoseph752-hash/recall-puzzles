@@ -138,18 +138,20 @@ async function intro(){
       <div style="font-size:2.6vh;opacity:.8">Next: question 1 \u2192</div></div></div>`;
   plugQR("pq", Math.round(innerHeight * 0.36));
 }
+const PILLS = [["#E2B75A","#0B1830"],["#F6EBD2","#0B1830"],["#9E1B2B","#F6EBD2"],["#2E7D4F","#F6EBD2"],["#FFFFFF","#9E1B2B"],["#1F3A6E","#F6EBD2"]];
 async function roster(){
   stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;gap:.4vh"><div style="font-size:3vh;letter-spacing:.3em;color:var(--gold)">WHO'S IN?</div>
       <div class="tcc" style="font-size:12vh"><span id="rc">0</span> <span id="rw" style="font-size:6vh">players</span></div></div>
-    <div id="names" style="flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3.4vh 3vw;padding:2vh 5vw;overflow:hidden"></div>
+    <div id="names" style="flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2.2vh 1.6vw;padding:2vh 5vw;overflow:hidden"></div>
     <div style="flex:none;display:flex;justify-content:center;margin-bottom:1vh"><button id="go" style="border:0;border-radius:99px;background:var(--gold);color:var(--navy);font:900 4.4vh Inter,sans-serif;padding:1.8vh 5vw;cursor:pointer">Ready? Let's go \u25B6</button></div>`;
   $("go").onclick = () => next();
   const seen = new Set(), box = $("names");
   const up = async () => { try { const pl = await getPlayers(); $("rc").textContent = pl.length; $("rw").textContent = pl.length === 1 ? "player" : "players";
     pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const n = document.createElement("span"); n.className = "nm"; n.textContent = p.name;
-      n.style.cssText = "font-size:" + (pl.length > 30 ? 4.4 : 5.6) + "vh;font-weight:900;color:var(--cream);animation:pop .5s;order:" + Math.floor(Math.random() * 1000);
+      const C = PILLS[seen.size % PILLS.length];
+      n.style.cssText = "font-size:" + (pl.length > 30 ? 3.8 : 4.8) + "vh;font-weight:900;padding:1vh 2.2vw;border-radius:99px;background:" + C[0] + ";color:" + C[1] + ";animation:pop .5s;order:" + Math.floor(Math.random() * 1000);
       box.append(n); });
-    box.querySelectorAll(".nm").forEach(n => n.style.fontSize = (pl.length > 30 ? 4.4 : 5.6) + "vh"); } catch (e) {} };
+    box.querySelectorAll(".nm").forEach(n => n.style.fontSize = (pl.length > 30 ? 3.8 : 4.8) + "vh"); } catch (e) {} };
   up(); poll = setInterval(up, 1500);
 }
 async function question(){
