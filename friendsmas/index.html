@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>TCC's Friendsmas 2026 Quiz</title>
+<meta name="theme-color" content="#0D1A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1A3A;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B;--blue:#1F3A6E}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--navy);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));min-height:100dvh}
+.top{position:fixed;top:0;left:0;right:0;padding:10px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--gold);background:var(--navy)}
+.cc{font-size:12px;letter-spacing:.25em;color:var(--gold);font-weight:700}
+.tcc{font-family:Cinzel,serif;font-weight:900;color:var(--gold);font-size:40px;line-height:1.05}
+.gv{font-family:'Great Vibes',cursive;color:var(--gold);font-size:62px;line-height:1}
+.yr{font-family:Cinzel,serif;font-weight:900;color:var(--gold);font-size:22px;letter-spacing:.06em;margin-bottom:22px}
+input{width:100%;max-width:360px;font:800 22px Inter,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--cream);color:var(--navy);text-align:center;outline:none}
+.btn{width:100%;max-width:360px;margin-top:12px;font:900 22px Inter,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--gold);color:var(--navy);cursor:pointer}
+.err{color:#FF9AA5;font-weight:700;margin-top:10px;min-height:20px}
+.wrap{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px}
+h2{font-family:Cinzel,serif;font-weight:900;color:var(--gold);font-size:30px;line-height:1.15}
+p.big{font-size:20px;font-weight:700;line-height:1.35}
+p.soft{font-size:16px;opacity:.85;line-height:1.4}
+.qtxt{font-size:19px;font-weight:800;line-height:1.3}
+.opts{width:100%;display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:70px;padding:12px 16px;border:0;border-radius:14px;font:900 20px Inter,sans-serif;text-align:left;cursor:pointer}
+.opt b{font-size:24px;width:28px;text-align:center;flex:none}
+.o0{background:var(--gold);color:var(--navy)}.o1{background:var(--cream);color:var(--navy)}.o2{background:var(--red);color:var(--cream)}.o3{background:var(--blue);color:var(--cream)}
+.opt:active{transform:scale(.98)}
+.res{font-family:'Great Vibes',cursive;font-size:72px;line-height:1;color:var(--gold)}
+.pts{font-size:40px;font-weight:900;color:var(--gold)}
+.card{background:var(--navy2);border-radius:16px;padding:16px 18px;width:100%}
+.ans{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;font-weight:900;font-size:18px}
+.rank{font-size:56px;font-weight:900;color:var(--gold);line-height:1}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--navy2);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:6px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.snow i{position:absolute;top:-10px;color:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style></head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="top" id="top" style="display:none"><span id="me"></span><span id="score"></span></div>
+<main id="app" class="wrap"><div class="spin"></div></main>
+<script src="questions.js"></script>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id), app = $("app");
+const P = new URLSearchParams(location.search);
+let me = null; try { me = JSON.parse(localStorage.getItem("friendsmas_me") || "null"); } catch (e) {}
+if (P.has("new")) { me = null; try { localStorage.removeItem("friendsmas_me"); } catch (e) {} }
+let key = "", state = null, busy = false;
+for (let i = 0; i < 18; i++){ const s = document.createElement("i"); s.textContent = "❄"; s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = 8 + Math.random() * 12 + "px"; s.style.animationDuration = 8 + Math.random() * 10 + "s"; s.style.animationDelay = -Math.random() * 18 + "s"; $("snow").append(s); }
+
+function header(){ if (!me) return; $("top").style.display = "flex"; $("me").textContent = "🎄 " + me.name; }
+function joinScreen(){
+  app.innerHTML = `<div class="cc">COMMUNITY COLOSSEUM</div><div class="tcc">TCC's</div><div class="gv">Friendsmas</div><div class="yr">2026 QUIZ</div>
+    <input id="nm" maxlength="16" placeholder="Your name" autocomplete="off"><button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
+  const go = async () => { const n = $("nm").value.trim().replace(/\s+/g, " "); if (!n){ $("err").textContent = "Type your name first"; return; }
+    $("go").disabled = true; $("go").textContent = "Joining…";
+    const id = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c == "x" ? r : (r & 3 | 8)).toString(16); }));
+    try { await db("friendsmas_players", {method: "POST", body: JSON.stringify({id, name: n})});
+      me = {id, name: n}; try { localStorage.setItem("friendsmas_me", JSON.stringify(me)); } catch (e) {}
+      header(); key = ""; tick(); }
+    catch (e) { $("err").textContent = "Couldn't join. Check your signal and try again."; $("go").disabled = false; $("go").textContent = "Join the quiz"; } };
+  $("go").onclick = go; $("nm").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+async function myStanding(upto){
+  const [pl, an] = await Promise.all([getPlayers(), getAnswers()]);
+  const r = rankList(pl, an, upto), i = r.findIndex(x => x.id === me.id);
+  return {rank: i + 1, of: r.length, score: i >= 0 ? r[i].score : 0, ahead: i > 0 ? r[i - 1] : null, answers: an};
+}
+const ord = n => n + (["th","st","nd","rd"][(n % 100 - 20) % 10] || ["th","st","nd","rd"][n % 100] || "th");
+function optRow(i, txt){ return `<span class="ans o${i}"><b>${SHAPES[i]}</b>${esc(txt)}</span>`; }
+
+async function render(s){
+  const Q = QUESTIONS[s.q];
+  if (s.phase === "lobby"){
+    const still = await db(`friendsmas_players?select=id&id=eq.${me.id}`);
+    if (!still || !still.length){ me = null; try { localStorage.removeItem("friendsmas_me"); } catch (e) {} $("top").style.display = "none"; key = "join"; return joinScreen(); }
+    app.innerHTML = `<h2>You're in!</h2><p class="big">${esc(me.name)}, look at the big screen.</p><p class="soft">The quiz starts soon. Keep this page open.</p><div class="spin"></div>`; return; }
+  if (s.phase === "question"){
+    const mine = await db(`friendsmas_answers?select=choice&player_id=eq.${me.id}&q=eq.${s.q}`);
+    if (mine && mine.length) return locked(mine[0].choice);
+    app.innerHTML = `<div class="cc">QUESTION ${s.q + 1} OF ${QUESTIONS.length}${Q.pic ? " · 📸" : ""}</div><div class="qtxt">${esc(Q.q)}</div>
+      <div class="opts">${Q.o.map((t, i) => `<button class="opt o${i}" data-i="${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span></button>`).join("")}</div><div class="err" id="err"></div>`;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = async () => {
+      app.querySelectorAll(".opt").forEach(x => x.disabled = true); const i = +b.dataset.i;
+      try { await db("friendsmas_answers", {method: "POST", body: JSON.stringify({player_id: me.id, q: s.q, choice: i})}); locked(i); }
+      catch (e) { if (/closed/i.test(e.message)) app.innerHTML = `<h2>Too late!</h2><p class="big">Time's up on this one.</p>`;
+        else if (/duplicate|already/i.test(e.message)) locked(i);
+        else { $("err").textContent = "Didn't send. Tap again."; app.querySelectorAll(".opt").forEach(x => x.disabled = false); } }
+    });
+    return;
+  }
+  if (s.phase === "reveal"){
+    const st = await myStanding(s.q), a = st.answers.find(x => x.player_id === me.id && x.q === s.q);
+    const pts = a ? points(s.q, a.choice, a.ms) : 0, ok = pts > 0;
+    $("score").textContent = st.score.toLocaleString() + " pts";
+    app.innerHTML = `<div class="res">${ok ? "Correct!" : a ? "Not this time" : "No answer"}</div>
+      <div class="pts">${ok ? "+ " + pts : "+ 0"}</div>
+      <div class="card"><p class="soft" style="margin-bottom:8px">The answer was</p>${optRow(Q.c, Q.o[Q.c])}<p class="soft" style="margin-top:12px">${esc(Q.x)}</p></div>
+      <p class="big">You're ${ord(st.rank)} of ${st.of} 🎄</p>`;
+    return;
+  }
+  if (s.phase === "board"){
+    const st = await myStanding(s.q); $("score").textContent = st.score.toLocaleString() + " pts";
+    app.innerHTML = `<div class="cc">AFTER QUESTION ${s.q + 1}</div><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p>
+      ${st.ahead ? `<p class="soft">${(st.ahead.score - st.score).toLocaleString()} behind ${esc(st.ahead.name)}</p>` : `<p class="soft">You're top of the tree! 🌟</p>`}<p class="soft">Next question coming up…</p>`;
+    return;
+  }
+  if (s.phase === "end"){
+    const st = await myStanding(); $("score").textContent = st.score.toLocaleString() + " pts";
+    app.innerHTML = `<div class="gv" style="font-size:54px">Merry Friendsmas!</div><p class="soft">You finished</p><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p><p class="soft">Thanks for playing TCC's Friendsmas 2026 Quiz 🎁</p>`;
+  }
+}
+function locked(i){ const Q = QUESTIONS[state.q];
+  app.innerHTML = `<h2>Locked in ✓</h2>${optRow(i, Q.o[i])}<p class="soft">Eyes on the big screen…</p><div class="spin"></div>`; }
+
+async function tick(){
+  if (!me){ if (key !== "join"){ key = "join"; joinScreen(); } return; }
+  if (busy) return; busy = true;
+  try { const s = await getState(); state = s; const k = s.phase + ":" + s.q;
+    if (k !== key){ key = k; await render(s); } }
+  catch (e) { if (/foreign|violates/i.test(e.message)) { me = null; } }
+  finally { busy = false; }
+}
+header(); tick(); setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+</script>
+</body></html>

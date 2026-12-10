@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCC's Friendsmas 2026 Quiz · Host</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1A3A;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2;--red:#9E1B2B;--blue:#1F3A6E}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);font-family:Inter,system-ui,sans-serif;cursor:default}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;padding:3.5vh 4vw}
+.cc{font-size:2.2vh;letter-spacing:.3em;color:var(--gold);font-weight:700}
+.tcc{font-family:Cinzel,serif;font-weight:900;color:var(--gold);line-height:1}
+.gv{font-family:'Great Vibes',cursive;color:var(--gold);line-height:.95}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:3vh;color:var(--gold);flex:none}
+.pill{background:var(--navy2);padding:.8vh 1.6vw;border-radius:99px;color:var(--cream)}
+.timer{width:11vh;height:11vh;border-radius:50%;display:grid;place-items:center;font-size:5vh;font-weight:900;background:var(--gold);color:var(--navy)}
+.timer.low{background:var(--red);color:var(--cream)}
+.body{flex:1;display:flex;gap:3vw;align-items:stretch;min-height:0;margin-top:2.5vh}
+.col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh;min-width:0}
+.qtxt{font-weight:900;line-height:1.15;text-align:center}
+.pic{flex:0 0 46%;display:flex;align-items:center;justify-content:center;min-width:0}
+.pic img{max-width:100%;max-height:100%;border-radius:2vh;object-fit:contain}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2vh 1.4vw}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.4vw;border-radius:1.8vh;padding:2.4vh 1.6vw;font-weight:900;font-size:4.6vh;min-height:17vh;transition:opacity .4s,transform .4s}
+.opt b{font-size:5.2vh;flex:none;width:5.4vh;text-align:center}
+.opt .cnt{margin-left:auto;font-size:3.2vh;opacity:.9}
+.opt .fill{position:absolute;left:0;bottom:0;height:.9vh;background:currentColor;opacity:.5;transition:width .8s}
+.o0{background:var(--gold);color:var(--navy)}.o1{background:var(--cream);color:var(--navy)}.o2{background:var(--red);color:var(--cream)}.o3{background:var(--blue);color:var(--cream)}
+.dim{opacity:.22}.win{transform:scale(1.03);box-shadow:0 0 0 .6vh var(--cream)}
+.x{background:var(--navy2);border-radius:2vh;padding:2.4vh 2vw;font-size:3.6vh;font-weight:700;line-height:1.35;text-align:center}
+.x b{color:var(--gold)}
+.board{width:min(86vw,1500px);margin:0 auto;display:flex;flex-direction:column;gap:1.6vh}
+.row{display:flex;align-items:center;gap:2vw;background:var(--navy2);border-radius:1.8vh;padding:2.2vh 2.4vw;font-size:5vh;font-weight:900;transition:transform .6s}
+.row .n{width:6vh;color:var(--gold)}.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .mv{font-size:2.8vh;width:7vh;text-align:center}
+.row.first{background:var(--gold);color:var(--navy)}.row.first .n{color:var(--navy)}
+.up{color:#7BE08A}.row.first .up{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:1vh;justify-content:center;max-height:22vh;overflow:hidden}
+.chip{background:var(--navy2);padding:.8vh 1.4vw;border-radius:99px;font-weight:800;font-size:2.6vh;animation:pop .4s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.qr{background:#fff;padding:1.6vh;border-radius:2vh;display:inline-block}
+.hint{position:fixed;left:1vw;bottom:.8vh;font-size:1.4vh;opacity:.35}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;flex:1}
+.pod .p{width:22vw;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.pod .blk{width:100%;border-radius:2vh 2vh 0 0;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:900;font-size:9vh;color:var(--navy)}
+.pod .nm{font-size:4.4vh;font-weight:900;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:3vh;font-weight:800;color:var(--gold)}
+.hide{opacity:0}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.35;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+#stage{z-index:1}
+.conf{position:fixed;top:-3vh;width:1.2vh;height:2vh;z-index:5;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
+</style></head>
+<body>
+<div class="snow" id="snow"></div>
+<div id="stage"></div>
+<div class="hint" id="hint">→ / clicker: next · F: full screen</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../questions.js"></script>
+<script src="../common.js"></script>
+<script>
+const $ = id => document.getElementById(id), stage = $("stage");
+const P = new URLSearchParams(location.search);
+let PIN = P.get("pin"); try { if (PIN) localStorage.setItem("friendsmas_pin", PIN); else PIN = localStorage.getItem("friendsmas_pin"); } catch (e) {}
+const JOIN = new URL("../" + (P.get("api") ? "?api=" + encodeURIComponent(P.get("api")) : ""), location.href).href;
+const JOIN_SHOW = JOIN.replace(/^https?:\/\//, "").replace(/\?.*$/, "").replace(/\/$/, "");
+const PREVIEW = P.has("preview");
+let S = {phase: "lobby", q: -1}, timer = null, poll = null, lastBoard = {}, working = false, picUrl = {};
+for (let i = 0; i < 26; i++){ const s = document.createElement("i"); s.textContent = "❄"; s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = 1 + Math.random() * 1.8 + "vh"; s.style.animationDuration = 10 + Math.random() * 14 + "s"; s.style.animationDelay = -Math.random() * 24 + "s"; $("snow").append(s); }
+// Preload picture questions, keep the first image that loads
+QUESTIONS.forEach((Q, i) => { if (!Q.img) return; let k = 0; const im = new Image(); im.onload = () => picUrl[i] = im.src; im.onerror = () => { if (++k < Q.img.length) im.src = Q.img[k]; }; im.src = Q.img[0]; });
+
+function qr(node, size){ node.innerHTML = ""; try { new QRCode(node, {text: JOIN, width: size, height: size, colorDark: "#0D1A3A", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = JOIN_SHOW; } }
+function clear(){ clearInterval(timer); clearInterval(poll); timer = poll = null; }
+async function setPhase(phase, q){
+  if (PREVIEW){ S = {phase, q, started_at: new Date().toISOString()}; return true; }
+  if (!PIN){ alert("Add ?pin=… to the host link"); return false; }
+  await rpc("friendsmas_set", {p_pin: PIN, p_phase: phase, p_q: q}); S = await getState(); return true;
+}
+
+// ---------- screens ----------
+async function lobby(){
+  const sz = Math.round(innerHeight * 0.36);
+  stage.innerHTML = `<div class="body" style="margin:0;align-items:center">
+    <div class="col" style="align-items:center;text-align:center;gap:1vh">
+      <div class="cc">COMMUNITY COLOSSEUM</div><div class="tcc" style="font-size:11vh">TCC's</div><div class="gv" style="font-size:17vh">Friendsmas</div>
+      <div class="tcc" style="font-size:6vh;letter-spacing:.08em">2026 QUIZ</div></div>
+    <div class="col" style="align-items:center;text-align:center;gap:2vh">
+      <div style="font-size:4.4vh;font-weight:900">Scan to join 🎄</div><div class="qr" id="qr"></div>
+      <div style="font-size:2.6vh;font-weight:700;opacity:.8">${esc(JOIN_SHOW)}</div>
+      <div style="font-size:4vh;font-weight:900;color:var(--gold)"><span id="pc">0</span> players</div><div class="chips" id="chips"></div>
+      ${PIN ? "" : `<div style="color:#FF9AA5;font-weight:800">Host PIN missing: open the host link with ?pin=</div>`}
+    </div></div>`;
+  qr($("qr"), sz);
+  const seen = new Set();
+  const up = async () => { try { const pl = await getPlayers(); $("pc").textContent = pl.length;
+    pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const c = document.createElement("span"); c.className = "chip"; c.textContent = p.name; $("chips").prepend(c); }); } catch (e) {} };
+  up(); poll = setInterval(up, 1500);
+}
+function qLayout(q, reveal){
+  const Q = QUESTIONS[q], L = Q.q.length, fs = Q.pic ? (L > 60 ? 5 : 6) : (L > 90 ? 6.4 : L > 60 ? 7.4 : 8.6);
+  const opts = `<div class="opts">${Q.o.map((t, i) => `<div class="opt o${i}" id="op${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span><span class="cnt" id="cn${i}"></span><span class="fill" id="fl${i}" style="width:0"></span></div>`).join("")}</div>`;
+  stage.innerHTML = `<div class="bar"><span class="pill">Question ${q + 1} of ${QUESTIONS.length}${Q.pic ? " · 📸 Picture round" : ""}</span>
+      <span class="pill" id="answered">0 answered</span><div class="timer" id="tm">${TIME_LIMIT}</div></div>
+    <div class="body">${Q.pic ? `<div class="pic"><img id="pimg" alt=""></div>` : ""}
+      <div class="col"><div class="qtxt" style="font-size:${fs}vh">${esc(Q.q)}</div>${opts}<div class="x" id="x" style="display:none"></div></div></div>`;
+  if (Q.pic){ const im = $("pimg"); if (picUrl[q]) im.src = picUrl[q]; else loadImg(im, Q.img); }
+}
+async function question(){
+  const q = S.q; qLayout(q);
+  const start = S.started_at ? new Date(S.started_at).getTime() : Date.now(); let total = 1;
+  getPlayers().then(p => total = Math.max(1, p.length)).catch(() => {});
+  const tickT = () => { const left = Math.max(0, Math.ceil(TIME_LIMIT - (Date.now() - start) / 1000)); const t = $("tm"); if (!t) return;
+    t.textContent = left; t.classList.toggle("low", left <= 5); if (left <= 0 && !PREVIEW) next(); };
+  tickT(); timer = setInterval(tickT, 250);
+  poll = setInterval(async () => { try { const a = await getAnswers(q); const el = $("answered"); if (el) el.textContent = a.length + " answered";
+    if (a.length >= total && total > 0 && S.phase === "question") next(); } catch (e) {} }, 1000);
+}
+async function reveal(){
+  const q = S.q, Q = QUESTIONS[q]; qLayout(q, true); $("tm").textContent = "✓"; $("tm").style.fontSize = "6vh";
+  let a = []; try { a = await getAnswers(q); } catch (e) {}
+  $("answered").textContent = a.length + " answered";
+  const c = [0, 0, 0, 0]; a.forEach(x => c[x.choice]++); const n = Math.max(1, a.length);
+  Q.o.forEach((_, i) => { $("op" + i).classList.add(i === Q.c ? "win" : "dim"); $("cn" + i).textContent = c[i]; setTimeout(() => $("fl" + i).style.width = (c[i] / n * 100) + "%", 50); });
+  if (Q.c != null) $("op" + Q.c).querySelector("b").textContent = "✓";
+  const x = $("x"); x.style.display = "block"; x.innerHTML = `<b>${esc(Q.o[Q.c])}.</b> ${esc(Q.x)}`;
+}
+async function board(final){
+  let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
+  const r = rankList(pl, an, S.q), top = r.slice(0, 6);
+  stage.innerHTML = `<div class="bar" style="justify-content:center"><div class="tcc" style="font-size:7vh">Leaderboard</div></div>
+    <div class="body" style="align-items:center"><div class="board">${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
+      return `<div class="row${i === 0 ? " first" : ""}"><span class="n">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="mv ${mv > 0 ? "up" : ""}">${mv > 0 ? "▲" + mv : ""}</span><span>${p.score.toLocaleString()}</span></div>`; }).join("") || `<div class="x">No players yet</div>`}</div></div>
+    <div style="text-align:center;font-size:2.6vh;font-weight:700;opacity:.75;flex:none">${S.q + 1 < QUESTIONS.length ? `Next: question ${S.q + 2}${QUESTIONS[S.q + 1].pic ? " · 📸 Picture round" : ""}` : "Next: the final results 🏆"}</div>`;
+  lastBoard = {}; r.forEach((p, i) => lastBoard[p.id] = i + 1);
+}
+async function end(){
+  let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
+  const r = rankList(pl, an), slot = (p, place, h, col) => `<div class="p hide" id="pd${place}"><div class="nm">${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column"><div class="gv" style="font-size:11vh">Merry Friendsmas!</div><div class="tcc" style="font-size:4vh">TCC's 2026 Quiz champions</div></div>
+    <div class="pod">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
+  [3, 2, 1].forEach((p, k) => setTimeout(() => { const el = $("pd" + p); if (el) el.classList.remove("hide"); if (p === 1) confetti(); }, 1200 + k * 1600));
+}
+function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
+
+async function show(){ clear(); const f = {lobby, question, reveal, board, end}[S.phase] || lobby; await f(); }
+async function next(){
+  if (working) return; working = true;
+  try {
+    if (S.phase === "lobby") await setPhase("question", 0);
+    else if (S.phase === "question") await setPhase("reveal", S.q);
+    else if (S.phase === "reveal") await setPhase("board", S.q);
+    else if (S.phase === "board") await setPhase(S.q + 1 < QUESTIONS.length ? "question" : "end", S.q + 1 < QUESTIONS.length ? S.q + 1 : S.q);
+    else return;
+    await show();
+  } catch (e) { flash("Couldn't reach the database: " + e.message); }
+  finally { working = false; }
+}
+async function back(){ // step back one screen (doesn't undo answers)
+  if (working) return; working = true;
+  try { if (PREVIEW && S.phase === "question"){ if (S.q > 0) await setPhase("question", S.q - 1); else return; } else if (S.phase === "board") await setPhase("reveal", S.q); else if (S.phase === "reveal" || S.phase === "end") await setPhase("board", S.phase === "end" ? S.q : Math.max(0, S.q - 1)); else return; await show(); }
+  catch (e) { flash(e.message); } finally { working = false; }
+}
+function flash(m){ const d = document.createElement("div"); d.textContent = m; d.style.cssText = "position:fixed;top:2vh;left:50%;transform:translateX(-50%);background:#9E1B2B;color:#fff;padding:1.2vh 2vw;border-radius:1vh;font-weight:800;z-index:9"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+
+const NEXT = ["ArrowRight", "ArrowDown", "PageDown", " ", "Spacebar", "Enter", "n", "N", "MediaTrackNext"];
+const BACK = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace", "p", "P", "MediaTrackPrevious"];
+addEventListener("keydown", e => {
+  if (e.target && e.target.tagName === "INPUT") return;
+  if (NEXT.includes(e.key)){ e.preventDefault(); next(); }
+  else if (BACK.includes(e.key)){ e.preventDefault(); back(); }
+  else if (e.key === "f" || e.key === "F"){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (e.key === "F5"){ e.preventDefault(); }
+  else if ((e.key === "r" || e.key === "R") && e.shiftKey){ if (confirm("Reset the game? This deletes all players and answers.")) rpc("friendsmas_reset", {p_pin: PIN}).then(async () => { S = await getState(); lastBoard = {}; show(); }).catch(err => flash(err.message)); }
+}, true);
+addEventListener("resize", () => { if (S.phase === "lobby") qr($("qr"), Math.round(innerHeight * 0.36)); });
+
+if (PREVIEW){ const n = Math.max(1, Math.min(QUESTIONS.length, +P.get("preview") || 1)); S = {phase: "question", q: n - 1, started_at: new Date().toISOString()};
+  window.getAnswers = async () => []; window.getPlayers = async () => []; $("hint").textContent = "PREVIEW (no database) · → next · ← back"; show(); }
+else (async () => { try { S = await getState(); } catch (e) { flash("Database not set up yet: " + e.message); } show(); })();
+</script>
+</body></html>
