@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Join the Christmas Quiz · Recall</title>
+<meta name="theme-color" content="#0F2A20">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{min-height:100%}
+body{display:flex;flex-direction:column;align-items:center;text-align:center;padding:76px 16px calc(20px + env(safe-area-inset-bottom));min-height:100dvh}
+.top{position:fixed;top:40px;left:0;right:0;z-index:3;padding:6px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--gold)}
+.wrap{position:relative;z-index:1;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto 0}
+.brand .recall{font-size:22px}
+.brand .script{color:var(--gold);font-size:56px;line-height:1}
+.brand .sub{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.14em;color:var(--cream)}
+.gag{font-size:12.5px;padding:7px 10px 5px;border-radius:8px;width:100%}
+input.tx{width:100%;font:800 22px Inter,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--cream);color:var(--pine);text-align:center;outline:none}
+input.code{letter-spacing:.3em;text-transform:uppercase;font-size:30px}
+.btn{display:block;width:100%;margin-top:4px;font:900 22px Inter,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--gold);color:var(--pine);cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--pine3);color:var(--cream)}
+.err{color:#FFA3AE;font-weight:700;min-height:20px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--gold);font-size:36px;line-height:1.1;letter-spacing:.02em}
+p.big{font-size:20px;font-weight:700;line-height:1.35}
+p.soft{font-size:16px;opacity:.85;line-height:1.4}
+.cc{font-size:12px;letter-spacing:.25em;color:var(--gold);font-weight:800}
+.qtxt{font-size:19px;font-weight:800;line-height:1.3}
+.opts{width:100%;display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:70px;padding:12px 16px;border:0;border-radius:14px;font:900 20px Inter,sans-serif;text-align:left;cursor:pointer}
+.opt b{font-size:24px;width:28px;text-align:center;flex:none}
+.opt:active{transform:scale(.98)}
+.res{font-family:"Kaushan Script",cursive;font-size:62px;line-height:1.05;color:var(--gold)}
+.pts{font-size:40px;font-weight:900;color:var(--gold)}
+.card{background:var(--pine2);border-radius:16px;padding:16px 18px;width:100%}
+.ans{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;font-weight:900;font-size:18px}
+.rank{font-size:56px;font-weight:900;color:var(--gold);line-height:1}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--pine2);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:6px auto}
+.selfie{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;border-radius:14px;border:2px dashed rgba(226,183,90,.6);cursor:pointer;text-align:left;font-weight:800;font-size:17px}
+.selfie small{display:block;font-weight:600;font-size:13px;opacity:.8}
+#sp{flex:none;width:52px;height:52px;border-radius:50%;background:var(--pine2);display:grid;place-items:center;font-size:24px;overflow:hidden}
+#sp img{width:100%;height:100%;object-fit:cover}
+.plug{width:100%;margin-top:14px;padding-top:14px;border-top:1px solid rgba(226,183,90,.35);display:flex;flex-direction:column;gap:10px;align-items:center}
+.plug .pt{font-family:Anton,Impact,sans-serif;color:var(--gold);font-size:22px;letter-spacing:.03em}
+</style></head>
+<body>
+<div class="top" id="top" style="display:none"><span id="me"></span><span id="score"></span></div>
+<main id="app" class="wrap"><div class="spin"></div></main>
+<script src="../deco.js"></script>
+<script src="../questions.js"></script>
+<script src="../common.js"></script>
+<script>
+const $ = id => document.getElementById(id), app = $("app");
+const P = new URLSearchParams(location.search);
+let CODE = cleanCode(P.get("room") || P.get("code"));
+let R = null, QS = [], me = null, key = "", busy = false;
+const BRAND = `<div class="brand"><div class="recall">Recall</div><div class="script">Christmas</div><div class="sub">THE QUIZ</div></div>`;
+const GAG = `<div class="gag">Designed for those who love a <s>fun</s> <em>festive</em> fact</div>`;
+const store = {get: k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); } catch (e) {} }};
+
+function header(){ if (!me){ $("top").style.display = "none"; return; } $("top").style.display = "flex"; $("me").textContent = "🎄 " + me.name; }
+async function shrink(file){
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  const S = 240, c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d");
+  const m = Math.min(img.naturalWidth, img.naturalHeight); x.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, S, S);
+  URL.revokeObjectURL(url); return c.toDataURL("image/jpeg", 0.72);
+}
+
+// 1. No game code yet: ask for one
+function codeScreen(msg){
+  key = "code"; $("top").style.display = "none";
+  app.innerHTML = `${BRAND}${GAG}<p class="big" style="margin-top:6px">Enter the game code on the big screen</p>
+    <input class="tx code" id="cd" maxlength="6" placeholder="CODE" autocomplete="off" autocapitalize="characters" inputmode="text" value="${esc(CODE)}">
+    <button class="btn" id="go">Find the game</button><div class="err" id="err">${esc(msg || "")}</div>
+    <a class="btn alt" href="../host/">Host your own game</a>`;
+  const go = () => { const c = cleanCode($("cd").value); if (c.length < 4){ $("err").textContent = "Codes are 4 letters or numbers"; return; }
+    CODE = c; history.replaceState(null, "", "?room=" + c); start(); };
+  $("go").onclick = go; $("cd").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+
+// 2. Join with a name (and a selfie if the host asked for one)
+function joinScreen(){
+  key = "join"; header();
+  const need = R.require_photo;
+  app.innerHTML = `${BRAND}<div class="cc" style="margin-top:4px">GAME ${esc(CODE)}</div>
+    <input class="tx" id="nm" maxlength="16" placeholder="Your name" autocomplete="off">
+    <label class="selfie" id="sl"><input type="file" id="sf" accept="image/*" capture="user" hidden><span id="sp">📸</span><span id="st">Add a selfie${need ? "" : " <small>(optional)</small>"}</span></label>
+    <button class="btn" id="go">Join the quiz</button><div class="err" id="err"></div>`;
+  let photo = null;
+  $("sf").onchange = async () => { const f = $("sf").files[0]; if (!f) return; $("st").textContent = "Loading…";
+    try { photo = await shrink(f); $("sp").innerHTML = `<img src="${photo}" alt="">`; $("st").innerHTML = "Looking good! <small>(tap to retake)</small>"; $("sl").style.borderColor = ""; $("err").textContent = ""; }
+    catch (e) { photo = null; $("st").textContent = "Couldn't use that photo. Try another."; } };
+  const go = async () => { const n = $("nm").value.trim().replace(/\s+/g, " "); if (!n){ $("err").textContent = "Type your name first"; return; }
+    if (need && !photo){ $("err").textContent = "Add a selfie first 📸"; $("sl").style.borderColor = "#FFA3AE"; return; }
+    $("go").disabled = true; $("go").textContent = "Joining…";
+    try { const id = await rpc("xq_join", {p_code: CODE, p_name: n, p_photo: photo});
+      me = {id, name: n}; store.set("xq_me_" + CODE, me); header(); key = ""; tick(); }
+    catch (e) { const m = e.message || "";
+      $("err").textContent = /duplicate|unique/i.test(m) ? "Someone's already using that name. Try another." : /photo required/i.test(m) ? "This game needs a selfie 📸" :
+        /room full/i.test(m) ? "Sorry, this game is full." : /no room/i.test(m) ? "This game has finished." : "Couldn't join. Check your signal and try again.";
+      $("go").disabled = false; $("go").textContent = "Join the quiz"; } };
+  $("go").onclick = go; $("nm").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+
+async function myStanding(upto){
+  const [pl, an] = await Promise.all([getPlayers(CODE), getAnswers(CODE)]);
+  const r = rankList(QS, pl, an, upto), i = r.findIndex(x => x.id === me.id);
+  return {rank: i + 1, of: r.length, score: i >= 0 ? r[i].score : 0, ahead: i > 0 ? r[i - 1] : null, answers: an};
+}
+function optRow(i, txt){ return `<span class="ans o${i}"><b>${SHAPES[i]}</b>${esc(txt)}</span>`; }
+const PLUGHTML = `<div class="plug"><div class="cc" style="font-size:11px">THIS QUIZ IS BROUGHT TO YOU BY</div><div class="pt">WhatInTheWorldGames</div>
+  <p class="soft" style="font-size:14px">Fun, informative games, free to play at <a href="${PLUG.url}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:800">${PLUG.show} ↗</a></p></div>`;
+
+async function render(s){
+  const Q = QS[s.q];
+  if (s.phase === "lobby" || s.phase === "roster"){
+    app.innerHTML = `<h2>You're in! ✓</h2><p class="big">${esc(me.name)}, look at the big screen.</p><p class="soft">The quiz starts soon. Keep this page open.</p><div class="spin"></div>${PLUGHTML}`;
+    return; }
+  if (s.phase === "question"){
+    const mine = await db(`xq_answers?select=choice&player=eq.${me.id}&q_index=eq.${s.q}`);
+    if (mine && mine.length) return locked(mine[0].choice, s.q);
+    app.innerHTML = `<div class="cc">QUESTION ${s.q + 1} OF ${QS.length}</div><div class="qtxt">${esc(Q.q)}</div>
+      ${Q.pic ? `<p class="soft" style="font-size:14px">🖼️ Picture on the big screen</p>` : ""}
+      <div class="opts">${Q.o.map((t, i) => `<button class="opt o${i}" data-i="${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span></button>`).join("")}</div><div class="err" id="err"></div>`;
+    app.querySelectorAll(".opt").forEach(b => b.onclick = async () => {
+      app.querySelectorAll(".opt").forEach(x => x.disabled = true); const i = +b.dataset.i;
+      try { await rpc("xq_answer", {p_player: me.id, p_index: s.q, p_choice: i}); locked(i, s.q); }
+      catch (e) { if (/closed/i.test(e.message)) app.innerHTML = `<h2>Too late!</h2><p class="big">Time's up on this one.</p>`;
+        else if (/duplicate|already/i.test(e.message)) locked(i, s.q);
+        else { $("err").textContent = "Didn't send. Tap again."; app.querySelectorAll(".opt").forEach(x => x.disabled = false); } }
+    });
+    return;
+  }
+  if (s.phase === "reveal"){
+    const st = await myStanding(s.q), a = st.answers.find(x => x.player_id === me.id && x.q === s.q);
+    const pts = a ? points(Q, a.choice, a.ms) : 0, ok = pts > 0;
+    $("score").textContent = st.score.toLocaleString() + " pts";
+    app.innerHTML = `<div class="res">${ok ? "Correct!" : a ? "Not this time" : "No answer"}</div>
+      <div class="pts">${ok ? "+ " + pts : "+ 0"}</div>
+      <div class="card"><p class="soft" style="margin-bottom:8px">The answer was</p>${optRow(Q.c, Q.o[Q.c])}<p class="soft" style="margin-top:12px">${esc(Q.x)}</p></div>
+      <p class="big">You're ${ord(st.rank)} of ${st.of} 🎄</p>`;
+    return;
+  }
+  if (s.phase === "board"){
+    const st = await myStanding(s.q); $("score").textContent = st.score.toLocaleString() + " pts";
+    app.innerHTML = `<div class="cc">AFTER QUESTION ${s.q + 1}</div><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p>
+      ${st.ahead ? `<p class="soft">${(st.ahead.score - st.score).toLocaleString()} behind ${esc(st.ahead.name)}</p>` : `<p class="soft">You're top of the tree! 🌟</p>`}<p class="soft">Next question coming up…</p>`;
+    return;
+  }
+  if (s.phase === "end3" || s.phase === "end2"){ app.innerHTML = `<h2>The results… 🥁</h2><p class="big">Eyes on the big screen!</p><div class="spin"></div>`; return; }
+  if (s.phase === "end"){
+    const st = await myStanding(); $("score").textContent = st.score.toLocaleString() + " pts";
+    app.innerHTML = `<div class="res">Merry Christmas!</div><p class="soft">You finished</p><div class="rank">${ord(st.rank)}</div><p class="big">${st.score.toLocaleString()} points</p><p class="soft">Thanks for playing! 🎁</p>
+      <a class="btn" href="../host/" style="margin-top:10px">Host your own quiz →</a>
+      <p class="soft" style="font-size:14px">Free, with new questions every game. Perfect for family, friends or the office party.</p>${PLUGHTML}`;
+  }
+}
+function locked(i, q){ const Q = QS[q];
+  app.innerHTML = `<h2>Locked in ✓</h2>${optRow(i, Q.o[i])}<p class="soft">Eyes on the big screen…</p><div class="spin"></div>`; }
+
+async function tick(){
+  if (!CODE || !R || busy) return;
+  if (!me){ if (key !== "join") joinScreen(); return; }
+  busy = true;
+  try { const s = await getRoom(CODE);
+    if (!s){ store.del("xq_me_" + CODE); me = null; R = null; return codeScreen("That game has ended."); }
+    if (s.ids.join() !== R.ids.join()){ R = s; QS = roomQs(R); key = ""; }
+    R = s; const k = s.phase + ":" + s.q;
+    if (k !== key){ key = k;
+      if (s.phase === "lobby" || s.phase === "roster"){ const still = await db(`xq_players?select=id&id=eq.${me.id}`); if (!still || !still.length){ store.del("xq_me_" + CODE); me = null; return joinScreen(); } }
+      await render(s); } }
+  catch (e) {}
+  finally { busy = false; }
+}
+async function start(){
+  app.innerHTML = `<div class="spin"></div>`;
+  try { R = await getRoom(CODE); } catch (e) { return codeScreen("Couldn't reach the game. Check your signal."); }
+  if (!R) return codeScreen("No game with code " + CODE + ". Check the big screen.");
+  QS = roomQs(R); me = store.get("xq_me_" + CODE); header(); key = ""; tick();
+}
+if (CODE) start(); else codeScreen();
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+</script>
+</body></html>

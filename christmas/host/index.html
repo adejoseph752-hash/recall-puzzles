@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Host the Christmas Quiz · Recall</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{height:100%;overflow:hidden;cursor:default}
+#stage{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;padding:5.5vh 4vw 3.5vh}
+.cc{font-size:2.2vh;letter-spacing:.3em;color:var(--gold);font-weight:800}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:3vh;color:var(--gold);flex:none}
+.pill{background:var(--pine2);padding:.8vh 1.6vw;border-radius:99px;color:var(--cream)}
+.timer{width:11vh;height:11vh;border-radius:50%;display:grid;place-items:center;font-size:5vh;font-weight:900;background:var(--gold);color:var(--pine)}
+.timer.low{background:var(--red);color:var(--cream)}
+.body{flex:1;display:flex;gap:3vw;align-items:stretch;min-height:0;margin-top:2.5vh}
+.col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh;min-width:0}
+.qtxt{font-weight:900;line-height:1.15;text-align:center}
+.pic{flex:0 0 46%;display:flex;align-items:center;justify-content:center;min-width:0}
+.pic img{max-width:100%;max-height:100%;border-radius:2vh;object-fit:contain}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2vh 1.4vw}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:1.4vw;border-radius:1.8vh;padding:2.4vh 1.6vw;font-weight:900;font-size:4.6vh;min-height:17vh;transition:opacity .4s,transform .4s}
+.opt b{font-size:5.2vh;flex:none;width:5.4vh;text-align:center}
+.opt .cnt{margin-left:auto;font-size:3.2vh;opacity:.9}
+.opt .fill{position:absolute;left:0;bottom:0;height:.9vh;background:currentColor;opacity:.5;transition:width .8s}
+.dim{opacity:.22}.win{transform:scale(1.03);box-shadow:0 0 0 .6vh var(--cream)}
+.x{background:var(--pine2);border-radius:2vh;padding:2.4vh 2vw;font-size:3.6vh;font-weight:700;line-height:1.35;text-align:center}
+.x b{color:var(--gold)}
+.lb{width:min(92vw,1700px);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:1.8vh 2.4vw}
+.strip{display:flex;align-items:center;gap:1.4vw;background:var(--pine2);color:var(--cream);border-radius:99px;padding:1vh 2.4vw 1vh 1vh;font-size:4vh;font-weight:900;animation:rise .7s cubic-bezier(.2,.9,.3,1.2) both}
+.strip .rk{flex:none;width:8vh;height:8vh;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:var(--gold);font-size:3.8vh}
+.strip img,.strip .noimg{flex:none;width:8vh;height:8vh;border-radius:50%;object-fit:cover}
+.strip .noimg{display:grid;place-items:center;background:var(--blue);font-size:3.6vh;color:var(--cream)}
+.strip .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .mv{font-size:2.6vh;color:#8BE89A;min-width:5vh;text-align:right}
+.strip .sc{font-size:3.4vh;opacity:.9}
+.strip.g1{background:var(--gold);color:var(--pine)}.strip.g2{background:#C9CED8;color:var(--pine)}.strip.g3{background:#C98B4F;color:var(--pine)}
+.strip.g1 .mv,.strip.g2 .mv,.strip.g3 .mv{color:var(--pine)}
+@keyframes rise{from{opacity:0;transform:translateY(8vh)}}
+.chips{display:flex;flex-wrap:wrap;gap:1vh;justify-content:center;max-height:20vh;overflow:hidden}
+.chip{background:var(--pine2);padding:.8vh 1.4vw;border-radius:99px;font-weight:800;font-size:2.6vh;animation:pop .4s}
+.qr{background:#fff;padding:1.6vh;border-radius:2vh;display:inline-block;line-height:0}
+.hint{position:fixed;left:1vw;bottom:.8vh;font-size:1.4vh;opacity:.4;z-index:2}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:2vw;flex:1}
+.pod .p{width:16vw;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.pod .blk{width:100%;border-radius:2vh 2vh 0 0;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:9vh;color:var(--pine)}
+.pod .nm{font-size:4.4vh;font-weight:900;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-size:3vh;font-weight:800;color:var(--gold)}
+.hide{opacity:0}
+.conf{position:fixed;top:-3vh;width:1.2vh;height:2vh;z-index:5;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
+.brandbig .recall{font-size:4.4vh}
+.brandbig .script{color:var(--gold);font-size:17vh;line-height:.95}
+.brandbig .recall{font-size:5vh}
+.brandbig .sub{font-family:Anton,Impact,sans-serif;letter-spacing:.2em;font-size:5vh}
+.gag{font-size:2.2vh;padding:1vh 1.4vw .8vh;border-radius:1vh;display:inline-block}
+.codebox{font-family:Anton,Impact,sans-serif;font-size:9vh;letter-spacing:.18em;color:var(--cream);line-height:1}
+.hbtn{border:0;border-radius:99px;background:var(--gold);color:var(--pine);font:900 3.6vh Inter,sans-serif;padding:1.6vh 4vw;cursor:pointer}
+.hbtn.alt{background:var(--pine2);color:var(--cream)}
+.small{font-size:2.2vh;font-weight:800;opacity:.85}
+.overlay{position:fixed;inset:0;z-index:8;background:rgba(6,18,13,.88);display:grid;place-items:center}
+.overlay .in{background:var(--pine2);border-radius:3vh;padding:4vh 4vw;text-align:center;display:flex;flex-direction:column;gap:2vh;align-items:center;max-width:80vw}
+/* setup screen: works on laptops and phones */
+.setup{margin:auto;width:min(94vw,980px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:24px 0;overflow:auto;max-height:100%}
+.setup .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
+.setup .opt2{flex:1 1 260px;background:var(--pine2);border-radius:18px;padding:18px 20px;text-align:left;display:flex;gap:14px;align-items:center;cursor:pointer;border:3px solid transparent;font-size:17px;font-weight:700}
+.setup .opt2.on{border-color:var(--gold)}
+.setup .opt2 b{display:block;font-size:20px;font-weight:900;color:var(--gold)}
+.setup .opt2 .tick{flex:none;width:30px;height:30px;border-radius:8px;background:var(--pine);display:grid;place-items:center;font-size:20px;color:var(--gold)}
+.setup .seg{display:flex;background:var(--pine2);border-radius:99px;padding:5px;gap:5px}
+.setup .seg button{border:0;border-radius:99px;padding:12px 26px;font:900 18px Inter,sans-serif;background:transparent;color:var(--cream);cursor:pointer}
+.setup .seg button.on{background:var(--gold);color:var(--pine)}
+.setup .go{border:0;border-radius:16px;background:var(--gold);color:var(--pine);font:900 26px Inter,sans-serif;padding:18px 54px;cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(226,183,90,0)}0%,100%{box-shadow:0 0 0 0 rgba(226,183,90,.55)}}
+.setup p{font-size:17px;line-height:1.45;opacity:.9;max-width:60ch}
+</style></head>
+<body>
+<div id="stage"></div>
+<div class="hint" id="hint"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../deco.js"></script>
+<script src="../questions.js"></script>
+<script src="../common.js"></script>
+<script>
+const $ = id => document.getElementById(id), stage = $("stage");
+const P = new URLSearchParams(location.search);
+const PREVIEW = P.has("preview");
+let CODE = cleanCode(P.get("room")), KEY = null;
+if (CODE){ KEY = P.get("key"); try { if (KEY) localStorage.setItem("xq_host_" + CODE, KEY); else KEY = localStorage.getItem("xq_host_" + CODE); } catch (e) {} }
+let S = {phase: "lobby", q: -1}, QS = [], timer = null, poll = null, lastBoard = {}, working = false, picUrl = {};
+const ROOT = new URL("../", location.href).href;
+const joinUrl = () => ROOT + "play/?room=" + CODE;
+const joinShow = () => ROOT.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const remoteUrl = () => ROOT + "remote/?room=" + CODE + "&key=" + KEY;
+
+function qrInto(node, text, size){ node.innerHTML = ""; try { new QRCode(node, {text, width: size, height: size, colorDark: "#0F2A20", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = text; } }
+function clear(){ clearInterval(timer); clearInterval(poll); timer = poll = null; }
+function flash(m){ const d = document.createElement("div"); d.textContent = m; d.style.cssText = "position:fixed;top:2vh;left:50%;transform:translateX(-50%);background:#B3263A;color:#fff;padding:1.2vh 2vw;border-radius:1vh;font-weight:800;z-index:9"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+function preload(){ QS.forEach((Q, i) => { if (!Q.img || picUrl[i]) return; let k = 0; const im = new Image(); im.onload = () => picUrl[i] = im.src; im.onerror = () => { if (++k < Q.img.length) im.src = Q.img[k]; }; im.src = Q.img[0]; }); }
+
+// Picture questions only make the cut if one of their images actually loads here
+function imgWorks(Q){ return new Promise(ok => { let k = 0, done = false; const im = new Image(); const fin = v => { if (!done){ done = true; ok(v); } };
+  im.onload = () => fin(true); im.onerror = () => { if (++k < Q.img.length) im.src = Q.img[k]; else fin(false); }; im.src = Q.img[0]; setTimeout(() => fin(false), 6000); }); }
+async function chooseQuestions(n){
+  const ids = pickQuestions(n), used = new Set(ids);
+  for (let i = 0; i < ids.length; i++){ const Q = QBYID[ids[i]]; if (!Q.pic || await imgWorks(Q)) continue;
+    const spare = QUESTIONS.find(x => !x.pic && !used.has(x.id) && x.id[0] !== "i"); if (spare){ ids[i] = spare.id; used.add(spare.id); } }
+  return ids;
+}
+
+// ---------- setup: choose options and create a game ----------
+function setup(){
+  document.body.classList.remove("q"); $("hint").textContent = "";
+  let n = 20, selfie = true;
+  stage.innerHTML = `<div class="setup">
+    <div class="brandbig"><div class="recall">Recall</div><div class="script">Christmas</div><div class="sub">THE QUIZ</div></div>
+    <div class="gag">Designed for those who love a <s>fun</s> <em>festive</em> fact</div>
+    <p>Put this screen on a TV or laptop. Everyone joins on their phone by scanning the code, then races to answer. Every game picks fresh questions, so you can play again and again.</p>
+    <div class="seg" id="len"><button data-n="10">Quick: 10 questions</button><button data-n="20" class="on">Full: 20 questions</button></div>
+    <div class="row"><div class="opt2 on" id="sf"><span class="tick" id="sft">✓</span><span><b>Selfies on</b>Players must add a selfie to join. Their faces show on the leaderboard.</span></div></div>
+    <button class="go" id="go">Create my game</button><div class="small" id="msg"></div></div>`;
+  $("len").querySelectorAll("button").forEach(b => b.onclick = () => { n = +b.dataset.n; $("len").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+  $("sf").onclick = () => { selfie = !selfie; $("sf").classList.toggle("on", selfie); $("sft").textContent = selfie ? "✓" : "";
+    $("sf").querySelector("span:last-child").innerHTML = selfie ? "<b>Selfies on</b>Players must add a selfie to join. Their faces show on the leaderboard." : "<b>Selfies optional</b>Players can add a selfie if they like, or just type their name."; };
+  $("go").onclick = async () => { $("go").disabled = true; $("go").textContent = "Setting up…"; $("msg").textContent = "Picking your questions…";
+    try { const ids = await chooseQuestions(n);
+      const r = await rpc("xq_create_room", {p_questions: ids, p_require_photo: selfie}); const row = Array.isArray(r) ? r[0] : r;
+      CODE = row.room_code; KEY = row.room_key; try { localStorage.setItem("xq_host_" + CODE, KEY); } catch (e) {}
+      history.replaceState(null, "", "?room=" + CODE); await boot(); }
+    catch (e) { $("msg").textContent = "Couldn't create the game: " + e.message; $("go").disabled = false; $("go").textContent = "Create my game"; } };
+}
+
+// ---------- screens ----------
+function remoteOverlay(){
+  const o = document.createElement("div"); o.className = "overlay"; o.innerHTML = `<div class="in"><div class="cc">USE YOUR PHONE AS A REMOTE</div><div class="qr" id="rq"></div>
+    <div class="small">Scan with your own phone to move the quiz on from anywhere in the room.<br>Keep this one to yourself: it controls the game.</div><button class="hbtn alt" id="rx">Close</button></div>`;
+  document.body.append(o); qrInto($("rq"), remoteUrl(), Math.round(innerHeight * 0.36)); $("rx").onclick = () => o.remove(); o.onclick = e => { if (e.target === o) o.remove(); };
+}
+async function lobby(){
+  const sz = Math.round(innerHeight * 0.4);
+  stage.innerHTML = `<div class="body" style="margin:0;align-items:center">
+    <div class="col" style="align-items:center;text-align:center;gap:2.4vh;flex:0 0 46%">
+      <div class="brandbig"><div class="recall">Recall</div><div class="script">Christmas</div><div class="sub">THE QUIZ</div></div>
+      <div class="gag">Designed for those who love a <s>fun</s> <em>festive</em> fact</div>
+      <div class="small">(brought to you by <span style="color:var(--gold)">WhatInTheWorldGames</span>)</div></div>
+    <div class="col" style="align-items:center;text-align:center;gap:1.8vh">
+      <div style="font-size:4.4vh;font-weight:900">Scan to join 🎄</div><div class="qr" id="qr"></div>
+      <div class="small">or go to <span style="color:var(--gold)">${esc(joinShow())}</span> and enter</div><div class="codebox">${esc(CODE)}</div>
+      <div style="font-size:4vh;font-weight:900;color:var(--gold)"><span id="pc">0</span> <span id="pw">players</span></div><div class="chips" id="chips"></div>
+    </div></div>
+    ${KEY ? `<div style="position:fixed;right:2vw;bottom:2vh;z-index:3;display:flex;gap:1vw"><button class="hbtn alt" id="rm" style="font-size:2.2vh;padding:1.2vh 1.6vw">📱 Phone remote</button><button class="hbtn" id="st" style="font-size:2.6vh;padding:1.2vh 2vw">Everyone's in ▶</button></div>` : ""}`;
+  qrInto($("qr"), joinUrl(), sz);
+  if (KEY){ $("rm").onclick = remoteOverlay; $("st").onclick = () => next(); }
+  const seen = new Set();
+  const up = async () => { try { const pl = await getPlayers(CODE); $("pc").textContent = pl.length; $("pw").textContent = pl.length === 1 ? "player" : "players";
+    pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const c = document.createElement("span"); c.className = "chip"; c.textContent = p.name; $("chips").prepend(c); }); } catch (e) {} };
+  up(); poll = setInterval(up, 1500);
+}
+const PILLS = [["#E2B75A","#0F2A20"],["#F6EBD2","#0F2A20"],["#B3263A","#F6EBD2"],["#2E7D4F","#F6EBD2"],["#FFFFFF","#B3263A"],["#1F4E79","#F6EBD2"]];
+async function roster(){
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;gap:.4vh"><div style="font-size:3vh;letter-spacing:.3em;color:var(--gold)">WHO'S IN?</div>
+      <div class="anton" style="font-size:12vh;color:var(--gold);line-height:1"><span id="rc">0</span> <span id="rw" style="font-size:6vh">players</span></div></div>
+    <div id="names" style="flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2.2vh 1.6vw;padding:2vh 5vw;overflow:hidden"></div>
+    <div style="flex:none;display:flex;justify-content:center;margin-bottom:1vh"><button class="hbtn" id="go" style="font-size:4.4vh;padding:1.8vh 5vw">Ready? Let's go ▶</button></div>`;
+  $("go").onclick = () => next();
+  const seen = new Set(), box = $("names");
+  const up = async () => { try { const pl = await getPlayers(CODE); $("rc").textContent = pl.length; $("rw").textContent = pl.length === 1 ? "player" : "players";
+    pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const n = document.createElement("span"); n.className = "nm"; n.textContent = p.name;
+      const C = PILLS[seen.size % PILLS.length];
+      n.style.cssText = "font-weight:900;padding:1vh 2.2vw;border-radius:99px;background:" + C[0] + ";color:" + C[1] + ";animation:pop .5s;display:inline-flex;align-items:center;order:" + Math.floor(Math.random() * 1000);
+      box.append(n); n.dataset.id = p.id; });
+    getPhotos(pl.map(p => p.id)).then(ph => box.querySelectorAll(".nm").forEach(n => { const u = ph[n.dataset.id]; if (u && !n.querySelector("img")){ const i = document.createElement("img"); i.src = u; i.alt = ""; i.style.cssText = "width:1.6em;height:1.6em;border-radius:50%;object-fit:cover;margin:-.3em .5em -.3em -.9vw"; n.prepend(i); } }));
+    box.querySelectorAll(".nm").forEach(n => n.style.fontSize = (pl.length > 40 ? 3 : pl.length > 24 ? 3.8 : 4.8) + "vh"); } catch (e) {} };
+  up(); poll = setInterval(up, 1500);
+}
+function qLayout(q){
+  const Q = QS[q], L = Q.q.length, fs = Q.pic ? (L > 60 ? 5 : 6) : (L > 90 ? 6.4 : L > 60 ? 7.4 : 8.6);
+  const opts = `<div class="opts"${Q.o.length === 3 ? ' style="grid-template-columns:1fr 1fr 1fr"' : ""}>${Q.o.map((t, i) => `<div class="opt o${i}" id="op${i}"><b>${SHAPES[i]}</b><span>${esc(t)}</span><span class="cnt" id="cn${i}"></span><span class="fill" id="fl${i}" style="width:0"></span></div>`).join("")}</div>`;
+  stage.innerHTML = `<div class="bar"><span class="pill">Question ${q + 1} of ${QS.length}</span>
+      <span style="display:flex;gap:1.4vw;align-items:center"><span class="pill" id="answered">0 answered</span><div class="timer" id="tm">${TIME_LIMIT}</div></span></div>
+    <div class="body">${Q.pic ? `<div class="pic"><img id="pimg" alt=""></div>` : ""}
+      <div class="col"><div class="qtxt" style="font-size:${fs}vh">${esc(Q.q)}</div>${opts}<div class="x" id="x" style="display:none"></div></div></div>`;
+  if (Q.pic){ const im = $("pimg"); if (picUrl[q]) im.src = picUrl[q]; else loadImg(im, Q.img); }
+}
+async function question(){
+  const q = S.q; qLayout(q);
+  const start = S.started_at ? new Date(S.started_at).getTime() : Date.now(); let total = 1;
+  if (!PREVIEW) getPlayers(CODE).then(p => total = Math.max(1, p.length)).catch(() => {});
+  const tickT = () => { const left = Math.max(0, Math.ceil(TIME_LIMIT - (Date.now() - start) / 1000)); const t = $("tm"); if (!t) return;
+    t.textContent = left; t.classList.toggle("low", left <= 5); if (left <= 0 && !PREVIEW && KEY) next(); };
+  tickT(); timer = setInterval(tickT, 250);
+  if (!PREVIEW) poll = setInterval(async () => { try { const a = await getAnswers(CODE, q); const el = $("answered"); if (el) el.textContent = a.length + " answered";
+    if (KEY && a.length >= total && total > 0 && S.phase === "question") next(); } catch (e) {} }, 1000);
+}
+async function reveal(){
+  const q = S.q, Q = QS[q]; qLayout(q); $("tm").textContent = "✓"; $("tm").style.fontSize = "6vh";
+  let a = []; if (!PREVIEW) try { a = await getAnswers(CODE, q); } catch (e) {}
+  $("answered").textContent = a.length + " answered";
+  const c = [0, 0, 0, 0]; a.forEach(x => c[x.choice]++); const n = Math.max(1, a.length);
+  Q.o.forEach((_, i) => { $("op" + i).classList.add(i === Q.c ? "win" : "dim"); $("cn" + i).textContent = c[i]; setTimeout(() => $("fl" + i).style.width = (c[i] / n * 100) + "%", 50); });
+  $("op" + Q.c).querySelector("b").textContent = "✓";
+  const x = $("x"); x.style.display = "block"; x.innerHTML = `<b>${esc(Q.o[Q.c])}.</b> ${esc(Q.x)}`;
+}
+async function board(){
+  let pl = [], an = []; if (!PREVIEW) try { [pl, an] = await Promise.all([getPlayers(CODE), getAnswers(CODE)]); } catch (e) {}
+  const r = rankList(QS, pl, an, S.q), top = r.slice(0, 10), ph = await getPhotos(top.map(p => p.id));
+  const cls = i => i === 0 ? " g1" : i === 1 ? " g2" : i === 2 ? " g3" : "";
+  stage.innerHTML = `<div class="bar" style="justify-content:center"><div class="anton" style="font-size:7vh;color:var(--gold)">Leaderboard</div></div>
+    <div class="body" style="align-items:center;margin:2vh 0 4vh"><div class="lb"${top.length <= 5 ? ' style="grid-template-columns:1fr;width:min(70vw,1100px)"' : ""}>${top.map((p, i) => { const was = lastBoard[p.id]; const mv = was ? was - (i + 1) : 0;
+      return `<div class="strip${cls(i)}" style="animation-delay:${(top.length - i) * 0.12}s"><span class="rk">${i + 1}</span>${ph[p.id] ? `<img src="${ph[p.id]}" alt="">` : `<span class="noimg">${esc(p.name[0] || "?")}</span>`}<span class="nm">${esc(p.name)}</span><span class="mv">${mv > 0 ? "▲" + mv : ""}</span><span class="sc">${p.score.toLocaleString()}</span></div>`; }).join("") || `<div class="x" style="grid-column:1/-1">No players yet</div>`}</div></div>
+    <div style="text-align:center;font-size:2.8vh;font-weight:800;flex:none">${S.q + 1 < QS.length ? `Next: question ${S.q + 2}` : "Next: the results 🏆"}</div>`;
+  lastBoard = {}; r.forEach((p, i) => lastBoard[p.id] = i + 1);
+}
+async function podium(step){ // 3: third place, 2: second, 1: champion
+  let pl = [], an = []; if (!PREVIEW) try { [pl, an] = await Promise.all([getPlayers(CODE), getAnswers(CODE)]); } catch (e) {}
+  const r = rankList(QS, pl, an), ph = await getPhotos(r.slice(0, 3).map(p => p.id));
+  const face = p => p && ph[p.id] ? `<img src="${ph[p.id]}" alt="" style="width:15vh;height:15vh;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1vh">` : "";
+  const slot = (p, place, h, col) => `<div class="p${place < step ? " hide" : ""}" id="pd${place}"><div class="nm">${face(p)}${p ? esc(p.name) : ""}</div><div class="sc">${p ? p.score.toLocaleString() + " pts" : ""}</div><div class="blk" style="height:${h}vh;background:${col}">${place}</div></div>`;
+  const head = step === 3 ? `<div class="cc" style="font-size:3.4vh">THE RESULTS</div><div class="script" style="font-size:11vh;color:var(--gold)">In third place…</div>`
+    : step === 2 ? `<div class="cc" style="font-size:3.4vh">THE RESULTS</div><div class="script" style="font-size:11vh;color:var(--gold)">In second place…</div>`
+    : `<div class="anton" style="font-size:6vh;max-width:80vw;text-align:center">And your Christmas Quiz champion is…</div><div class="script" style="font-size:11vh;color:var(--gold)" id="h2">🥁</div>`;
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;min-height:24vh">${head}</div>
+    <div class="pod" style="margin-bottom:6vh">${slot(r[1], 2, 26, "#C9CED8")}${slot(r[0], 1, 38, "var(--gold)")}${slot(r[2], 3, 18, "#C98B4F")}</div>`;
+  const el = $("pd" + step);
+  if (el){ const nm = el.querySelector(".nm"), sc = el.querySelector(".sc"); nm.classList.add("hide"); sc.classList.add("hide");
+    setTimeout(() => { nm.classList.remove("hide"); sc.classList.remove("hide"); nm.style.animation = "pop .6s";
+      if (step === 1){ $("h2").textContent = "Merry Christmas!"; confetti(); if (KEY && !PREVIEW) setTimeout(againButtons, 6000); } }, step === 1 ? 2600 : 1200); }
+}
+function againButtons(){ if (S.phase !== "end") return;
+  const d = document.createElement("div"); d.style.cssText = "position:fixed;right:2vw;bottom:2vh;z-index:3;display:flex;gap:1vw";
+  d.innerHTML = `<button class="hbtn" id="ag" style="font-size:2.6vh;padding:1.2vh 2vw">Play again, same players ↻</button><button class="hbtn alt" id="nw" style="font-size:2.2vh;padding:1.2vh 1.6vw">New game</button>`;
+  stage.append(d);
+  $("ag").onclick = async () => { $("ag").disabled = true; $("ag").textContent = "Picking new questions…";
+    try { const used = new Set(QS.map(Q => Q.id)); const n = QS.length;
+      let ids = pickQuestions(n, used); if (ids.length < n) ids = pickQuestions(n);
+      for (let i = 0; i < ids.length; i++){ const Q = QBYID[ids[i]]; if (Q.pic && !(await imgWorks(Q))){ const sp = QUESTIONS.find(x => !x.pic && !ids.includes(x.id)); if (sp) ids[i] = sp.id; } }
+      await rpc("xq_host_new_round", {p_code: CODE, p_key: KEY, p_questions: ids}); lastBoard = {}; S = await getRoom(CODE); QS = roomQs(S); preload(); await show(); }
+    catch (e) { flash("Couldn't start a new round: " + e.message); $("ag").disabled = false; } };
+  $("nw").onclick = () => { location.href = location.pathname; };
+}
+const end3 = () => podium(3), end2 = () => podium(2), end = () => podium(1);
+function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#B3263A", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
+
+async function show(){ clear(); document.body.classList.toggle("q", ["question", "reveal", "board"].includes(S.phase)); const f = {lobby, roster, question, reveal, board, end3, end2, end}[S.phase] || lobby; await f(); }
+async function move(to){
+  if (working || !to) return; working = true;
+  try { if (PREVIEW) S = {phase: to[0], q: to[1], started_at: new Date().toISOString()};
+    else { if (!KEY){ flash("This game is controlled from the device that created it."); return; } await step(CODE, KEY, S, to); const s = await getRoom(CODE); if (s){ S = s; } }
+    await show(); }
+  catch (e) { flash("Couldn't reach the game: " + e.message); }
+  finally { working = false; }
+}
+const next = () => move(nextOf(S, QS.length));
+const back = () => move(PREVIEW && S.phase === "question" ? (S.q > 0 ? ["question", S.q - 1] : null) : prevOf(S));
+const NEXT = ["ArrowRight", "ArrowDown", "PageDown", " ", "Spacebar", "Enter", "n", "N", "MediaTrackNext"];
+const BACK = ["ArrowLeft", "ArrowUp", "PageUp", "Backspace", "p", "P", "MediaTrackPrevious"];
+addEventListener("keydown", e => {
+  if (!CODE && !PREVIEW) return;
+  if (e.target && /INPUT|BUTTON/.test(e.target.tagName) && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  if (NEXT.includes(e.key)){ e.preventDefault(); next(); }
+  else if (BACK.includes(e.key)){ e.preventDefault(); back(); }
+  else if (e.key === "f" || e.key === "F"){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+}, true);
+addEventListener("resize", () => { if (S.phase === "lobby" && $("qr")) qrInto($("qr"), joinUrl(), Math.round(innerHeight * 0.36)); });
+
+async function boot(){
+  try { const s = await getRoom(CODE); if (!s){ flash("That game has ended or doesn't exist."); CODE = ""; history.replaceState(null, "", location.pathname); return setup(); }
+    S = s; QS = roomQs(S); } catch (e) { flash("Couldn't reach the game: " + e.message); }
+  preload();
+  $("hint").textContent = KEY ? "→ / clicker: next · ←: back · F: full screen" : "Watching only: this game is controlled from the device that created it";
+  await show();
+  // Follow changes made from the phone remote (or another screen)
+  setInterval(async () => { if (working) return; try { const s = await getRoom(CODE); if (s && (s.phase !== S.phase || s.q !== S.q || s.ids.join() !== S.ids.join())) { if (s.ids.join() !== S.ids.join()){ QS = roomQs(s); lastBoard = {}; preload(); } S = s; await show(); } } catch (e) {} }, 1000);
+}
+if (PREVIEW){ QS = QUESTIONS.slice(); const n = Math.max(1, Math.min(QS.length, +P.get("preview") || 1)); S = {phase: "question", q: n - 1, started_at: new Date().toISOString()};
+  preload(); $("hint").textContent = "PREVIEW of all " + QS.length + " questions (no database) · → next · ← back"; show(); }
+else if (CODE) boot(); else setup();
+</script>
+</body></html>

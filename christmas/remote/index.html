@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Christmas Quiz · Remote</title>
+<meta name="theme-color" content="#0F2A20">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none}
+body{display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom));gap:12px;min-height:100dvh;text-align:center}
+.lbl{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:800}
+#where{font-size:26px;font-weight:900}
+.card{background:var(--pine2);border-radius:16px;padding:14px 16px;font-size:17px;line-height:1.35}
+.card b{color:var(--gold)}
+#info{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.btns{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+button{border:0;border-radius:18px;font-weight:900;font-size:24px;padding:0;height:22vh;min-height:110px;cursor:pointer}
+#back{background:var(--pine2);color:var(--cream)}#next{background:var(--gold);color:var(--pine)}
+button:active{transform:scale(.97)}
+#err{color:#FFA3AE;font-weight:700;min-height:20px}
+</style></head><body>
+<div class="lbl" id="lbl">CHRISTMAS QUIZ · REMOTE</div>
+<div id="where">Connecting…</div>
+<div id="info"></div>
+<div id="err"></div>
+<div class="btns"><button id="back">◀ Back</button><button id="next">Next ▶</button></div>
+<script src="../questions.js"></script>
+<script src="../common.js"></script>
+<script>
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
+const CODE = cleanCode(P.get("room"));
+let KEY = P.get("key"); try { if (KEY) localStorage.setItem("xq_host_" + CODE, KEY); else KEY = localStorage.getItem("xq_host_" + CODE); } catch (e) {}
+let S = null, QS = [], busy = false, cnt = 0, badKey = false;
+$("lbl").textContent = "CHRISTMAS QUIZ " + CODE + " · REMOTE";
+const label = s => s.phase === "lobby" ? "Lobby (players joining)" : s.phase === "roster" ? "Who's in (names on screen)" : s.phase === "question" ? `Question ${s.q + 1} of ${QS.length}` : s.phase === "reveal" ? `Answer ${s.q + 1}` : s.phase === "board" ? `Leaderboard after Q${s.q + 1}` : s.phase === "end3" ? "Podium: 3rd place" : s.phase === "end2" ? "Podium: 2nd place" : s.phase === "end" ? "Podium: champion" : s.phase;
+function paint(){
+  if (!S) return; $("where").textContent = label(S);
+  const Q = QS[S.q], nx = nextOf(S, QS.length);
+  let h = "";
+  if (S.phase === "lobby" || S.phase === "roster") h = `<div class="card"><b>${cnt}</b> players joined</div><div class="card">Next: ${S.phase === "lobby" ? "names on screen" : "question 1"}</div>`;
+  else if (Q) h = `<div class="card">${esc(Q.q)}</div><div class="card">Answer: <b>${esc(Q.o[Q.c])}</b></div>` + (S.phase === "question" ? `<div class="card"><b>${cnt}</b> answered</div>` : "");
+  if (nx && S.phase !== "lobby" && S.phase !== "roster") h += `<div class="card" style="opacity:.75">Next: ${esc(label({phase: nx[0], q: nx[1]}))}</div>`;
+  $("info").innerHTML = h;
+  $("next").disabled = !nx; $("next").style.opacity = nx ? 1 : .35;
+}
+async function refresh(){
+  if (!CODE){ $("err").textContent = "Open the remote from the Phone remote button on the big screen."; return; }
+  try { const s = await getRoom(CODE); if (!s){ $("where").textContent = "Game not found"; return; }
+    QS = roomQs(s);
+    if (s.phase === "lobby" || s.phase === "roster") cnt = (await getPlayers(CODE)).length; else if (s.phase === "question") cnt = (await getAnswers(CODE, s.q)).length;
+    S = s; $("err").textContent = !KEY ? "This link is missing the host key. Scan the Phone remote code on the big screen." : badKey ? "This remote link doesn't control this game. Scan the Phone remote code on the big screen again." : ""; paint(); }
+  catch (e) { $("err").textContent = "Can't reach the quiz: " + e.message; }
+}
+async function go(to){
+  if (busy || !to || !S || !KEY) return; busy = true; navigator.vibrate && navigator.vibrate(30);
+  try { await step(CODE, KEY, S, to); badKey = false; await refresh(); } catch (e) { if (/not host/i.test(e.message)) badKey = true; $("err").textContent = badKey ? "This remote link doesn't control this game. Scan the Phone remote code on the big screen again." : e.message; } finally { busy = false; }
+}
+$("next").onclick = () => go(nextOf(S, QS.length)); $("back").onclick = () => go(prevOf(S));
+refresh(); setInterval(refresh, 1000);
+</script>
+</body></html>
