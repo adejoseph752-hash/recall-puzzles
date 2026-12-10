@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Join the Christmas Quiz · Recall</title>
-<meta name="theme-color" content="#0F2A20">
+<meta name="theme-color" content="#8E1420">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -13,14 +13,14 @@ body{display:flex;flex-direction:column;align-items:center;text-align:center;pad
 .top{position:fixed;top:40px;left:0;right:0;z-index:3;padding:6px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--gold)}
 .wrap{position:relative;z-index:1;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:12px;margin:auto 0}
 .brand .recall{font-size:22px}
-.brand .script{color:var(--gold);font-size:56px;line-height:1}
+.brand .script{color:#fff;text-shadow:0 .06em 0 #4A0710;font-size:56px;line-height:1}
 .brand .sub{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.14em;color:var(--cream)}
 .gag{font-size:12.5px;padding:7px 10px 5px;border-radius:8px;width:100%}
 input.tx{width:100%;font:800 22px Inter,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--cream);color:var(--pine);text-align:center;outline:none}
 input.code{letter-spacing:.3em;text-transform:uppercase;font-size:30px}
 .btn{display:block;width:100%;margin-top:4px;font:900 22px Inter,sans-serif;padding:16px;border-radius:14px;border:0;background:var(--gold);color:var(--pine);cursor:pointer;text-decoration:none}
 .btn.alt{background:var(--pine3);color:var(--cream)}
-.err{color:#FFA3AE;font-weight:700;min-height:20px}
+.err{color:#FFE08A;font-weight:700;min-height:20px}
 h2{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--gold);font-size:36px;line-height:1.1;letter-spacing:.02em}
 p.big{font-size:20px;font-weight:700;line-height:1.35}
 p.soft{font-size:16px;opacity:.85;line-height:1.4}
@@ -92,7 +92,7 @@ function joinScreen(){
     try { photo = await shrink(f); $("sp").innerHTML = `<img src="${photo}" alt="">`; $("st").innerHTML = "Looking good! <small>(tap to retake)</small>"; $("sl").style.borderColor = ""; $("err").textContent = ""; }
     catch (e) { photo = null; $("st").textContent = "Couldn't use that photo. Try another."; } };
   const go = async () => { const n = $("nm").value.trim().replace(/\s+/g, " "); if (!n){ $("err").textContent = "Type your name first"; return; }
-    if (need && !photo){ $("err").textContent = "Add a selfie first 📸"; $("sl").style.borderColor = "#FFA3AE"; return; }
+    if (need && !photo){ $("err").textContent = "Add a selfie first 📸"; $("sl").style.borderColor = "#FFE08A"; return; }
     $("go").disabled = true; $("go").textContent = "Joining…";
     try { const id = await rpc("xq_join", {p_code: CODE, p_name: n, p_photo: photo});
       me = {id, name: n}; store.set("xq_me_" + CODE, me); header(); key = ""; tick(); }

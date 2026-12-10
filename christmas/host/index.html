@@ -8,12 +8,13 @@
 <link rel="stylesheet" href="../style.css">
 <style>
 html,body{height:100%;overflow:hidden;cursor:default}
+.opt.o1 .fill{background:var(--red)}
 #stage{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;padding:5.5vh 4vw 3.5vh}
 .cc{font-size:2.2vh;letter-spacing:.3em;color:var(--gold);font-weight:800}
 .bar{position:relative;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:3vh;color:var(--gold);flex:none}
 .pill{background:var(--pine2);padding:.8vh 1.6vw;border-radius:99px;color:var(--cream)}
 .timer{width:11vh;height:11vh;border-radius:50%;display:grid;place-items:center;font-size:5vh;font-weight:900;background:var(--gold);color:var(--pine)}
-.timer.low{background:var(--red);color:var(--cream)}
+.timer.low{background:#fff;color:var(--red)}
 .body{flex:1;display:flex;gap:3vw;align-items:stretch;min-height:0;margin-top:2.5vh}
 .col{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh;min-width:0}
 .qtxt{font-weight:900;line-height:1.15;text-align:center}
@@ -51,7 +52,7 @@ html,body{height:100%;overflow:hidden;cursor:default}
 .conf{position:fixed;top:-3vh;width:1.2vh;height:2vh;z-index:5;animation:drop linear forwards}
 @keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
 .brandbig .recall{font-size:4.4vh}
-.brandbig .script{color:var(--gold);font-size:17vh;line-height:.95}
+.brandbig .script{color:#fff;text-shadow:0 .06em 0 #4A0710;font-size:17vh;line-height:.95}
 .brandbig .recall{font-size:5vh}
 .brandbig .sub{font-family:Anton,Impact,sans-serif;letter-spacing:.2em;font-size:5vh}
 .gag{font-size:2.2vh;padding:1vh 1.4vw .8vh;border-radius:1vh;display:inline-block}
@@ -74,6 +75,7 @@ html,body{height:100%;overflow:hidden;cursor:default}
 .setup .go{border:0;border-radius:16px;background:var(--gold);color:var(--pine);font:900 26px Inter,sans-serif;padding:18px 54px;cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(226,183,90,0)}0%,100%{box-shadow:0 0 0 0 rgba(226,183,90,.55)}}
 .setup p{font-size:17px;line-height:1.45;opacity:.9;max-width:60ch}
+.setup{gap:16px}.setup .brandbig .script{font-size:min(13vh,96px)}.setup .brandbig .recall{font-size:min(4vh,28px)}.setup .brandbig .sub{font-size:min(4vh,30px)}
 </style></head>
 <body>
 <div id="stage"></div>
@@ -94,9 +96,9 @@ const joinUrl = () => ROOT + "play/?room=" + CODE;
 const joinShow = () => ROOT.replace(/^https?:\/\//, "").replace(/\/$/, "");
 const remoteUrl = () => ROOT + "remote/?room=" + CODE + "&key=" + KEY;
 
-function qrInto(node, text, size){ node.innerHTML = ""; try { new QRCode(node, {text, width: size, height: size, colorDark: "#0F2A20", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = text; } }
+function qrInto(node, text, size){ node.innerHTML = ""; try { new QRCode(node, {text, width: size, height: size, colorDark: "#141019", colorLight: "#FFFFFF", correctLevel: QRCode.CorrectLevel.M}); } catch (e) { node.textContent = text; } }
 function clear(){ clearInterval(timer); clearInterval(poll); timer = poll = null; }
-function flash(m){ const d = document.createElement("div"); d.textContent = m; d.style.cssText = "position:fixed;top:2vh;left:50%;transform:translateX(-50%);background:#B3263A;color:#fff;padding:1.2vh 2vw;border-radius:1vh;font-weight:800;z-index:9"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
+function flash(m){ const d = document.createElement("div"); d.textContent = m; d.style.cssText = "position:fixed;top:2vh;left:50%;transform:translateX(-50%);background:#C8202F;color:#fff;padding:1.2vh 2vw;border-radius:1vh;font-weight:800;z-index:9"; document.body.append(d); setTimeout(() => d.remove(), 4000); }
 function preload(){ QS.forEach((Q, i) => { if (!Q.img || picUrl[i]) return; let k = 0; const im = new Image(); im.onload = () => picUrl[i] = im.src; im.onerror = () => { if (++k < Q.img.length) im.src = Q.img[k]; }; im.src = Q.img[0]; }); }
 
 // Picture questions only make the cut if one of their images actually loads here
@@ -157,7 +159,7 @@ async function lobby(){
     pl.forEach(p => { if (seen.has(p.id)) return; seen.add(p.id); const c = document.createElement("span"); c.className = "chip"; c.textContent = p.name; $("chips").prepend(c); }); } catch (e) {} };
   up(); poll = setInterval(up, 1500);
 }
-const PILLS = [["#E2B75A","#0F2A20"],["#F6EBD2","#0F2A20"],["#B3263A","#F6EBD2"],["#2E7D4F","#F6EBD2"],["#FFFFFF","#B3263A"],["#1F4E79","#F6EBD2"]];
+const PILLS = [["#FFFFFF","#C8202F"],["#8DD41A","#141019"],["#E8C26A","#3A0610"],["#2A8FD6","#FFFFFF"],["#1F8A3B","#FFFFFF"],["#FFF8EE","#7E0F1B"]];
 async function roster(){
   stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;gap:.4vh"><div style="font-size:3vh;letter-spacing:.3em;color:var(--gold)">WHO'S IN?</div>
       <div class="anton" style="font-size:12vh;color:var(--gold);line-height:1"><span id="rc">0</span> <span id="rw" style="font-size:6vh">players</span></div></div>
@@ -240,7 +242,7 @@ function againButtons(){ if (S.phase !== "end") return;
   $("nw").onclick = () => { location.href = location.pathname; };
 }
 const end3 = () => podium(3), end2 = () => podium(2), end = () => podium(1);
-function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#B3263A", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
+function confetti(){ const cols = ["#FFFFFF", "#8DD41A", "#E8C26A", "#2A8FD6"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
 
 async function show(){ clear(); document.body.classList.toggle("q", ["question", "reveal", "board"].includes(S.phase)); const f = {lobby, roster, question, reveal, board, end3, end2, end}[S.phase] || lobby; await f(); }
 async function move(to){

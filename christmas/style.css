@@ -1,17 +1,19 @@
 /* Recall: Christmas · shared look */
-:root{--pine:#0F2A20;--pine2:#173A2D;--pine3:#1F4A39;--gold:#E2B75A;--cream:#F6EBD2;--red:#B3263A;--blue:#1F4E79;--lime:#8dd41a}
+:root{--pine:#7E0F1B;--pine2:#5A0A13;--pine3:#94162A;--gold:#E8C26A;--cream:#FFF8EE;--red:#C8202F;--blue:#2A8FD6;--lime:#8DD41A;--deep:#4A0710}
 *{box-sizing:border-box;margin:0}
-html,body{background:var(--pine);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{background:#6E0C16}
+body{background:radial-gradient(120% 80% at 50% 0%,#B3182A 0%,#8E1420 38%,#6E0C16 70%,#4A0710 100%) fixed;}
+html,body{color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 .anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase}
 .script{font-family:"Kaushan Script",cursive;font-weight:400}
 .recall{font-family:Anton,Impact,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cream)}
-.gag{background:var(--red);color:#fff;font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center;white-space:nowrap}
+.gag{background:#fff;color:var(--red);box-shadow:0 .4em 0 rgba(0,0,0,.18);font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center;white-space:nowrap}
 .gag s{text-decoration:none;position:relative;opacity:.75}
-.gag s::after{content:"";position:absolute;left:-3px;right:-3px;top:48%;height:3px;background:#2a0008;transform:rotate(-9deg);border-radius:2px}
-.gag em{font-style:normal;font-family:"Kaushan Script",cursive;text-transform:none;letter-spacing:.02em;font-size:1.5em;color:#fff3c4;display:inline-block;transform:translateY(-1px);margin:0 .1em}
-.o0{background:var(--gold);color:var(--pine)}.o1{background:var(--cream);color:var(--pine)}.o2{background:var(--red);color:var(--cream)}.o3{background:var(--blue);color:var(--cream)}
+.gag s::after{content:"";position:absolute;left:-3px;right:-3px;top:48%;height:3px;background:#4A0710;transform:rotate(-9deg);border-radius:2px}
+.gag em{font-style:normal;font-family:"Kaushan Script",cursive;text-transform:none;letter-spacing:.02em;font-size:1.5em;color:#1F8A3B;display:inline-block;transform:translateY(-1px);margin:0 .1em}
+.o0{background:var(--lime);color:#141019}.o1{background:#fff;color:var(--red)}.o2{background:var(--blue);color:#fff}.o3{background:var(--gold);color:#3A0610}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.snow i{position:absolute;top:-20px;color:#fff;opacity:.4;animation:fall linear infinite;font-style:normal}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.7;animation:fall linear infinite;font-style:normal}
 @keyframes fall{to{transform:translateY(110vh)}}
 .lights{position:fixed;top:0;left:0;right:0;height:46px;pointer-events:none;z-index:0}
 .lights svg{width:100%;height:100%}
@@ -20,3 +22,6 @@ html,body{background:var(--pine);color:var(--cream);font-family:Inter,system-ui,
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.snow,.lights .b{animation:none!important}.snow{display:none}}
+
+/* candy-cane trim along the bottom */
+.cane{position:fixed;left:0;right:0;bottom:0;height:12px;z-index:0;pointer-events:none;background:repeating-linear-gradient(-45deg,#fff 0 14px,#C8202F 14px 28px);box-shadow:0 -2px 8px rgba(0,0,0,.25)}
