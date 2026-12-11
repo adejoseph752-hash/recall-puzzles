@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCC's Friendsmas 2026 Quiz · Full results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Great+Vibes&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1830;--navy2:#16264F;--gold:#E2B75A;--cream:#F6EBD2}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;background:var(--navy);color:var(--cream);font-family:Inter,system-ui,sans-serif}
+body{padding:2.4vh 3vw 2vh;display:flex;flex-direction:column;gap:2vh}
+.deco img{position:fixed;top:0;width:18vw;pointer-events:none;z-index:0;opacity:.9}
+.deco .tl{left:0;-webkit-mask-image:radial-gradient(circle at 0 0,#000 30%,transparent 62%);mask-image:radial-gradient(circle at 0 0,#000 30%,transparent 62%)}
+.deco .tr{right:0;-webkit-mask-image:radial-gradient(circle at 100% 0,#000 30%,transparent 62%);mask-image:radial-gradient(circle at 100% 0,#000 30%,transparent 62%)}
+header{text-align:center;position:relative;z-index:1}
+.gv{font-family:'Great Vibes',cursive;color:var(--gold);font-size:9vh;line-height:1}
+.tcc{font-family:Cinzel,serif;font-weight:900;color:var(--gold);font-size:3.4vh;letter-spacing:.1em}
+.sub{font-size:2.2vh;font-weight:700;opacity:.8;margin-top:.6vh}
+#list{position:relative;z-index:1;display:grid;grid-auto-flow:column;gap:1.2vh 1.6vw}
+.strip{display:flex;align-items:center;gap:.7vw;background:var(--navy2);border-radius:99px;padding:.6vh 1.6vw .6vh .6vh;font-weight:900;font-size:var(--fs);min-width:0}
+.strip .rk{flex:none;width:calc(var(--fs)*1.9);height:calc(var(--fs)*1.9);border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-size:calc(var(--fs)*.85)}
+.strip img,.strip .noimg{flex:none;width:calc(var(--fs)*1.9);height:calc(var(--fs)*1.9);border-radius:50%;object-fit:cover}
+.strip .noimg{display:grid;place-items:center;background:#1F3A6E}
+.strip .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .ok{font-size:calc(var(--fs)*.6);font-weight:700;opacity:.8;white-space:nowrap}
+.strip .sc{font-size:calc(var(--fs)*.8);white-space:nowrap}
+.g1{background:var(--gold)!important;color:var(--navy)}.g2{background:#C9CED8!important;color:var(--navy)}.g3{background:#C98B4F!important;color:var(--navy)}
+#msg{text-align:center;font-weight:800;font-size:2.6vh}
+</style></head>
+<body>
+<div class="deco"><img class="tl" src="../img/tl.jpg" alt=""><img class="tr" src="../img/tr.jpg" alt=""></div>
+<header><div class="gv">Friendsmas</div><div class="tcc">2026 QUIZ · FULL RESULTS</div><div class="sub" id="sub"></div></header>
+<div id="list"></div><div id="msg">Loading…</div>
+<script src="../questions.js"></script>
+<script src="../common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+async function load(){
+  try {
+    const [pl, an] = await Promise.all([getPlayers(), getAnswers()]);
+    const r = rankList(pl, an), ph = await getPhotos(r.map(p => p.id));
+    const right = {}; an.forEach(a => { if (a.choice === QUESTIONS[a.q].c) right[a.player_id] = (right[a.player_id] || 0) + 1; });
+    if (!r.length){ $("msg").textContent = "No players in the game. (It may have been reset.)"; return; }
+    $("msg").textContent = "";
+    $("sub").textContent = r.length + " players · " + QUESTIONS.length + " questions · ✓ = correct answers";
+    const cols = r.length <= 12 ? 2 : r.length <= 36 ? 3 : 4, rows = Math.ceil(r.length / cols);
+    const fs = Math.max(1.6, Math.min(4.2, (64 - 1.2 * (rows - 1)) / rows / 2.1));
+    const L = $("list"); L.style.gridTemplateRows = `repeat(${rows}, auto)`; L.style.gridTemplateColumns = `repeat(${cols}, minmax(0,1fr))`; L.style.setProperty("--fs", fs + "vh");
+    L.innerHTML = r.map((p, i) => `<div class="strip${i < 3 ? " g" + (i + 1) : ""}"><span class="rk">${i + 1}</span>${ph[p.id] ? `<img src="${ph[p.id]}" alt="">` : `<span class="noimg">${esc((p.name || "?")[0])}</span>`}<span class="nm">${esc(p.name)}</span><span class="ok">${right[p.id] || 0}✓</span><span class="sc">${p.score.toLocaleString()}</span></div>`).join("");
+  } catch (e) { $("msg").textContent = "Couldn't load the results: " + e.message; }
+}
+load();
+addEventListener("keydown", e => { if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); });
+</script>
+</body></html>
