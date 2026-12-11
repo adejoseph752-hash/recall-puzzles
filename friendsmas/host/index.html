@@ -41,6 +41,11 @@ html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--cream);
 .strip.g1{background:var(--gold);color:var(--navy)}.strip.g2{background:#C9CED8;color:var(--navy)}.strip.g3{background:#C98B4F;color:var(--navy)}
 .strip.g1 .mv,.strip.g2 .mv,.strip.g3 .mv{color:var(--navy)}
 @keyframes rise{from{opacity:0;transform:translateY(8vh)}}
+.fl{display:grid;grid-auto-flow:column;gap:1.2vh 1.6vw;margin-top:1vh}
+.fl .strip{animation:none;gap:.7vw;padding:.6vh 1.6vw .6vh .6vh;font-size:var(--fs)}
+.fl .strip .rk,.fl .strip img,.fl .strip .noimg{width:calc(var(--fs)*1.9);height:calc(var(--fs)*1.9);font-size:calc(var(--fs)*.85)}
+.fl .strip .ok{font-size:calc(var(--fs)*.6);font-weight:700;opacity:.8;white-space:nowrap}
+.fl .strip .sc{font-size:calc(var(--fs)*.8)}
 .board{width:min(86vw,1500px);margin:0 auto;display:flex;flex-direction:column;gap:1.6vh}
 .row{display:flex;align-items:center;gap:2vw;background:var(--navy2);border-radius:1.8vh;padding:2.2vh 2.4vw;font-size:5vh;font-weight:900;transition:transform .6s}
 .row .n{width:6vh;color:var(--gold)}.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .mv{font-size:2.8vh;width:7vh;text-align:center}
@@ -208,13 +213,22 @@ async function podium(step){ // step 3: third place, 2: second, 1: champion
   const el = $("pd" + step); if (el){ el.classList.add("hide"); el.querySelector(".blk").style.visibility = "visible"; }
   // the block for this step shows straight away; the name pops up a moment later
   if (el){ el.classList.remove("hide"); const nm = el.querySelector(".nm"), sc = el.querySelector(".sc"); nm.classList.add("hide"); sc.classList.add("hide");
-    setTimeout(() => { nm.classList.remove("hide"); sc.classList.remove("hide"); nm.style.animation = "pop .6s"; if (step === 1){ $("h2").textContent = "Merry Friendsmas!"; confetti(); } }, step === 1 ? 2600 : 1200); }
+    setTimeout(() => { if (!nm.isConnected) return; nm.classList.remove("hide"); sc.classList.remove("hide"); nm.style.animation = "pop .6s"; if (step === 1 && $("h2")){ $("h2").textContent = "Merry Friendsmas!"; confetti(); } }, step === 1 ? 2600 : 1200); }
 
+}
+async function full(){
+  let pl = [], an = []; try { [pl, an] = await Promise.all([getPlayers(), getAnswers()]); } catch (e) {}
+  const r = rankList(pl, an), ph = await getPhotos(r.map(p => p.id)), right = {};
+  an.forEach(a => { if (a.choice === QUESTIONS[a.q].c) right[a.player_id] = (right[a.player_id] || 0) + 1; });
+  const cols = r.length <= 12 ? 2 : r.length <= 36 ? 3 : 4, rows = Math.max(1, Math.ceil(r.length / cols));
+  const fs = Math.max(1.6, Math.min(4.2, (64 - 1.2 * (rows - 1)) / rows / 2.1));
+  stage.innerHTML = `<div class="bar" style="justify-content:center;flex-direction:column;gap:.4vh"><div class="tcc" style="font-size:5.4vh">Full results</div><div style="font-size:2.2vh;font-weight:700;opacity:.8;color:var(--cream)">${r.length} players \u00B7 ${QUESTIONS.length} questions \u00B7 \u2713 = correct answers</div></div>
+    <div class="fl" style="--fs:${fs}vh;grid-template-rows:repeat(${rows},auto);grid-template-columns:repeat(${cols},minmax(0,1fr))">${r.map((p, i) => `<div class="strip${i < 3 ? " g" + (i + 1) : ""}"><span class="rk">${i + 1}</span>${ph[p.id] ? `<img src="${ph[p.id]}" alt="">` : `<span class="noimg">${esc((p.name || "?")[0])}</span>`}<span class="nm">${esc(p.name)}</span><span class="ok">${right[p.id] || 0}\u2713</span><span class="sc">${p.score.toLocaleString()}</span></div>`).join("")}</div>`;
 }
 const end3 = () => podium(3), end2 = () => podium(2), end = () => podium(1);
 function confetti(){ const cols = ["#E2B75A", "#F6EBD2", "#9E1B2B", "#2E7D4F"]; for (let i = 0; i < 140; i++){ const c = document.createElement("i"); c.className = "conf"; c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % 4]; c.style.animationDuration = 2.5 + Math.random() * 3 + "s"; c.style.animationDelay = Math.random() * 1.5 + "s"; document.body.append(c); setTimeout(() => c.remove(), 7000); } }
 
-async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board"); const f = {lobby, intro, roster, question, reveal, board, end3, end2, end}[S.phase] || lobby; await f(); }
+async function show(){ clear(); document.body.classList.toggle("q", S.phase === "question" || S.phase === "reveal" || S.phase === "board" || S.phase === "full"); const f = {lobby, intro, roster, question, reveal, board, end3, end2, end, full}[S.phase] || lobby; await f(); }
 async function move(to){
   if (working || !to) return; working = true;
   try { if (PREVIEW) S = {phase: to[0], q: to[1], started_at: new Date().toISOString()};
