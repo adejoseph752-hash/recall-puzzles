@@ -32,6 +32,18 @@ input{width:100%;font:900 28px Inter,sans-serif;letter-spacing:.3em;text-transfo
 .steps b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;color:var(--gold)}
 .feats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px}
 .feats span{background:rgba(0,0,0,.25);border:1px solid rgba(246,235,210,.2);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px}
+.tray{width:calc(100% + 44px);margin:-22px -22px 2px;border-radius:20px 20px 0 0;overflow:hidden;position:relative;aspect-ratio:2/1;background:#000}
+.tray .track{display:flex;height:100%;animation:tray 9s ease-in-out infinite}
+.tray img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
+@keyframes tray{0%,38%{transform:translateX(0)}50%,88%{transform:translateX(-100%)}100%{transform:translateX(-200%)}}
+.tray .live{position:absolute;left:10px;bottom:10px;background:var(--red);color:#fff;font:900 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){.tray .track{animation:none}}
+.demo{width:calc(100% + 44px);margin:-22px -22px 2px;border-radius:20px 20px 0 0;overflow:hidden;position:relative;aspect-ratio:2/1;background:#2A050B;padding:10px;display:flex;flex-direction:column;gap:6px}
+.demo>div{flex:1;border-radius:9px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.demo b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(13px,3.6vw,17px);letter-spacing:.04em;text-transform:uppercase}
+.demo span{font-size:clamp(11px,3vw,14px);font-weight:700}
+.demo .g0{background:var(--lime);color:#141019}.demo .g1{background:var(--gold);color:#3A0610}.demo .g2{background:#E0283A;color:#fff}.demo .g3{background:#141019;color:#fff}
+.demo .live{position:absolute;right:16px;bottom:16px;background:#fff;color:var(--red);font:900 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
 .foot{opacity:.75;font-size:14px}.foot a{color:var(--gold);font-weight:800}
 @media (max-width:620px){.steps{grid-template-columns:1fr}}
 </style></head>
@@ -42,8 +54,12 @@ input{width:100%;font:900 28px Inter,sans-serif;letter-spacing:.3em;text-transfo
   <h1>Who knows Christmas best?</h1>
   <p class="lead">Tap below to find out.</p>
   <div class="actions">
-    <div class="card"><h2>Host a quiz</h2><p>Open this on a TV or laptop that everyone can see.</p><a class="btn pulse" href="host/">Host a game</a></div>
-    <div class="card"><h2>Advent Puzzle</h2><p>A new festive word grid every day until Christmas Eve. Play on your own.</p><a class="btn" href="advent/">Open today's door</a></div>
+    <div class="card"><div class="tray"><div class="track"><img src="img/party-question.jpg" alt="Friends playing the quiz on a big TV"><img src="img/party-board.jpg" alt="The live leaderboard on the TV"><img src="img/party-question.jpg" alt=""></div><span class="live">Played at a real party</span></div><h2>Host a quiz</h2><p>Friendsmas? Christmas party? Find out who knows Christmas best.</p><a class="btn pulse" href="host/">Host a game</a></div>
+    <div class="card"><div class="demo" aria-label="Example of a solved Advent Puzzle grid">
+      <div class="g0"><b>Snow ___</b><span>Man, Ball, Flake, Angel</span></div>
+      <div class="g1"><b>Wrapping presents</b><span>Paper, Ribbon, Bow, Tape</span></div>
+      <div class="g2"><b>In a stocking</b><span>Satsuma, Socks, Sweets, Coins</span></div>
+      <div class="g3"><b>Hidden “ho”</b><span>Hope, Shoe, Hotel, Ghost</span></div></div><h2>Advent Puzzle</h2><p>A new festive word grid every day until Christmas Eve. Play on your own.</p><a class="btn" href="advent/">Open today's door</a></div>
     <div class="card"><h2>Join a game</h2><p>Type the code from the big screen.</p><input id="cd" maxlength="6" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button class="btn" id="go">Join</button></div>
   </div>
   <div class="steps"><div><b>1</b>Open the host screen on the TV</div><div><b>2</b>Everyone scans the code with their phone</div><div><b>3</b>Race to answer. The leaderboard updates after every question</div></div>
