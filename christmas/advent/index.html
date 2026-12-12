@@ -55,6 +55,7 @@ p.lead{opacity:.9;line-height:1.45;max-width:52ch}
 .card{background:rgba(0,0,0,.25);border-radius:16px;padding:16px 18px;width:100%;line-height:1.45}
 .done h2{font-family:"Kaushan Script",cursive;font-weight:400;font-size:46px;color:#fff;line-height:1.1}
 .emo{font-size:22px;line-height:1.25;letter-spacing:2px}
+.rules{text-align:left;max-width:520px;font-size:16px}.rules>b{display:block;text-align:center;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.04em;color:var(--gold);margin-bottom:6px}.rules ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}.rules i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
 .foot{opacity:.8;font-size:14px}.foot a{color:var(--gold);font-weight:800}
 @media (max-width:560px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}.door{font-size:30px}.tile{min-height:68px;font-size:13.5px}.tile.sm{font-size:11.5px}.tile.xs{font-size:10px}}
 </style></head>
@@ -96,9 +97,26 @@ function calendar(){
   scrollTo(0, 0);
 }
 
-function puzzle(day){
+// Quick rules before a door's first play, so nobody lands on 16 words cold
+function rules(day){
+  clearInterval(timer);
+  app.innerHTML = `<div class="phead"><button class="back" id="bk">← All doors</button><span></span></div>
+    ${BRAND}<div class="ptitle">Door <span>${day}</span></div>
+    <div class="card rules"><b>How to play</b><ul>
+      <li>16 festive words hide <b>4 groups of 4</b>. Find what links them.</li>
+      <li>Tap 4 that belong together, then hit <b>Submit</b>. Wrong guesses are fine, they're just counted.</li>
+      <li>Groups go from easy <i style="background:var(--lime)"></i> to tricky wordplay <i style="background:#141019"></i>. The clock starts when you do.</li>
+    </ul></div>
+    <button class="btn" id="st">Open door ${day} ▶</button>`;
+  $("bk").onclick = calendar; $("st").onclick = () => puzzle(day, true);
+  scrollTo(0, 0);
+}
+
+function puzzle(day, go){
   const PZ = ADVENT.find(p => p.day === day); if (!PZ || day > OPEN) return calendar();
   history.replaceState(null, "", "?door=" + day + (P.has("preview") ? "&preview=1" : ""));
+  const saved = store.get("xadv_" + day);
+  if (!go && !(saved && saved.order)) return rules(day);
   const all = PZ.groups.flatMap((g, gi) => g.tiles.map(t => ({t, gi})));
   let st = store.get("xadv_" + day);
   if (!st || !st.order || st.order.length !== 16){ st = {order: all.map((_, i) => i).sort(() => Math.random() - .5), solved: [], guesses: [], mistakes: 0, start: Date.now(), end: null}; store.set("xadv_" + day, st); }
